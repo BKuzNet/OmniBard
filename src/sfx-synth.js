@@ -63,6 +63,8 @@ export class SfxSynth {
     this.pinkBuf = null;
     this.brownBuf = null;
     this.customBuffers = new Map(); // padId -> AudioBuffer
+    this.sampleCache = new Map();   // url -> AudioBuffer
+    this.lastVariantIdx = new Map(); // padId -> number
   }
 
   attach(ctx, destination) {
@@ -102,11 +104,11 @@ export class SfxSynth {
     }
   }
 
-  trigger(padId) {
+  async trigger(padId, sampleUrls = null) {
     if (!this.ctx || !this.output) return;
     const now = this.ctx.currentTime;
 
-    // Если пользователь загрузил собственный звук на эту кнопку
+    // 1. Пользовательский звук на этой кнопке всегда имеет приоритет
     if (this.customBuffers.has(padId)) {
       const src = this.ctx.createBufferSource();
       src.buffer = this.customBuffers.get(padId);
@@ -119,6 +121,54 @@ export class SfxSynth {
       return;
     }
 
+    // 2. Реальный CC0-сэмпл (несколько вариаций без повторов подряд)
+    if (Array.isArray(sampleUrls) && sampleUrls.length > 0) {
+      let idx = Math.floor(Math.random() * sampleUrls.length);
+      if (sampleUrls.length > 1 && this.lastVariantIdx.get(padId) === idx) {
+        idx = (idx + 1) % sampleUrls.length;
+      }
+      this.lastVariantIdx.set(padId, idx);
+      const url = sampleUrls[idx];
+
+      // В file:// directMode воспроизводим через HTMLAudio напрямую (обход CORS на fetch)
+      if (window.location.protocol === "file:") {
+        try {
+          const el = new Audio(url);
+          el.volume = Math.max(0, Math.min(1, this.output.gain?.value ?? 0.85));
+          el.play().catch(() => {});
+          return;
+        } catch {
+          // fallback к синтезу
+        }
+      } else {
+        try {
+          let buf = this.sampleCache.get(url);
+          if (!buf) {
+            const resp = await fetch(url);
+            if (resp.ok) {
+              const raw = await resp.arrayBuffer();
+              buf = await this.ctx.decodeAudioData(raw.slice(0));
+              this.sampleCache.set(url, buf);
+            }
+          }
+          if (buf) {
+            const src = this.ctx.createBufferSource();
+            src.buffer = buf;
+            src.playbackRate.value = rand(0.96, 1.04);
+            const g = this.ctx.createGain();
+            g.gain.value = 0.95;
+            src.connect(g);
+            this.connectOut(g, 0.2);
+            src.start(this.ctx.currentTime);
+            return;
+          }
+        } catch {
+          // fallback к синтезу ниже
+        }
+      }
+    }
+
+    // 3. Встроенный процедурный синтез Web Audio API
     switch (padId) {
       case "sword": return this.playSword(now);
       case "arrow": return this.playArrow(now);

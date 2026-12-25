@@ -863,7 +863,7 @@ export class OmniBardApp {
       </div>
 
       <div class="seg-label" style="margin: 10px 0 6px;"><span>Настроение музыки</span><span>${escapeHtml(getMood(sc.mood).description)}</span></div>
-      <div class="pill-grid-4">
+      <div class="pill-grid-5">
         ${MOODS.map((m) => `
           <button type="button" class="pill-btn ${sc.mood === m.id ? "is-selected" : ""}" data-mood="${m.id}">
             ${escapeHtml(m.shortTitle)}
@@ -1136,6 +1136,7 @@ export class OmniBardApp {
         <a href="licenses/music.txt" target="_blank" rel="noreferrer">Музыка (CC BY 4.0)</a>
         <a href="licenses/bard.txt" target="_blank" rel="noreferrer">Бард (CC BY-NC-SA 2.5)</a>
         <a href="licenses/ambience.txt" target="_blank" rel="noreferrer">Атмосферы (CC0 / CC BY)</a>
+        <a href="licenses/sfx.txt" target="_blank" rel="noreferrer">Саундборд (CC0)</a>
       </div>
     `;
   }

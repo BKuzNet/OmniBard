@@ -700,6 +700,12 @@ select:focus-visible {
   gap: 6px;
 }
 
+.pill-grid-5 {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+
 .pill-btn {
   display: flex;
   flex-direction: column;

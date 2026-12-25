@@ -8,6 +8,7 @@ import {
   ENV_LAYERS,
   LOCATIONS,
   MUSIC_TRACKS,
+  SFX_PADS,
   WEATHER_LAYERS,
   getAtmosphereMultiplier,
   getLocation,
@@ -932,7 +933,8 @@ export class AudioEngine {
     if (padId === "hush") {
       this.triggerHush();
     }
-    this.sfxSynth.trigger(padId);
+    const pad = SFX_PADS.find((p) => p.id === padId);
+    await this.sfxSynth.trigger(padId, pad?.samples || null);
   }
 
   triggerHush() {
