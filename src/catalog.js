@@ -250,6 +250,106 @@ export const MUSIC_TRACKS = {
     moods: ["heroic"],
     combat: true,
     sourceUrl: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Celtic%20Impulse.mp3"
+  },
+  clashDefiant: {
+    id: "clashDefiant",
+    title: "Clash Defiant",
+    composer: "Kevin MacLeod",
+    src: "audio/music/clash-defiant.mp3",
+    duration: 376,
+    moods: ["tense", "heroic"],
+    combat: true,
+    sourceUrl: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Clash%20Defiant.mp3"
+  },
+  volatileReaction: {
+    id: "volatileReaction",
+    title: "Volatile Reaction",
+    composer: "Kevin MacLeod",
+    src: "audio/music/volatile-reaction.mp3",
+    duration: 165,
+    moods: ["tense"],
+    combat: true,
+    sourceUrl: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Volatile%20Reaction.mp3"
+  },
+  crusade: {
+    id: "crusade",
+    title: "Crusade",
+    composer: "Kevin MacLeod",
+    src: "audio/music/crusade.mp3",
+    duration: 199,
+    moods: ["heroic", "tense"],
+    combat: true,
+    sourceUrl: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Crusade.mp3"
+  },
+  stormfront: {
+    id: "stormfront",
+    title: "Stormfront",
+    composer: "Kevin MacLeod",
+    src: "audio/music/stormfront.mp3",
+    duration: 334,
+    moods: ["tense"],
+    combat: true,
+    sourceUrl: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Stormfront.mp3"
+  },
+  heroDown: {
+    id: "heroDown",
+    title: "Hero Down",
+    composer: "Kevin MacLeod",
+    src: "audio/music/hero-down.mp3",
+    duration: 214,
+    moods: ["tense", "heroic"],
+    combat: true,
+    sourceUrl: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Hero%20Down.mp3"
+  },
+  theEscalation: {
+    id: "theEscalation",
+    title: "The Escalation",
+    composer: "Kevin MacLeod",
+    src: "audio/music/the-escalation.mp3",
+    duration: 327,
+    moods: ["tense"],
+    combat: true,
+    sourceUrl: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/The%20Escalation.mp3"
+  },
+  oppressiveGloom: {
+    id: "oppressiveGloom",
+    title: "Oppressive Gloom",
+    composer: "Kevin MacLeod",
+    src: "audio/music/oppressive-gloom.mp3",
+    duration: 199,
+    moods: ["tense", "mystery"],
+    combat: false,
+    sourceUrl: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Oppressive%20Gloom.mp3"
+  },
+  darkling: {
+    id: "darkling",
+    title: "Darkling",
+    composer: "Kevin MacLeod",
+    src: "audio/music/darkling.mp3",
+    duration: 170,
+    moods: ["tense", "mystery"],
+    combat: true,
+    sourceUrl: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Darkling.mp3"
+  },
+  unseenHorrors: {
+    id: "unseenHorrors",
+    title: "Unseen Horrors",
+    composer: "Kevin MacLeod",
+    src: "audio/music/unseen-horrors.mp3",
+    duration: 251,
+    moods: ["tense", "mystery"],
+    combat: false,
+    sourceUrl: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Unseen%20Horrors.mp3"
+  },
+  shadowlandsCodex: {
+    id: "shadowlandsCodex",
+    title: "Shadowlands 7 - Codex",
+    composer: "Kevin MacLeod",
+    src: "audio/music/shadowlands-7-codex.mp3",
+    duration: 212,
+    moods: ["tense", "mystery"],
+    combat: false,
+    sourceUrl: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Shadowlands%207%20-%20Codex.mp3"
   }
 };
 
@@ -257,108 +357,108 @@ export const MUSIC_TRACKS = {
 export const LOCATION_MUSIC_POOLS = {
   forest: {
     calm: ["mountains", "clearSkies", "amberlight", "skyeCuillin"],
-    mystery: ["dragonLullaby", "tellerOfTales", "mountains", "glow"],
-    tense: ["lordOfLand", "drumsOfDeep", "ritesOfPassage", "dragonLullaby"],
-    heroic: ["wilds", "adventure", "riseAbove", "celticImpulse"],
-    combat: ["drumsOfDeep", "celticImpulse", "ritesOfPassage", "hyperion", "adventure"]
+    mystery: ["dragonLullaby", "tellerOfTales", "mountains", "unseenHorrors"],
+    tense: ["darkling", "theEscalation", "unseenHorrors", "lordOfLand"],
+    heroic: ["wilds", "adventure", "riseAbove", "crusade"],
+    combat: ["clashDefiant", "volatileReaction", "stormfront", "drumsOfDeep", "celticImpulse"]
   },
   village: {
     calm: ["villageConsort", "villageDawn", "amberlight", "homeWasYou", "simplicity"],
     mystery: ["tellerOfTales", "homeWasYou", "amberlight", "glow"],
-    tense: ["lordOfLand", "dragonLullaby", "ritesOfPassage", "drumsOfDeep"],
+    tense: ["theEscalation", "oppressiveGloom", "lordOfLand", "darkling"],
     heroic: ["adventure", "wilds", "clearSkies", "riseAbove"],
-    combat: ["adventure", "celticImpulse", "lordOfLand", "drumsOfDeep", "hyperion"]
+    combat: ["clashDefiant", "crusade", "volatileReaction", "adventure", "celticImpulse"]
   },
   city: {
     calm: ["villageConsort", "suonatoreLiuto", "amberlight", "simplicity"],
     mystery: ["tellerOfTales", "ascendingVale", "ageOfWonder", "lordOfLand"],
-    tense: ["lordOfLand", "hyperion", "ritesOfPassage", "drumsOfDeep"],
-    heroic: ["hyperion", "riseAbove", "adventure", "ascendingVale"],
-    combat: ["hyperion", "ritesOfPassage", "drumsOfDeep", "adventure", "lordOfLand"]
+    tense: ["theEscalation", "oppressiveGloom", "hyperion", "lordOfLand"],
+    heroic: ["crusade", "hyperion", "riseAbove", "adventure"],
+    combat: ["clashDefiant", "crusade", "stormfront", "volatileReaction", "hyperion"]
   },
   market: {
     calm: ["masterOfFeast", "suonatoreLiuto", "villageConsort", "villageDawn"],
     mystery: ["tellerOfTales", "skyeCuillin", "amberlight"],
-    tense: ["lordOfLand", "celticImpulse", "drumsOfDeep"],
+    tense: ["theEscalation", "lordOfLand", "darkling"],
     heroic: ["threeSheets", "celticImpulse", "adventure", "masterOfFeast"],
-    combat: ["threeSheets", "celticImpulse", "adventure", "drumsOfDeep", "hyperion"]
+    combat: ["volatileReaction", "threeSheets", "clashDefiant", "celticImpulse", "stormfront"]
   },
   tavern: {
     calm: ["suonatoreLiuto", "masterOfFeast", "villageConsort", "homeWasYou"],
     mystery: ["tellerOfTales", "skyeCuillin", "amberlight"],
-    tense: ["lordOfLand", "dragonLullaby", "drumsOfDeep"],
+    tense: ["darkling", "theEscalation", "lordOfLand"],
     heroic: ["threeSheets", "celticImpulse", "masterOfFeast", "adventure"],
-    combat: ["threeSheets", "celticImpulse", "drumsOfDeep", "lordOfLand", "adventure"]
+    combat: ["threeSheets", "volatileReaction", "clashDefiant", "celticImpulse", "drumsOfDeep"]
   },
   shop: {
     calm: ["simplicity", "villageDawn", "glow", "suonatoreLiuto", "homeWasYou"],
     mystery: ["glow", "tellerOfTales", "ageOfWonder"],
-    tense: ["dragonLullaby", "lordOfLand", "drumsOfDeep"],
+    tense: ["unseenHorrors", "darkling", "lordOfLand"],
     heroic: ["masterOfFeast", "clearSkies", "adventure"],
-    combat: ["threeSheets", "lordOfLand", "drumsOfDeep", "celticImpulse"]
+    combat: ["volatileReaction", "clashDefiant", "threeSheets", "drumsOfDeep"]
   },
   swamp: {
     calm: ["glow", "homeWasYou", "mountains"],
-    mystery: ["dragonLullaby", "glow", "tellerOfTales", "sea"],
-    tense: ["drumsOfDeep", "lordOfLand", "dragonLullaby", "ritesOfPassage"],
+    mystery: ["unseenHorrors", "shadowlandsCodex", "dragonLullaby", "glow"],
+    tense: ["oppressiveGloom", "darkling", "unseenHorrors", "shadowlandsCodex"],
     heroic: ["ritesOfPassage", "wilds", "hyperion"],
-    combat: ["drumsOfDeep", "ritesOfPassage", "lordOfLand", "hyperion"]
+    combat: ["stormfront", "volatileReaction", "darkling", "drumsOfDeep", "heroDown"]
   },
   river: {
     calm: ["clearSkies", "skyeCuillin", "sea", "amberlight"],
     mystery: ["sea", "mountains", "ageOfWonder", "glow"],
-    tense: ["ritesOfPassage", "lordOfLand", "drumsOfDeep"],
+    tense: ["theEscalation", "ritesOfPassage", "darkling"],
     heroic: ["riseAbove", "wilds", "adventure", "sea"],
-    combat: ["ritesOfPassage", "riseAbove", "hyperion", "drumsOfDeep", "adventure"]
+    combat: ["clashDefiant", "stormfront", "volatileReaction", "ritesOfPassage", "hyperion"]
   },
   dungeon: {
-    calm: ["glow", "dragonLullaby", "homeWasYou"],
-    mystery: ["dragonLullaby", "tellerOfTales", "lordOfLand", "ageOfWonder"],
-    tense: ["drumsOfDeep", "ritesOfPassage", "lordOfLand", "hyperion"],
-    heroic: ["ritesOfPassage", "hyperion", "riseAbove", "adventure"],
-    combat: ["drumsOfDeep", "hyperion", "ritesOfPassage", "lordOfLand"]
+    calm: ["glow", "dragonLullaby", "oppressiveGloom"],
+    mystery: ["shadowlandsCodex", "unseenHorrors", "darkling", "dragonLullaby"],
+    tense: ["oppressiveGloom", "darkling", "unseenHorrors", "shadowlandsCodex", "theEscalation"],
+    heroic: ["heroDown", "ritesOfPassage", "hyperion"],
+    combat: ["volatileReaction", "clashDefiant", "stormfront", "heroDown", "drumsOfDeep"]
   },
   shrine: {
     calm: ["villageDawn", "simplicity", "homeWasYou", "glow"],
-    mystery: ["ageOfWonder", "dragonLullaby", "ascendingVale", "amberlight"],
-    tense: ["ritesOfPassage", "dragonLullaby", "lordOfLand", "drumsOfDeep"],
-    heroic: ["ascendingVale", "ageOfWonder", "riseAbove", "hyperion"],
-    combat: ["ritesOfPassage", "hyperion", "drumsOfDeep", "riseAbove"]
+    mystery: ["ageOfWonder", "shadowlandsCodex", "dragonLullaby", "ascendingVale"],
+    tense: ["oppressiveGloom", "unseenHorrors", "ritesOfPassage", "theEscalation"],
+    heroic: ["ascendingVale", "ageOfWonder", "crusade", "riseAbove"],
+    combat: ["heroDown", "clashDefiant", "crusade", "ritesOfPassage", "hyperion"]
   },
   castle: {
     calm: ["suonatoreLiuto", "amberlight", "simplicity", "villageConsort"],
-    mystery: ["ageOfWonder", "ascendingVale", "tellerOfTales", "lordOfLand"],
-    tense: ["lordOfLand", "ritesOfPassage", "hyperion", "drumsOfDeep"],
-    heroic: ["hyperion", "riseAbove", "adventure", "ascendingVale"],
-    combat: ["hyperion", "ritesOfPassage", "drumsOfDeep", "adventure", "lordOfLand"]
+    mystery: ["ageOfWonder", "ascendingVale", "oppressiveGloom", "lordOfLand"],
+    tense: ["theEscalation", "oppressiveGloom", "lordOfLand", "heroDown"],
+    heroic: ["crusade", "hyperion", "riseAbove", "adventure"],
+    combat: ["crusade", "clashDefiant", "heroDown", "volatileReaction", "hyperion"]
   },
   ship: {
     calm: ["sea", "clearSkies", "skyeCuillin", "amberlight"],
-    mystery: ["sea", "mountains", "ageOfWonder", "tellerOfTales"],
-    tense: ["ritesOfPassage", "sea", "lordOfLand", "drumsOfDeep"],
+    mystery: ["sea", "mountains", "unseenHorrors", "tellerOfTales"],
+    tense: ["theEscalation", "stormfront", "ritesOfPassage", "darkling"],
     heroic: ["threeSheets", "wilds", "riseAbove", "adventure"],
-    combat: ["threeSheets", "celticImpulse", "ritesOfPassage", "hyperion", "drumsOfDeep"]
+    combat: ["stormfront", "clashDefiant", "volatileReaction", "threeSheets", "crusade"]
   },
   winter: {
     calm: ["mountains", "homeWasYou", "glow", "clearSkies"],
-    mystery: ["mountains", "dragonLullaby", "ageOfWonder", "sea"],
-    tense: ["dragonLullaby", "lordOfLand", "ritesOfPassage", "drumsOfDeep"],
-    heroic: ["riseAbove", "wilds", "ascendingVale", "hyperion"],
-    combat: ["ritesOfPassage", "hyperion", "drumsOfDeep", "riseAbove"]
+    mystery: ["mountains", "unseenHorrors", "dragonLullaby", "shadowlandsCodex"],
+    tense: ["oppressiveGloom", "theEscalation", "unseenHorrors", "darkling"],
+    heroic: ["riseAbove", "crusade", "wilds", "hyperion"],
+    combat: ["heroDown", "stormfront", "clashDefiant", "crusade", "ritesOfPassage"]
   },
   crypt: {
-    calm: ["glow", "dragonLullaby", "homeWasYou"],
-    mystery: ["dragonLullaby", "lordOfLand", "tellerOfTales", "glow"],
-    tense: ["drumsOfDeep", "ritesOfPassage", "lordOfLand", "dragonLullaby"],
-    heroic: ["ritesOfPassage", "hyperion", "riseAbove"],
-    combat: ["drumsOfDeep", "hyperion", "ritesOfPassage", "lordOfLand"]
+    calm: ["oppressiveGloom", "shadowlandsCodex", "dragonLullaby"],
+    mystery: ["shadowlandsCodex", "unseenHorrors", "oppressiveGloom", "darkling"],
+    tense: ["oppressiveGloom", "shadowlandsCodex", "unseenHorrors", "darkling", "drumsOfDeep"],
+    heroic: ["heroDown", "ritesOfPassage", "hyperion"],
+    combat: ["heroDown", "volatileReaction", "stormfront", "clashDefiant", "darkling"]
   },
   battlefield: {
-    calm: ["homeWasYou", "mountains", "dragonLullaby"],
-    mystery: ["lordOfLand", "dragonLullaby", "ritesOfPassage"],
-    tense: ["drumsOfDeep", "hyperion", "ritesOfPassage", "lordOfLand"],
-    heroic: ["hyperion", "riseAbove", "adventure", "ritesOfPassage"],
-    combat: ["drumsOfDeep", "hyperion", "ritesOfPassage", "adventure", "celticImpulse"]
+    calm: ["oppressiveGloom", "heroDown", "homeWasYou"],
+    mystery: ["oppressiveGloom", "theEscalation", "lordOfLand"],
+    tense: ["theEscalation", "stormfront", "heroDown", "drumsOfDeep"],
+    heroic: ["crusade", "clashDefiant", "hyperion", "riseAbove"],
+    combat: ["clashDefiant", "crusade", "volatileReaction", "stormfront", "heroDown"]
   }
 };
 
