@@ -1,0 +1,14 @@
+{
+  "name": "OmniBard 2.0 - пульт мастера НРИ",
+  "short_name": "OmniBard",
+  "description": "Автономный микшер музыки, атмосфер и саундборд для настольных ролевых игр",
+  "start_url": "./OmniBard.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#141a19",
+  "theme_color": "#141a19",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

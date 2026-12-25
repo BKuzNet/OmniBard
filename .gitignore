@@ -1,0 +1,12 @@
+# Build & duplicated Android assets (synced automatically by sync-android-assets.mjs)
+android-app/app/src/main/assets/
+android-app/app/src/main/res/mipmap-xxhdpi/ic_launcher.png
+android-app/app/build/
+android-app/.gradle/
+android-app/build/
+android-app/local.properties
+*.iml
+.idea/
+.DS_Store
+Thumbs.db
+node_modules/

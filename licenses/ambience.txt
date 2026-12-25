@@ -1,0 +1,226 @@
+OmniBard — атмосферы локаций, погоды и окружения
+================================================
+
+Исходные полевые записи получены с Freesound. Большинство распространяется под
+Creative Commons CC0 1.0. Исключения — записи рынка Metzik и klankbeeld, а также
+грязевые пузыри dheming и Oneirophile: они распространяются под CC BY 4.0.
+CC0: https://creativecommons.org/publicdomain/zero/1.0/
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+
+CC0 не требует указания авторства, но источники сохранены здесь для
+прозрачности. Итоговые дорожки OmniBard являются изменёнными миксами:
+применены перекодирование, регулировка громкости, зацикливание с перекрёстным
+затуханием, стереопанорамирование, фильтрация и наложение отдельных событий.
+
+АТМОСФЕРЫ ЛОКАЦИЙ — БЕЗ ПОГОДНЫХ СЛОЁВ
+-------------------------------------
+Лес — «Forest birds - ambient seamless loop», Magnesus, sound 723913.
+https://freesound.org/people/Magnesus/sounds/723913/
+Тихая основа чащи и шесть разделённых паузами птичьих фраз за 120 секунд.
+Погодный ветер в эту дорожку не входит.
+
+Деревня — очень тихая основа из «medieval_village_atmosphere.wav», ramonmineiro,
+sound 578072, одна собака, одна корова и одна повозка за 120 секунд.
+https://freesound.org/people/ramonmineiro/sounds/578072/
+Это атмосфера прежнего малого села, дополнительно очищенная от лишних событий.
+В тревожном варианте голосовая основа заменена тихой листвой Nox_Sound 530908.
+Погодный ветер удалён.
+
+Город — «Crowded street at medieval market», bolkmar, sound 424790, одна
+повозка и один далёкий молот. Второй громкий разговорный слой не добавляется.
+https://freesound.org/people/bolkmar/sounds/424790/
+
+Рынок — «Medieval market», Metzik, sound 371222, CC BY 4.0. Использован фрагмент
+прохода автора между средневековыми торговыми рядами. Запись города bolkmar
+424790 в атмосфере рынка больше не используется.
+https://freesound.org/people/Metzik/sounds/371222/
+Тревожный вариант — «Setting up market stands 70m NL 150920_0780.wav»,
+klankbeeld, sound 326754, CC BY 4.0: ящики, подготовка прилавков и удалённые
+голоса вместо плотной толпы.
+https://freesound.org/people/klankbeeld/sounds/326754/
+
+Таверна — полностью новый микс из «Tavern_Ambience_Inside_Laughter.WAV», ivolipa,
+sound 326313, записанной в настоящем обеденном зале; тихой толпы
+JohnsonBrandEditing 243373; очага yaros_nov 434026; «Door Creak», stib,
+sound 346267; «mug_wood1.wav», robbeman, sound 495645; «Wooden chair, slide
+scrape on wood floor.wav», SpliceSound, sound 188204.
+https://freesound.org/people/ivolipa/sounds/326313/
+https://freesound.org/people/JohnsonBrandEditing/sounds/243373/
+https://freesound.org/people/stib/sounds/346267/
+https://freesound.org/people/robbeman/sounds/495645/
+https://freesound.org/people/SpliceSound/sounds/188204/
+Разговорная запись музея kyles 452955 больше не используется. Стекло, бутылки и
+металлическая посуда не добавляются. В тревожном варианте остаются только тихий
+очаг и редкие звуки дерева и двери, без людей.
+
+Торговая лавка — «shop_door_bell.wav», 3bagbrew, sound 57743.
+https://freesound.org/people/3bagbrew/sounds/57743/
+Почти тишина и два дверных колокольчика за 120 секунд, без разговоров и
+искусственной комнатной основы.
+
+Берег реки — «River», craigsmith, sound 817163, и две редкие птичьи фразы
+Magnesus 723913 за 120 секунд.
+https://freesound.org/people/craigsmith/sounds/817163/
+Погодный ветер удалён.
+
+Болото — тихая основа и две фразы из «Frogs and geese in a swamp», DBlover,
+sound 633817, и четыре отдельных эпизода грязевых пузырей из
+«185071__oneirophile__swamp-gas-bubbling_Cleaned.wav», dheming, sound 198300.
+https://freesound.org/people/DBlover/sounds/633817/
+https://freesound.org/people/dheming/sounds/198300/
+Между событиями оставлены долгие паузы. Непрерывное бульканье и непрерывный
+птичий фон не используются.
+
+Подземелье — тихое каменное пространство из «Ambiance_Atmosphere_Cave_Loop_
+Stereo.ogg», Nox_Sound, sound 553080, и пять коротких серий капель из
+«WATER DRIPPING ECHO.wav», mlsprovideos, sound 135150.
+https://freesound.org/people/Nox_Sound/sounds/553080/
+https://freesound.org/people/mlsprovideos/sounds/135150/
+Каждая серия отделена от следующей продолжительной паузой. Постоянный поток
+капель и громкий сквозняк не используются.
+
+Святилище — «Gap Cathedral France», Astounded, sound 483127; два слышимых
+эпизода записанного пения с органом из «Nun Singing and Playing Organ - Distant,
+Spooky, Ethereal», jackjewers, sound 240208; два коротких эпизода из «Candle
+double wood wick flame stereo 02.wav», roisin.gleeson, sound 680475; один
+колокол «Bell at Daitokuji temple,kyoto.wav», nahmandub, sound 131348.
+https://freesound.org/people/Astounded/sounds/483127/
+https://freesound.org/people/jackjewers/sounds/240208/
+https://freesound.org/people/roisin.gleeson/sounds/680475/
+https://freesound.org/people/nahmandub/sounds/131348/
+Пение разнесено на два самостоятельных эпизода и сохранено в глубине собора.
+Непрерывное потрескивание свечей, частые колокола, синтезированный гул и
+генеративная музыка не используются.
+
+ДОПОЛНИТЕЛЬНЫЕ ЗАПИСИ В ЛОКАЦИОННЫХ МИКСАХ
+-----------------------------------------
+Лай собаки — «Dog barking from long distance.wav», slv1, sound 461558.
+https://freesound.org/people/slv1/sounds/461558/
+
+Мычание коровы — «Cow moo #8», spurioustransients, sound 513565.
+https://freesound.org/people/spurioustransients/sounds/513565/
+
+Повозка — «G52-12-Covered Wagon.wav», craigsmith, sound 437079.
+https://freesound.org/people/craigsmith/sounds/437079/
+
+Молот для города — «Tiny Hammer on Stone.wav», Shamewap, sound 389692.
+https://freesound.org/people/Shamewap/sounds/389692/
+
+ПОГОДА
+------
+Дождь — «EXT_RainInPuddle.wav», jongrubbs, sound 202898; «Rain Hitting Puddle»,
+blewis20, sound 369494; «Light rain on wooden deck with birds», brentsimpson,
+sound 727743; «rain - drops on porch.wav», Anthousai, sound 398740.
+https://freesound.org/people/jongrubbs/sounds/202898/
+https://freesound.org/people/blewis20/sounds/369494/
+https://freesound.org/people/brentsimpson/sounds/727743/
+https://freesound.org/people/Anthousai/sounds/398740/
+Лужи и деревянный настил смешаны заново. Усилены близкие капли и середина спектра,
+общий уровень увеличен с ограничением пиков. Гром в эту дорожку не добавляется.
+
+Гроза — «thunder dry crack rumble.wav», cognito perceptu, sound 536903;
+«Heavy Thunder Strike - no Rain - QUADRO.wav», BlueDelta, sound 446753;
+«STE-050-quiet rumble thunder.wav», tams_kp, sound 653664.
+https://freesound.org/people/cognito%20perceptu/sounds/536903/
+https://freesound.org/people/BlueDelta/sounds/446753/
+https://freesound.org/people/tams_kp/sounds/653664/
+Только сухие удары и долгие раскаты. Атака и низкочастотные отзвуки усилены,
+применены компрессия и ограничение пиков. Дождь, ветер и посторонние звуки
+не используются.
+
+Ветер — «Howling Wind Ambience», DBlover, sound 405601.
+https://freesound.org/people/DBlover/sounds/405601/
+Только записанное сильное завывание ветра. Птицы, шелест крон, дождь и другие
+посторонние события не добавляются.
+
+ОКРУЖЕНИЕ — 11 НЕЗАВИСИМЫХ ДОРОЖЕК
+---------------------------------
+Костёр — «Fire, Campfire, Bonfire», yaros_nov, sound 434026.
+https://freesound.org/people/yaros_nov/sounds/434026/
+
+Река рядом — «River», craigsmith, sound 817163. Версия без птиц и ветра.
+https://freesound.org/people/craigsmith/sounds/817163/
+
+Прибой — «Ocean waves», derjuli, sound 535069.
+https://freesound.org/people/derjuli/sounds/535069/
+
+Шум листвы — «Ambiance_Wind_Forest_Trees_Loop_01.wav», Nox_Sound, sound 530908.
+https://freesound.org/people/Nox_Sound/sounds/530908/
+Отдельная дорожка шелеста крон без птиц.
+
+Кузница — «By ther blacksmith-002.wav», Emmaproductions, sound 254370.
+https://freesound.org/people/Emmaproductions/sounds/254370/
+
+Скрип телеги — «G52-23-Old Wagon.wav», craigsmith, sound 437086.
+https://freesound.org/people/craigsmith/sounds/437086/
+
+Цокот копыт — «G38-10-Horse Walks on Pavement.wav», craigsmith, sound 437103.
+https://freesound.org/people/craigsmith/sounds/437103/
+Удалён начальный технический фрагмент; оставлена лошадь на каменной мостовой.
+
+Шаги сапог — восстановлен прежний микс «Hiking Boot Footsteps on Stone»,
+Fission9, sound 521590, и «Footsteps_Mountain_Boots_Rock_Walk_Sequence_Mono.wav»,
+Nox_Sound, sound 558472.
+https://freesound.org/people/Fission9/sounds/521590/
+https://freesound.org/people/Nox_Sound/sounds/558472/
+Это отдельные отчётливые шаги по камню, а не мраморный вариант следующего выпуска.
+
+Человеческие голоса — «crowd int light whisper murmur hush medium room museum
+steps movement NYC, USA.flac», kyles, sound 452955.
+https://freesound.org/people/kyles/sounds/452955/
+Негромкий разговорный гомон в помещении, без музыки, стекла и посуды.
+
+Сверчки — высокочастотная часть «Crickets and Owl», gfrog, sound 159727.
+https://freesound.org/people/gfrog/sounds/159727/
+Совиные крики удалены фильтрацией; оставлен непрерывный стрекот сверчков.
+
+Птицы — дневной вариант использует Magnesus 723913, ночной — низкочастотные
+редкие крики из gfrog 159727. Выбор записи выполняется общей кнопкой дня/ночи,
+без остановки остальных слоёв.
+
+ТРЕВОЖНЫЕ ВАРИАНТЫ
+------------------
+Для деревни, города, таверны и торговой лавки подготовлены варианты без смеха,
+разговоров и весёлого гомона. Для рынка вместо плотной толпы используется отдельная
+запись подготовки прилавков с удалёнными голосами. Остальные дорожки при тревожном
+настроении не подменяются, а приглушаются программным регулятором усиления.
+
+ЕДИНАЯ ВЕРСИЯ ДОРОЖЕК
+--------------------
+Настройка плотности событий полностью удалена. Файлы sparse и dense больше не
+используются и не входят в дистрибутив. Для каждой атмосферы остаётся одна
+основная запись; у птиц есть только дневной и ночной варианты, а у перечисленных
+выше сцен — дополнительный тревожный вариант.
+
+Все 30 файлов локаций, погоды и окружения имеют длительность 120 секунд,
+частоту 44,1 кГц и стереофонический формат. Новые миксы сохранены с битрейтом
+128 кбит/с; неизменённые записи прежних выпусков — 96 кбит/с.
+
+ОТДЕЛЬНАЯ ЛИЦЕНЗИЯ CC BY 4.0 ДЛЯ ЗАПИСЕЙ РЫНКА
+---------------------------------------------
+«Medieval market», Metzik, 2016.
+https://freesound.org/people/Metzik/sounds/371222/
+
+«Setting up market stands 70m NL 150920_0780.wav», klankbeeld, 2015.
+https://freesound.org/people/klankbeeld/sounds/326754/
+
+Обе записи распространяются под Creative Commons Attribution 4.0 International:
+https://creativecommons.org/licenses/by/4.0/
+Изменения OmniBard: выбор фрагментов, перекодирование, регулировка громкости и
+зацикливание с перекрёстным затуханием. Указание авторства сохранено; лицензия
+не подразумевает поддержку OmniBard авторами.
+
+ОТДЕЛЬНАЯ ЛИЦЕНЗИЯ CC BY 4.0 ДЛЯ ГРЯЗЕВЫХ ПУЗЫРЕЙ
+------------------------------------------------
+«185071__oneirophile__swamp-gas-bubbling_Cleaned.wav», dheming, 2013.
+https://freesound.org/people/dheming/sounds/198300/
+Лицензия Creative Commons Attribution 4.0 International:
+https://creativecommons.org/licenses/by/4.0/
+
+Производная очищенная запись основана на «Swamp Gas Bubbling», Oneirophile, 2013:
+https://freesound.org/people/Oneirophile/sounds/185071/
+Оригинал также распространяется под CC BY 4.0.
+
+Изменения OmniBard: выбор фрагментов, фильтрация, изменение громкости,
+стереопанорамирование, зацикливание и смешивание с редкими записями лягушек и птиц.
+Указание авторства сохранено; лицензия не подразумевает поддержку OmniBard авторами.

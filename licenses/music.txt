@@ -1,0 +1,105 @@
+OmniBard — инструментальная музыка
+=================================
+
+В фоновой музыке используются 25 записанных инструментальных композиций без слов:
+15 произведений Scott Buckley и 10 произведений Kevin MacLeod.
+
+Лицензия для всех этих записей: Creative Commons Attribution 4.0 International
+(CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+
+У каждой из десяти локаций есть собственный набор из пяти композиций:
+покой, тайна, тревога, героика и бой. При каждом входе в локацию порядок этих
+пяти записей заново перемешивается. Некоторые записи входят в наборы разных
+локаций; в автономной библиотеке хранится 25 отдельных композиций.
+
+SCOTT BUCKLEY — ATTRIBUTION И ОФИЦИАЛЬНЫЕ СТРАНИЦЫ
+--------------------------------------------------
+Сайт автора: https://www.scottbuckley.com.au/
+
+'Into The Wilds' by Scott Buckley — released under CC BY 4.0.
+https://www.scottbuckley.com.au/library/into-the-wilds/
+
+'The Great Sea' by Scott Buckley — released under CC BY 4.0.
+https://www.scottbuckley.com.au/library/the-great-sea/
+
+'Amberlight' by Scott Buckley — released under CC BY 4.0.
+https://www.scottbuckley.com.au/library/amberlight/
+
+'Three Sheets To The Wind' by Scott Buckley — released under CC BY 4.0.
+https://www.scottbuckley.com.au/library/three-sheets-to-the-wind/
+
+'Path Through The Mountains' by Scott Buckley — released under CC BY 4.0.
+https://www.scottbuckley.com.au/library/path-through-the-mountains/
+
+'Call To Adventure' by Scott Buckley — released under CC BY 4.0.
+https://www.scottbuckley.com.au/library/call-to-adventure/
+
+'A Dragon's Lullaby (2023 Remaster)' by Scott Buckley — released under CC BY 4.0.
+https://www.scottbuckley.com.au/library/a-dragons-lullaby/
+
+'Glow' by Scott Buckley — released under CC BY 4.0.
+https://www.scottbuckley.com.au/library/glow/
+
+'Simplicity' by Scott Buckley — released under CC BY 4.0.
+https://www.scottbuckley.com.au/library/simplicity/
+
+'Home Was You' by Scott Buckley — released under CC BY 4.0.
+https://www.scottbuckley.com.au/library/home-was-you/
+
+'Clear Skies' by Scott Buckley — released under CC BY 4.0.
+https://www.scottbuckley.com.au/library/clear-skies/
+
+'Rise Above' by Scott Buckley — released under CC BY 4.0.
+https://www.scottbuckley.com.au/library/rise-above/
+
+'Age of Wonder' by Scott Buckley — released under CC BY 4.0.
+https://www.scottbuckley.com.au/library/age-of-wonder/
+
+'Rites of Passage' by Scott Buckley — released under CC BY 4.0.
+https://www.scottbuckley.com.au/library/rites-of-passage/
+
+'Hyperion' by Scott Buckley — released under CC BY 4.0.
+https://www.scottbuckley.com.au/library/hyperion/
+
+KEVIN MACLEOD — ATTRIBUTION И ОФИЦИАЛЬНЫЕ ЗАГРУЗКИ
+--------------------------------------------------
+Сайт автора: https://incompetech.com/
+
+'Lord of the Land' — Kevin MacLeod (incompetech.com), licensed under CC BY 4.0.
+https://incompetech.com/music/royalty-free/mp3-royaltyfree/Lord%20of%20the%20Land.mp3
+
+'Master of the Feast' — Kevin MacLeod (incompetech.com), licensed under CC BY 4.0.
+https://incompetech.com/music/royalty-free/mp3-royaltyfree/Master%20of%20the%20Feast.mp3
+
+'Teller of the Tales' — Kevin MacLeod (incompetech.com), licensed under CC BY 4.0.
+https://incompetech.com/music/royalty-free/mp3-royaltyfree/Teller%20of%20the%20Tales.mp3
+
+'Suonatore di Liuto' — Kevin MacLeod (incompetech.com), licensed under CC BY 4.0.
+https://incompetech.com/music/royalty-free/mp3-royaltyfree/Suonatore%20di%20Liuto.mp3
+
+'Drums of the Deep' — Kevin MacLeod (incompetech.com), licensed under CC BY 4.0.
+https://incompetech.com/music/royalty-free/mp3-royaltyfree/Drums%20of%20the%20Deep.mp3
+
+'Village Consort' — Kevin MacLeod (incompetech.com), licensed under CC BY 4.0.
+https://incompetech.com/music/royalty-free/mp3-royaltyfree/Village%20Consort.mp3
+
+'Village Dawn' — Kevin MacLeod (incompetech.com), licensed under CC BY 4.0.
+https://incompetech.com/music/royalty-free/mp3-royaltyfree/Village%20Dawn.mp3
+
+'Ascending the Vale' — Kevin MacLeod (incompetech.com), licensed under CC BY 4.0.
+https://incompetech.com/music/royalty-free/mp3-royaltyfree/Ascending%20the%20Vale.mp3
+
+'Skye Cuillin' — Kevin MacLeod (incompetech.com), licensed under CC BY 4.0.
+https://incompetech.com/music/royalty-free/mp3-royaltyfree/Skye%20Cuillin.mp3
+
+'Celtic Impulse' — Kevin MacLeod (incompetech.com), licensed under CC BY 4.0.
+https://incompetech.com/music/royalty-free/mp3-royaltyfree/Celtic%20Impulse.mp3
+
+ИЗМЕНЕНИЯ
+---------
+Записи перекодированы в MP3 с битрейтом 128 или 160 кбит/с. Полные музыкальные
+произведения сохранены без обрезания частей. В приложении фоновые композиции
+зацикливаются, могут смешиваться с атмосферой и сменяются плавным кроссфейдом.
+Авторство и названия сохранены. Лицензия не означает поддержку OmniBard авторами.
+
+Песни со словами для отдельной кнопки «Бард» описаны в licenses/bard.txt.

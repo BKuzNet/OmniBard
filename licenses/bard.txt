@@ -1,0 +1,48 @@
+OmniBard — песни барда
+======================
+
+Отдельный набор «Бард» содержит пять весёлых песен со словами в исполнении
+Marc Gunn. Песни автоматически следуют друг за другом в случайном порядке без
+повторов внутри пятипесенного цикла; после пятой песни порядок перемешивается
+заново. При включении барда фоновая музыка выключается кроссфейдом, а звуки
+локации, погоды и окружения продолжают воспроизводиться.
+
+ИСТОЧНИК
+--------
+Исполнитель: Marc Gunn
+Сайт: https://marcgunn.com/
+Альбом: Confessions of a Celtic Music Junkie
+Страница бесплатного альбома:
+https://marcgunn.com/free-cd-from-marc-gunn-confessions-of-a-celtic-music-junkie/
+Архив записей, опубликованный автором:
+https://traffic.libsyn.com/bellobard/MarcGunn-ConfessionsOfACelticMusicJunkie.zip
+Правила использования материалов автора:
+https://www.celticfolksongs.com/rules.html
+
+ЛИЦЕНЗИЯ И ОГРАНИЧЕНИЕ
+----------------------
+Creative Commons Attribution-NonCommercial-ShareAlike 2.5 Generic
+(CC BY-NC-SA 2.5): https://creativecommons.org/licenses/by-nc-sa/2.5/
+
+Эти песни разрешено использовать в OmniBard только в некоммерческих целях.
+При распространении изменённых аудиозаписей необходимо сохранить attribution
+и применить ту же лицензию CC BY-NC-SA 2.5 (ShareAlike). Для коммерческого
+использования требуется отдельное разрешение правообладателя.
+
+ATTRIBUTION
+-----------
+'Beer, Beer, Beer' — запись Marc Gunn, CC BY-NC-SA 2.5.
+'Don't Go Drinking With Hobbits' — запись Marc Gunn, CC BY-NC-SA 2.5.
+'Finnegan's Wake' — запись Marc Gunn, CC BY-NC-SA 2.5.
+'Gypsy Rover' — запись Marc Gunn, CC BY-NC-SA 2.5.
+'The Leprechaun' — запись Marc Gunn, CC BY-NC-SA 2.5.
+
+Источник всех пяти записей: альбом Confessions of a Celtic Music Junkie,
+https://marcgunn.com/free-cd-from-marc-gunn-confessions-of-a-celtic-music-junkie/
+
+ИЗМЕНЕНИЯ
+---------
+Полные записи перекодированы в MP3 с битрейтом 128 кбит/с без обрезания частей.
+В приложении отдельные песни не зацикливаются: после завершения текущей записи
+с плавным переходом начинается следующая. Авторство и названия сохранены.
+Указание лицензии не означает поддержку OmniBard исполнителем.
