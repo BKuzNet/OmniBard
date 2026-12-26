@@ -805,10 +805,10 @@ export const LOCATIONS = [
     id: "castle",
     title: "Замок и тронный зал",
     shortTitle: "Замок",
-    description: "Каменные своды крепости, тихий очаг и редкий скрип дубовых дверей.",
+    description: "Каменные своды крепости, тепло большого камина и покой зала.",
     artwork: "scenes/castle.jpg",
-    ambience: "audio/ambience/tavern.tense.normal.mp3",
-    ambienceTitle: "Тихий очаг, дерево и редкий скрип дверей без голосов",
+    ambience: "audio/effects/fireplace.normal.ogg",
+    ambienceTitle: "Уютный большой камин и мягкое тепло очага",
     outdoor: false,
     natureNight: false,
     hasTense: false,
@@ -844,10 +844,10 @@ export const LOCATIONS = [
     id: "crypt",
     title: "Склеп и руины",
     shortTitle: "Склеп",
-    description: "Древние каменные своды, гулкая пустота и тишина катакомб.",
+    description: "Древние каменные своды, давящая глубина и тишина катакомб.",
     artwork: "scenes/crypt.jpg",
-    ambience: "audio/ambience/crypt-hall.normal.mp3",
-    ambienceTitle: "Глубокое эхо каменного зала и древних сводов",
+    ambience: "audio/ambience/crypt-deep.normal.ogg",
+    ambienceTitle: "Глубокое мрачное эхо древних подземелий и склепов",
     outdoor: false,
     natureNight: false,
     hasTense: false,
@@ -872,8 +872,8 @@ export const LOCATIONS = [
     shortTitle: "Пустыня",
     description: "Сухой ветер в песчаных арках, караванные фонари и восточные мотивы.",
     artwork: "scenes/desert.jpg",
-    ambience: "audio/weather/wind.normal.mp3",
-    ambienceTitle: "Сухой пустынный ветер и простор дюн",
+    ambience: "audio/ambience/desert-mesa.normal.ogg",
+    ambienceTitle: "Сухой ветер пустынного каньона и простор дюн",
     outdoor: true,
     natureNight: false,
     hasTense: false,
@@ -923,6 +923,27 @@ export const WEATHER_LAYERS = [
     icon: "rain"
   },
   {
+    id: "rainTent",
+    title: "Дождь по палатке",
+    src: "audio/weather/rain-tent.normal.mp3",
+    description: "Стук капель по шатру на привале",
+    icon: "rain"
+  },
+  {
+    id: "rainLeaves",
+    title: "Дождь в лесу",
+    src: "audio/weather/rain-leaves.normal.mp3",
+    description: "Шум дождя по листве и кронам деревьев",
+    icon: "rain"
+  },
+  {
+    id: "heavyRain",
+    title: "Ливень",
+    src: "audio/weather/heavy-rain.normal.mp3",
+    description: "Сильный штормовой ливень стеной",
+    icon: "rain"
+  },
+  {
     id: "storm",
     title: "Гроза",
     src: "audio/weather/storm.normal.mp3",
@@ -945,147 +966,48 @@ export const WEATHER_LAYERS = [
   }
 ];
 
+export const ENV_GROUPS = [
+  { id: "water", title: "Огонь и вода" },
+  { id: "places", title: "Дорога и места" },
+  { id: "nature", title: "Природа и животные" },
+  { id: "mystic", title: "Мистика и мрак" }
+];
+
 export const ENV_LAYERS = [
-  {
-    id: "campfire",
-    title: "Костёр",
-    src: "audio/effects/campfire.normal.mp3",
-    description: "Горение дров и треск углей",
-    icon: "flame"
-  },
-  {
-    id: "river",
-    title: "Река рядом",
-    src: "audio/effects/river.normal.mp3",
-    description: "Близкое непрерывное течение",
-    icon: "droplets"
-  },
-  {
-    id: "waterfall",
-    title: "Водопад",
-    src: "audio/effects/waterfall.normal.mp3",
-    description: "Мощный поток падающей воды",
-    icon: "droplets"
-  },
-  {
-    id: "surf",
-    title: "Прибой",
-    src: "audio/effects/surf.normal.mp3",
-    description: "Морские волны на берегу",
-    icon: "waves"
-  },
-  {
-    id: "foliage",
-    title: "Шум листвы",
-    src: "audio/effects/foliage.normal.mp3",
-    description: "Шелест листьев и ветвей без птиц",
-    icon: "leaf"
-  },
-  {
-    id: "blacksmith",
-    title: "Кузница",
-    src: "audio/effects/blacksmith.normal.mp3",
-    description: "Молот и наковальня",
-    icon: "hammer"
-  },
-  {
-    id: "cauldron",
-    title: "Кипящий котёл",
-    src: "audio/effects/cauldron.normal.mp3",
-    description: "Бурление и кипение воды в котле",
-    icon: "cauldron"
-  },
-  {
-    id: "clock",
-    title: "Часы",
-    src: "audio/effects/clock.normal.mp3",
-    description: "Мерное тиканье механических часов",
-    icon: "clock"
-  },
-  {
-    id: "wagon",
-    title: "Скрип телеги",
-    src: "audio/effects/wagon.normal.mp3",
-    description: "Старая деревянная повозка и скрипящие оси",
-    icon: "caravan"
-  },
-  {
-    id: "hooves",
-    title: "Цокот копыт",
-    src: "audio/effects/hooves.normal.mp3",
-    description: "Лошадь шагает по каменной мостовой",
-    icon: "hooves"
-  },
-  {
-    id: "gallop",
-    title: "Галоп",
-    src: "audio/effects/gallop.normal.mp3",
-    description: "Быстрый топот скачущих коней",
-    icon: "hooves"
-  },
-  {
-    id: "boots",
-    title: "Шаги по камню",
-    src: "audio/effects/boots.normal.mp3",
-    description: "Отчётливые шаги сапог по камню",
-    icon: "footprints"
-  },
-  {
-    id: "snowsteps",
-    title: "Шаги по снегу",
-    src: "audio/effects/snowsteps.normal.mp3",
-    description: "Хруст зимней тропы под ногами",
-    icon: "footprints"
-  },
-  {
-    id: "voices",
-    title: "Голоса",
-    src: "audio/effects/voices.normal.mp3",
-    description: "Негромкий гомон людей в помещении",
-    icon: "voices"
-  },
-  {
-    id: "crickets",
-    title: "Сверчки",
-    src: "audio/effects/crickets.normal.mp3",
-    description: "Непрерывный стрекот сверчков",
-    icon: "crickets"
-  },
-  {
-    id: "birds",
-    title: "Птицы",
-    src: "audio/effects/birds.day.mp3",
-    description: "Дневные птицы днём и редкие ночные крики ночью",
-    icon: "birds"
-  },
-  {
-    id: "seagulls",
-    title: "Чайки",
-    src: "audio/effects/seagulls.normal.mp3",
-    description: "Крики морских чаек над гаванью",
-    icon: "birds"
-  },
-  {
-    id: "crows",
-    title: "Вороны",
-    src: "audio/effects/crows.normal.mp3",
-    description: "Карканье ворон над полем боя или руинами",
-    icon: "crow"
-  },
-  {
-    id: "owl",
-    title: "Сова",
-    src: "audio/effects/owl.normal.mp3",
-    description: "Уханье ночной совы в темноте",
-    icon: "birds"
-  },
-  {
-    id: "wolf",
-    title: "Волки",
-    src: "audio/effects/wolf.normal.mp3",
-    description: "Далёкий волчий вой в ночном лесу",
-    icon: "wolf"
-  }
+  // Огонь и вода
+  { id: "campfire", group: "water", title: "Костёр", src: "audio/effects/campfire.normal.mp3", description: "Горение дров и треск углей", icon: "flame" },
+  { id: "fireplace", group: "water", title: "Камин", src: "audio/effects/fireplace.normal.ogg", description: "Уютный домашний камин в таверне или замке", icon: "hearth" },
+  { id: "river", group: "water", title: "Река рядом", src: "audio/effects/river.normal.mp3", description: "Близкое непрерывное течение", icon: "droplets" },
+  { id: "waterfall", group: "water", title: "Водопад", src: "audio/effects/waterfall.normal.mp3", description: "Мощный поток падающей воды", icon: "droplets" },
+  { id: "surf", group: "water", title: "Прибой", src: "audio/effects/surf.normal.mp3", description: "Морские волны на берегу", icon: "waves" },
+  { id: "underwater", group: "water", title: "Под водой", src: "audio/effects/underwater.normal.mp3", description: "Глубокое погружение и подводный мир", icon: "waves" },
+  // Дорога и места
+  { id: "library", group: "places", title: "Библиотека", src: "audio/effects/library.normal.mp3", description: "Тихий архив и шелест страниц книг", icon: "book" },
+  { id: "blacksmith", group: "places", title: "Кузница", src: "audio/effects/blacksmith.normal.mp3", description: "Молот и наковальня", icon: "hammer" },
+  { id: "cauldron", group: "places", title: "Кипящий котёл", src: "audio/effects/cauldron.normal.mp3", description: "Бурление и кипение воды в котле", icon: "cauldron" },
+  { id: "clock", group: "places", title: "Часы", src: "audio/effects/clock.normal.mp3", description: "Мерное тиканье механических часов", icon: "clock" },
+  { id: "voices", group: "places", title: "Голоса", src: "audio/effects/voices.normal.mp3", description: "Негромкий гомон людей в помещении", icon: "voices" },
+  { id: "boat", group: "places", title: "Вёсельная лодка", src: "audio/effects/boat.normal.mp3", description: "Плеск вёсел и движение лодки по воде", icon: "ship" },
+  { id: "wagon", group: "places", title: "Скрип телеги", src: "audio/effects/wagon.normal.mp3", description: "Старая деревянная повозка и скрипящие оси", icon: "caravan" },
+  { id: "hooves", group: "places", title: "Цокот копыт", src: "audio/effects/hooves.normal.mp3", description: "Лошадь шагает по каменной мостовой", icon: "hooves" },
+  { id: "gallop", group: "places", title: "Галоп", src: "audio/effects/gallop.normal.mp3", description: "Быстрый топот скачущих коней", icon: "hooves" },
+  { id: "boots", group: "places", title: "Шаги по камню", src: "audio/effects/boots.normal.mp3", description: "Отчётливые шаги сапог по камню", icon: "footprints" },
+  { id: "leafsteps", group: "places", title: "Шаги по листве", src: "audio/effects/leafsteps.normal.mp3", description: "Шорох шагов по лесной тропе", icon: "footprints" },
+  { id: "snowsteps", group: "places", title: "Шаги по снегу", src: "audio/effects/snowsteps.normal.mp3", description: "Хруст зимней тропы под ногами", icon: "footprints" },
+  // Природа и животные
+  { id: "foliage", group: "nature", title: "Шум листвы", src: "audio/effects/foliage.normal.mp3", description: "Шелест листьев и ветвей без птиц", icon: "leaf" },
+  { id: "birds", group: "nature", title: "Птицы", src: "audio/effects/birds.day.mp3", description: "Дневные птицы днём и редкие ночные крики ночью", icon: "birds" },
+  { id: "crickets", group: "nature", title: "Сверчки", src: "audio/effects/crickets.normal.mp3", description: "Непрерывный стрекот сверчков", icon: "crickets" },
+  { id: "frogs", group: "nature", title: "Лягушки", src: "audio/effects/frogs.normal.mp3", description: "Вечерние лягушки у болота или пруда", icon: "droplets" },
+  { id: "seagulls", group: "nature", title: "Чайки", src: "audio/effects/seagulls.normal.mp3", description: "Крики морских чаек над гаванью", icon: "birds" },
+  { id: "crows", group: "nature", title: "Вороны", src: "audio/effects/crows.normal.mp3", description: "Карканье ворон над полем боя или руинами", icon: "crow" },
+  { id: "owl", group: "nature", title: "Сова", src: "audio/effects/owl.normal.mp3", description: "Уханье ночной совы в темноте", icon: "birds" },
+  { id: "wolf", group: "nature", title: "Волки", src: "audio/effects/wolf.normal.mp3", description: "Далёкий волчий вой в ночном лесу", icon: "wolf" },
+  { id: "dogs", group: "nature", title: "Собаки вдали", src: "audio/effects/dogs.normal.mp3", description: "Отдалённый лай собак в деревне или у заставы", icon: "wolf" },
+  // Мистика и мрак
+  { id: "abyss", group: "mystic", title: "Глубины бездны", src: "audio/effects/abyss.normal.ogg", description: "Давящий подземный фон тёмных планов и руин", icon: "skull" },
+  { id: "ritual", group: "mystic", title: "Ритуал (чаша)", src: "audio/effects/ritual.normal.mp3", description: "Резонанс поющей чаши для алтаря и магии", icon: "sparkle" },
+  { id: "chimes", group: "mystic", title: "Колокольчики", src: "audio/effects/chimes.normal.mp3", description: "Перезвон ветряных колокольчиков у храма", icon: "bell" }
 ];
 
 export const MOODS = [
@@ -1296,7 +1218,7 @@ export function resolveAmbiencePath(basePath, id, scene) {
 export function getAtmosphereMultiplier(scene, kind, id) {
   if (kind !== "ambience" && kind !== "effect") return 1;
   const moodScale = { calm: 1, mystery: 0.92, tense: 0.82, heroic: 0.96, tragic: 0.88 }[scene.mood] ?? 1;
-  if (scene.timeOfDay === "day" || id === "crickets" || id === "birds" || id === "owl" || id === "wolf") {
+  if (scene.timeOfDay === "day" || id === "crickets" || id === "birds" || id === "owl" || id === "wolf" || id === "frogs" || id === "abyss") {
     return moodScale;
   }
   return moodScale * (kind === "ambience" ? 0.62 : 0.84);

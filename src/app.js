@@ -4,6 +4,7 @@ import { AudioEngine } from "./audio-engine.js";
 import {
   BUILTIN_PRESETS,
   DEFAULT_VOLUMES,
+  ENV_GROUPS,
   ENV_LAYERS,
   INTENSITIES,
   LOCATIONS,
@@ -867,34 +868,40 @@ export class OmniBardApp {
     el.innerHTML = `
       <div class="panel-head">
         <h2>${iconSvg("flame", 16)} Окружение</h2>
-        <span class="sub">${ENV_LAYERS.length} живых записей в любых сочетаниях</span>
-      </div>
-      <div class="tiles-grid">
-        <div class="sound-tile ${sc.effects.length === 0 ? "is-active" : ""}">
-          <button type="button" class="sound-tile-btn" data-env-clear="1">
-            ${iconSvg("mute", 16)}
-            <span class="title">Всё выкл.</span>
-          </button>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span class="sub">${ENV_LAYERS.length} живых записей</span>
+          ${sc.effects.length > 0 ? `<button type="button" class="add-audio-btn" data-env-clear="1">${iconSvg("mute", 12)} Выкл. все (${sc.effects.length})</button>` : ""}
         </div>
-        ${ENV_LAYERS.map((e) => {
-          const active = sc.effects.includes(e.id);
-          const vol = Math.round((sc.trackVolumes[`effect:${e.id}`] ?? 1) * 100);
-          return `
-            <div class="sound-tile ${active ? "is-active" : ""}" title="${escapeHtml(e.description)}">
-              <button type="button" class="sound-tile-btn" data-env="${e.id}">
-                ${iconSvg(e.icon, 16)}
-                <span class="title">${escapeHtml(e.title)}</span>
-              </button>
-              ${active ? `
-                <div class="tile-slider-wrap">
-                  <input type="range" class="range mini" data-track-vol="effect:${e.id}" min="0" max="100" value="${vol}">
-                  <span>${vol}</span>
-                </div>
-              ` : ""}
-            </div>
-          `;
-        }).join("")}
       </div>
+
+      ${ENV_GROUPS.map((grp) => {
+        const items = ENV_LAYERS.filter((e) => e.group === grp.id);
+        return `
+          <div class="env-subgroup">
+            <div class="env-subgroup-title">${escapeHtml(grp.title)}</div>
+            <div class="tiles-grid">
+              ${items.map((e) => {
+                const active = sc.effects.includes(e.id);
+                const vol = Math.round((sc.trackVolumes[`effect:${e.id}`] ?? 1) * 100);
+                return `
+                  <div class="sound-tile ${active ? "is-active" : ""}" title="${escapeHtml(e.description)}">
+                    <button type="button" class="sound-tile-btn" data-env="${e.id}">
+                      ${iconSvg(e.icon, 16)}
+                      <span class="title">${escapeHtml(e.title)}</span>
+                    </button>
+                    ${active ? `
+                      <div class="tile-slider-wrap">
+                        <input type="range" class="range mini" data-track-vol="effect:${e.id}" min="0" max="100" value="${vol}">
+                        <span>${vol}</span>
+                      </div>
+                    ` : ""}
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      }).join("")}
     `;
   }
 

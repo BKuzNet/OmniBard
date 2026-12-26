@@ -657,6 +657,21 @@ input:focus-visible {
 .inline-vol span { font-size: 10.5px; color: var(--paper-500); width: 26px; text-align: right; font-variant-numeric: tabular-nums; }
 
 /* Sound Tiles */
+.env-subgroup {
+  margin-bottom: 14px;
+}
+.env-subgroup:last-child {
+  margin-bottom: 0;
+}
+.env-subgroup-title {
+  font-size: 11px;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--paper-500);
+  margin-bottom: 7px;
+}
+
 .tiles-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));

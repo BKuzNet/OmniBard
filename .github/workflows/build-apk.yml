@@ -59,15 +59,15 @@ jobs:
         id: ver
         run: |
           if [ "${{ github.ref_name }}" = "main" ]; then
-            echo "tag=v2.1" >> "$GITHUB_OUTPUT"
-            echo "apk=OmniBard-2.1.apk" >> "$GITHUB_OUTPUT"
+            echo "tag=v2.4" >> "$GITHUB_OUTPUT"
+            echo "apk=OmniBard-2.4.apk" >> "$GITHUB_OUTPUT"
             echo "prerelease=false" >> "$GITHUB_OUTPUT"
-            echo "title=OmniBard 2.1 (Android APK)" >> "$GITHUB_OUTPUT"
+            echo "title=OmniBard 2.4 (Android APK)" >> "$GITHUB_OUTPUT"
           else
-            echo "tag=v2.3-beta" >> "$GITHUB_OUTPUT"
-            echo "apk=OmniBard-2.3-beta.apk" >> "$GITHUB_OUTPUT"
+            echo "tag=v2.4-beta" >> "$GITHUB_OUTPUT"
+            echo "apk=OmniBard-2.4-beta.apk" >> "$GITHUB_OUTPUT"
             echo "prerelease=true" >> "$GITHUB_OUTPUT"
-            echo "title=OmniBard 2.3 Beta (только реальные записи, без SFX и синтеза)" >> "$GITHUB_OUTPUT"
+            echo "title=OmniBard 2.4 Beta (${{ github.ref_name }})" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Prepare APK file

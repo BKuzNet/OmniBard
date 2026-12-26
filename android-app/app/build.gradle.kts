@@ -11,8 +11,8 @@ android {
         applicationId = "com.omnibard.app"
         minSdk = 24
         targetSdk = 35
-        versionCode = 23
-        versionName = "2.3-beta"
+        versionCode = 24
+        versionName = "2.4"
     }
 
     buildTypes {
