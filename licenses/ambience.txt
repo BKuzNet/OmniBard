@@ -224,3 +224,45 @@ https://freesound.org/people/Oneirophile/sounds/185071/
 Изменения OmniBard: выбор фрагментов, фильтрация, изменение громкости,
 стереопанорамирование, зацикливание и смешивание с редкими записями лягушек и птиц.
 Указание авторства сохранено; лицензия не подразумевает поддержку OmniBard авторами.
+
+ДОПОЛНИТЕЛЬНЫЕ ПОЛЕВЫЕ ЗАПИСИ (ВЕРСИЯ 2.3)
+------------------------------------------
+Следующие 13 реальных полевых записей добавлены из открытого каталога Moodist
+(https://github.com/remvze/moodist, MIT License; сами аудиозаписи распространяются
+под CC0 1.0 Public Domain и Pixabay Content License):
+- Дождь за окном (rain-window.normal.mp3)
+- Вьюга / метель (blizzard.normal.mp3)
+- Парусный корабль в море (sailboat.normal.mp3)
+- Каменный зал / своды склепа (crypt-hall.normal.mp3)
+- Кипящий котёл (cauldron.normal.mp3)
+- Механические часы (clock.normal.mp3)
+- Чайки (seagulls.normal.mp3)
+- Вороны (crows.normal.mp3)
+- Волки (wolf.normal.mp3)
+- Сова (owl.normal.mp3)
+- Галоп коней (gallop.normal.mp3)
+- Шаги по снегу (snowsteps.normal.mp3)
+- Водопад (waterfall.normal.mp3)
+
+ДОПОЛНИТЕЛЬНЫЕ ПОЛЕВЫЕ ЗАПИСИ (ВЕРСИЯ 2.4)
+------------------------------------------
+Из Moodist (MIT / CC0 / Pixabay):
+- Дождь по палатке (rain-tent.normal.mp3)
+- Дождь по листве в лесу (rain-leaves.normal.mp3)
+- Ливень (heavy-rain.normal.mp3)
+- Вёсельная лодка (boat.normal.mp3)
+- Библиотека (library.normal.mp3)
+- Шаги по листве (leafsteps.normal.mp3)
+- Под водой (underwater.normal.mp3)
+- Ритуал / поющая чаша (ritual.normal.mp3)
+- Колокольчики на ветру (chimes.normal.mp3)
+- Лягушки (frogs.normal.mp3)
+- Собаки вдали (dogs.normal.mp3)
+
+Из Blanket (https://github.com/rafaelmardojai/blanket):
+- Камин (fireplace.normal.ogg) - ezwa, Public Domain (SoundBible)
+
+Из CreativeMD/AmbientSounds (LGPL-3.0, https://github.com/CreativeMD/AmbientSounds):
+- Ветер пустынного каньона (desert-mesa.normal.ogg)
+- Глубина склепа и подземелий (crypt-deep.normal.ogg)
+- Глубины бездны (abyss.normal.ogg)

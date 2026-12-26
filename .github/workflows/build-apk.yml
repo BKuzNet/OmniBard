@@ -2,7 +2,7 @@ name: Build OmniBard Android APK
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, "feature/**" ]
   workflow_dispatch:
 
 permissions:
@@ -20,6 +20,20 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22"
+
+      - name: Optimize high-bitrate MP3s to 128 kbps (keeps APK lean)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          count=0
+          for f in audio/music/*.mp3; do
+            br=$(ffprobe -v error -select_streams a:0 -show_entries stream=bit_rate -of default=nw=1:nk=1 "$f" || echo 0)
+            if [ "${br:-0}" -gt 170000 ]; then
+              ffmpeg -y -v error -i "$f" -codec:a libmp3lame -b:a 128k -ar 44100 -ac 2 "${f}.tmp.mp3"
+              mv "${f}.tmp.mp3" "$f"
+              count=$((count + 1))
+            fi
+          done
+          echo "Optimized $count high-bitrate MP3 files to 128 kbps"
 
       - name: Build web bundle and sync Android assets
         run: |
@@ -41,20 +55,36 @@ jobs:
         working-directory: android-app
         run: gradle assembleDebug --no-daemon
 
+      - name: Determine version and APK filename
+        id: ver
+        run: |
+          if [ "${{ github.ref_name }}" = "main" ]; then
+            echo "tag=v2.4" >> "$GITHUB_OUTPUT"
+            echo "apk=OmniBard-2.4.apk" >> "$GITHUB_OUTPUT"
+            echo "prerelease=false" >> "$GITHUB_OUTPUT"
+            echo "title=OmniBard 2.4 (Android APK)" >> "$GITHUB_OUTPUT"
+          else
+            echo "tag=v2.4-beta" >> "$GITHUB_OUTPUT"
+            echo "apk=OmniBard-2.4-beta.apk" >> "$GITHUB_OUTPUT"
+            echo "prerelease=true" >> "$GITHUB_OUTPUT"
+            echo "title=OmniBard 2.4 Beta (${{ github.ref_name }})" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Prepare APK file
-        run: cp android-app/app/build/outputs/apk/debug/app-debug.apk OmniBard-2.1.apk
+        run: cp android-app/app/build/outputs/apk/debug/app-debug.apk "${{ steps.ver.outputs.apk }}"
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: OmniBard-2.1-APK
-          path: OmniBard-2.1.apk
+          name: ${{ steps.ver.outputs.apk }}
+          path: ${{ steps.ver.outputs.apk }}
 
       - name: Publish GitHub Release with APK
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v2.1
-          name: OmniBard 2.1 (Android APK)
-          body: "Автоматическая сборка OmniBard 2.1 для Android: 15 локаций, 35 оркестровых треков (включая 10 новых боевых и мрачных), 22 SFX, режим боя, фильтр помещения, 2 стиля барда."
-          files: OmniBard-2.1.apk
-          make_latest: true
+          tag_name: ${{ steps.ver.outputs.tag }}
+          name: ${{ steps.ver.outputs.title }}
+          body: "Автоматическая сборка OmniBard (с оптимизацией битрейта MP3 до 128 кбит/с через ffmpeg). Ветка: ${{ github.ref_name }}."
+          files: ${{ steps.ver.outputs.apk }}
+          prerelease: ${{ steps.ver.outputs.prerelease }}
+          make_latest: ${{ steps.ver.outputs.prerelease == 'false' }}

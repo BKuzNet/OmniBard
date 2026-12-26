@@ -354,6 +354,126 @@ const MUSIC_TRACKS = {
     moods: ["tense", "mystery"],
     combat: false,
     sourceUrl: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Shadowlands%207%20-%20Codex.mp3"
+  },
+  fiveArmies: {
+    id: "fiveArmies",
+    title: "Five Armies",
+    composer: "Kevin MacLeod",
+    src: "audio/music/five-armies.mp3",
+    duration: 156,
+    moods: ["heroic", "tense"],
+    combat: true,
+    sourceUrl: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Five%20Armies.mp3"
+  },
+  blackVortex: {
+    id: "blackVortex",
+    title: "Black Vortex",
+    composer: "Kevin MacLeod",
+    src: "audio/music/black-vortex.mp3",
+    duration: 170,
+    moods: ["tense"],
+    combat: true,
+    sourceUrl: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Black%20Vortex.mp3"
+  },
+  finalCount: {
+    id: "finalCount",
+    title: "Final Count",
+    composer: "Kevin MacLeod",
+    src: "audio/music/final-count.mp3",
+    duration: 203,
+    moods: ["tense", "tragic"],
+    combat: true,
+    sourceUrl: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Final%20Count.mp3"
+  },
+  theDread: {
+    id: "theDread",
+    title: "The Dread",
+    composer: "Kevin MacLeod",
+    src: "audio/music/the-dread.mp3",
+    duration: 215,
+    moods: ["tense", "mystery"],
+    combat: false,
+    sourceUrl: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/The%20Dread.mp3"
+  },
+  longNoteTwo: {
+    id: "longNoteTwo",
+    title: "Long Note Two",
+    composer: "Kevin MacLeod",
+    src: "audio/music/long-note-two.mp3",
+    duration: 462,
+    moods: ["tragic", "mystery"],
+    combat: false,
+    sourceUrl: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Long%20Note%20Two.mp3"
+  },
+  lostTime: {
+    id: "lostTime",
+    title: "Lost Time",
+    composer: "Kevin MacLeod",
+    src: "audio/music/lost-time.mp3",
+    duration: 227,
+    moods: ["tragic", "calm"],
+    combat: false,
+    sourceUrl: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Lost%20Time.mp3"
+  },
+  heartbreaking: {
+    id: "heartbreaking",
+    title: "Heartbreaking",
+    composer: "Kevin MacLeod",
+    src: "audio/music/heartbreaking.mp3",
+    duration: 200,
+    moods: ["tragic"],
+    combat: false,
+    sourceUrl: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Heartbreaking.mp3"
+  },
+  minstrelGuild: {
+    id: "minstrelGuild",
+    title: "Minstrel Guild",
+    composer: "Kevin MacLeod",
+    src: "audio/music/minstrel-guild.mp3",
+    duration: 186,
+    moods: ["calm", "heroic"],
+    combat: false,
+    sourceUrl: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Minstrel%20Guild.mp3"
+  },
+  folkRound: {
+    id: "folkRound",
+    title: "Folk Round",
+    composer: "Kevin MacLeod",
+    src: "audio/music/folk-round.mp3",
+    duration: 184,
+    moods: ["calm", "heroic"],
+    combat: false,
+    sourceUrl: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Folk%20Round.mp3"
+  },
+  pippinHunchback: {
+    id: "pippinHunchback",
+    title: "Pippin the Hunchback",
+    composer: "Kevin MacLeod",
+    src: "audio/music/pippin-the-hunchback.mp3",
+    duration: 193,
+    moods: ["calm", "mystery"],
+    combat: false,
+    sourceUrl: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Pippin%20the%20Hunchback.mp3"
+  },
+  desertCity: {
+    id: "desertCity",
+    title: "Desert City",
+    composer: "Kevin MacLeod",
+    src: "audio/music/desert-city.mp3",
+    duration: 89,
+    moods: ["calm", "mystery"],
+    combat: false,
+    sourceUrl: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Desert%20City.mp3"
+  },
+  achaidhCheide: {
+    id: "achaidhCheide",
+    title: "Achaidh Cheide",
+    composer: "Kevin MacLeod",
+    src: "audio/music/achaidh-cheide.mp3",
+    duration: 134,
+    moods: ["calm", "heroic"],
+    combat: false,
+    sourceUrl: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Achaidh%20Cheide.mp3"
   }
 };
 
@@ -362,111 +482,153 @@ const LOCATION_MUSIC_POOLS = {
   forest: {
     calm: ["mountains", "clearSkies", "amberlight", "skyeCuillin"],
     mystery: ["dragonLullaby", "tellerOfTales", "mountains", "unseenHorrors"],
-    tense: ["darkling", "theEscalation", "unseenHorrors", "lordOfLand"],
+    tense: ["darkling", "theEscalation", "unseenHorrors", "theDread"],
     heroic: ["wilds", "adventure", "riseAbove", "crusade"],
-    combat: ["clashDefiant", "volatileReaction", "stormfront", "drumsOfDeep", "celticImpulse"]
+    tragic: ["heartbreaking", "lostTime", "longNoteTwo", "homeWasYou"],
+    combat: ["clashDefiant", "volatileReaction", "blackVortex", "stormfront", "fiveArmies"]
   },
   village: {
-    calm: ["villageConsort", "villageDawn", "amberlight", "homeWasYou", "simplicity"],
+    calm: ["folkRound", "villageConsort", "villageDawn", "pippinHunchback", "amberlight"],
     mystery: ["tellerOfTales", "homeWasYou", "amberlight", "glow"],
     tense: ["theEscalation", "oppressiveGloom", "lordOfLand", "darkling"],
-    heroic: ["adventure", "wilds", "clearSkies", "riseAbove"],
-    combat: ["clashDefiant", "crusade", "volatileReaction", "adventure", "celticImpulse"]
+    heroic: ["adventure", "wilds", "clearSkies", "achaidhCheide"],
+    tragic: ["heartbreaking", "lostTime", "homeWasYou", "longNoteTwo"],
+    combat: ["clashDefiant", "crusade", "volatileReaction", "fiveArmies", "celticImpulse"]
   },
   city: {
-    calm: ["villageConsort", "suonatoreLiuto", "amberlight", "simplicity"],
+    calm: ["minstrelGuild", "villageConsort", "suonatoreLiuto", "amberlight"],
     mystery: ["tellerOfTales", "ascendingVale", "ageOfWonder", "lordOfLand"],
-    tense: ["theEscalation", "oppressiveGloom", "hyperion", "lordOfLand"],
-    heroic: ["crusade", "hyperion", "riseAbove", "adventure"],
-    combat: ["clashDefiant", "crusade", "stormfront", "volatileReaction", "hyperion"]
+    tense: ["theEscalation", "oppressiveGloom", "hyperion", "theDread"],
+    heroic: ["crusade", "fiveArmies", "hyperion", "riseAbove"],
+    tragic: ["lostTime", "heartbreaking", "longNoteTwo", "heroDown"],
+    combat: ["clashDefiant", "fiveArmies", "crusade", "blackVortex", "stormfront"]
   },
   market: {
-    calm: ["masterOfFeast", "suonatoreLiuto", "villageConsort", "villageDawn"],
-    mystery: ["tellerOfTales", "skyeCuillin", "amberlight"],
+    calm: ["minstrelGuild", "folkRound", "masterOfFeast", "suonatoreLiuto"],
+    mystery: ["pippinHunchback", "tellerOfTales", "skyeCuillin"],
     tense: ["theEscalation", "lordOfLand", "darkling"],
-    heroic: ["threeSheets", "celticImpulse", "adventure", "masterOfFeast"],
-    combat: ["volatileReaction", "threeSheets", "clashDefiant", "celticImpulse", "stormfront"]
+    heroic: ["achaidhCheide", "threeSheets", "celticImpulse", "adventure"],
+    tragic: ["lostTime", "heartbreaking", "homeWasYou"],
+    combat: ["volatileReaction", "threeSheets", "clashDefiant", "blackVortex", "celticImpulse"]
   },
   tavern: {
-    calm: ["suonatoreLiuto", "masterOfFeast", "villageConsort", "homeWasYou"],
-    mystery: ["tellerOfTales", "skyeCuillin", "amberlight"],
+    calm: ["minstrelGuild", "folkRound", "suonatoreLiuto", "pippinHunchback", "masterOfFeast"],
+    mystery: ["tellerOfTales", "pippinHunchback", "skyeCuillin"],
     tense: ["darkling", "theEscalation", "lordOfLand"],
-    heroic: ["threeSheets", "celticImpulse", "masterOfFeast", "adventure"],
-    combat: ["threeSheets", "volatileReaction", "clashDefiant", "celticImpulse", "drumsOfDeep"]
+    heroic: ["achaidhCheide", "threeSheets", "celticImpulse", "masterOfFeast"],
+    tragic: ["lostTime", "heartbreaking", "homeWasYou"],
+    combat: ["threeSheets", "volatileReaction", "clashDefiant", "celticImpulse", "blackVortex"]
   },
   shop: {
-    calm: ["simplicity", "villageDawn", "glow", "suonatoreLiuto", "homeWasYou"],
+    calm: ["simplicity", "pippinHunchback", "villageDawn", "glow", "suonatoreLiuto"],
     mystery: ["glow", "tellerOfTales", "ageOfWonder"],
-    tense: ["unseenHorrors", "darkling", "lordOfLand"],
-    heroic: ["masterOfFeast", "clearSkies", "adventure"],
+    tense: ["unseenHorrors", "darkling", "theDread"],
+    heroic: ["minstrelGuild", "masterOfFeast", "clearSkies"],
+    tragic: ["lostTime", "heartbreaking", "homeWasYou"],
     combat: ["volatileReaction", "clashDefiant", "threeSheets", "drumsOfDeep"]
   },
   swamp: {
     calm: ["glow", "homeWasYou", "mountains"],
-    mystery: ["unseenHorrors", "shadowlandsCodex", "dragonLullaby", "glow"],
-    tense: ["oppressiveGloom", "darkling", "unseenHorrors", "shadowlandsCodex"],
+    mystery: ["theDread", "unseenHorrors", "shadowlandsCodex", "dragonLullaby"],
+    tense: ["oppressiveGloom", "theDread", "darkling", "unseenHorrors"],
     heroic: ["ritesOfPassage", "wilds", "hyperion"],
-    combat: ["stormfront", "volatileReaction", "darkling", "drumsOfDeep", "heroDown"]
+    tragic: ["longNoteTwo", "heartbreaking", "oppressiveGloom", "lostTime"],
+    combat: ["blackVortex", "stormfront", "volatileReaction", "darkling", "finalCount"]
   },
   river: {
     calm: ["clearSkies", "skyeCuillin", "sea", "amberlight"],
     mystery: ["sea", "mountains", "ageOfWonder", "glow"],
     tense: ["theEscalation", "ritesOfPassage", "darkling"],
     heroic: ["riseAbove", "wilds", "adventure", "sea"],
-    combat: ["clashDefiant", "stormfront", "volatileReaction", "ritesOfPassage", "hyperion"]
+    tragic: ["heartbreaking", "lostTime", "longNoteTwo", "homeWasYou"],
+    combat: ["clashDefiant", "stormfront", "volatileReaction", "fiveArmies", "blackVortex"]
   },
   dungeon: {
-    calm: ["glow", "dragonLullaby", "oppressiveGloom"],
-    mystery: ["shadowlandsCodex", "unseenHorrors", "darkling", "dragonLullaby"],
-    tense: ["oppressiveGloom", "darkling", "unseenHorrors", "shadowlandsCodex", "theEscalation"],
-    heroic: ["heroDown", "ritesOfPassage", "hyperion"],
-    combat: ["volatileReaction", "clashDefiant", "stormfront", "heroDown", "drumsOfDeep"]
+    calm: ["longNoteTwo", "glow", "dragonLullaby", "oppressiveGloom"],
+    mystery: ["theDread", "shadowlandsCodex", "unseenHorrors", "darkling"],
+    tense: ["oppressiveGloom", "theDread", "darkling", "unseenHorrors", "shadowlandsCodex"],
+    heroic: ["finalCount", "heroDown", "ritesOfPassage"],
+    tragic: ["longNoteTwo", "oppressiveGloom", "heroDown", "heartbreaking"],
+    combat: ["finalCount", "blackVortex", "volatileReaction", "clashDefiant", "stormfront"]
   },
   shrine: {
     calm: ["villageDawn", "simplicity", "homeWasYou", "glow"],
-    mystery: ["ageOfWonder", "shadowlandsCodex", "dragonLullaby", "ascendingVale"],
-    tense: ["oppressiveGloom", "unseenHorrors", "ritesOfPassage", "theEscalation"],
-    heroic: ["ascendingVale", "ageOfWonder", "crusade", "riseAbove"],
-    combat: ["heroDown", "clashDefiant", "crusade", "ritesOfPassage", "hyperion"]
+    mystery: ["ageOfWonder", "shadowlandsCodex", "dragonLullaby", "longNoteTwo"],
+    tense: ["finalCount", "oppressiveGloom", "unseenHorrors", "theDread"],
+    heroic: ["ascendingVale", "ageOfWonder", "crusade", "fiveArmies"],
+    tragic: ["heartbreaking", "longNoteTwo", "lostTime", "heroDown"],
+    combat: ["finalCount", "heroDown", "fiveArmies", "clashDefiant", "crusade"]
   },
   castle: {
-    calm: ["suonatoreLiuto", "amberlight", "simplicity", "villageConsort"],
+    calm: ["suonatoreLiuto", "minstrelGuild", "amberlight", "villageConsort"],
     mystery: ["ageOfWonder", "ascendingVale", "oppressiveGloom", "lordOfLand"],
-    tense: ["theEscalation", "oppressiveGloom", "lordOfLand", "heroDown"],
-    heroic: ["crusade", "hyperion", "riseAbove", "adventure"],
-    combat: ["crusade", "clashDefiant", "heroDown", "volatileReaction", "hyperion"]
+    tense: ["theEscalation", "oppressiveGloom", "finalCount", "heroDown"],
+    heroic: ["fiveArmies", "crusade", "hyperion", "riseAbove"],
+    tragic: ["heartbreaking", "heroDown", "lostTime", "longNoteTwo"],
+    combat: ["fiveArmies", "crusade", "finalCount", "clashDefiant", "blackVortex"]
   },
   ship: {
-    calm: ["sea", "clearSkies", "skyeCuillin", "amberlight"],
+    calm: ["sea", "achaidhCheide", "clearSkies", "skyeCuillin"],
     mystery: ["sea", "mountains", "unseenHorrors", "tellerOfTales"],
-    tense: ["theEscalation", "stormfront", "ritesOfPassage", "darkling"],
-    heroic: ["threeSheets", "wilds", "riseAbove", "adventure"],
-    combat: ["stormfront", "clashDefiant", "volatileReaction", "threeSheets", "crusade"]
+    tense: ["theEscalation", "stormfront", "ritesOfPassage", "theDread"],
+    heroic: ["threeSheets", "achaidhCheide", "wilds", "riseAbove"],
+    tragic: ["lostTime", "longNoteTwo", "heartbreaking", "heroDown"],
+    combat: ["stormfront", "blackVortex", "clashDefiant", "volatileReaction", "threeSheets"]
   },
   winter: {
     calm: ["mountains", "homeWasYou", "glow", "clearSkies"],
-    mystery: ["mountains", "unseenHorrors", "dragonLullaby", "shadowlandsCodex"],
-    tense: ["oppressiveGloom", "theEscalation", "unseenHorrors", "darkling"],
-    heroic: ["riseAbove", "crusade", "wilds", "hyperion"],
-    combat: ["heroDown", "stormfront", "clashDefiant", "crusade", "ritesOfPassage"]
+    mystery: ["longNoteTwo", "mountains", "unseenHorrors", "dragonLullaby"],
+    tense: ["oppressiveGloom", "theDread", "theEscalation", "unseenHorrors"],
+    heroic: ["fiveArmies", "riseAbove", "crusade", "wilds"],
+    tragic: ["heartbreaking", "longNoteTwo", "lostTime", "heroDown"],
+    combat: ["finalCount", "heroDown", "stormfront", "fiveArmies", "clashDefiant"]
   },
   crypt: {
-    calm: ["oppressiveGloom", "shadowlandsCodex", "dragonLullaby"],
-    mystery: ["shadowlandsCodex", "unseenHorrors", "oppressiveGloom", "darkling"],
-    tense: ["oppressiveGloom", "shadowlandsCodex", "unseenHorrors", "darkling", "drumsOfDeep"],
-    heroic: ["heroDown", "ritesOfPassage", "hyperion"],
-    combat: ["heroDown", "volatileReaction", "stormfront", "clashDefiant", "darkling"]
+    calm: ["longNoteTwo", "oppressiveGloom", "shadowlandsCodex"],
+    mystery: ["theDread", "shadowlandsCodex", "unseenHorrors", "oppressiveGloom"],
+    tense: ["theDread", "oppressiveGloom", "shadowlandsCodex", "unseenHorrors", "darkling"],
+    heroic: ["finalCount", "heroDown", "ritesOfPassage"],
+    tragic: ["longNoteTwo", "heartbreaking", "oppressiveGloom", "heroDown"],
+    combat: ["finalCount", "blackVortex", "heroDown", "volatileReaction", "stormfront"]
   },
   battlefield: {
-    calm: ["oppressiveGloom", "heroDown", "homeWasYou"],
-    mystery: ["oppressiveGloom", "theEscalation", "lordOfLand"],
-    tense: ["theEscalation", "stormfront", "heroDown", "drumsOfDeep"],
-    heroic: ["crusade", "clashDefiant", "hyperion", "riseAbove"],
-    combat: ["clashDefiant", "crusade", "volatileReaction", "stormfront", "heroDown"]
+    calm: ["heroDown", "oppressiveGloom", "longNoteTwo"],
+    mystery: ["oppressiveGloom", "theEscalation", "theDread"],
+    tense: ["theEscalation", "stormfront", "heroDown", "finalCount"],
+    heroic: ["fiveArmies", "crusade", "clashDefiant", "hyperion"],
+    tragic: ["heroDown", "heartbreaking", "longNoteTwo", "lostTime"],
+    combat: ["fiveArmies", "clashDefiant", "blackVortex", "crusade", "volatileReaction"]
+  },
+  desert: {
+    calm: ["desertCity", "amberlight", "glow", "simplicity"],
+    mystery: ["desertCity", "longNoteTwo", "ageOfWonder", "theDread"],
+    tense: ["theEscalation", "theDread", "unseenHorrors", "oppressiveGloom"],
+    heroic: ["desertCity", "crusade", "wilds", "riseAbove"],
+    tragic: ["longNoteTwo", "heartbreaking", "lostTime", "heroDown"],
+    combat: ["clashDefiant", "blackVortex", "stormfront", "fiveArmies", "volatileReaction"]
+  },
+  port: {
+    calm: ["achaidhCheide", "folkRound", "sea", "masterOfFeast"],
+    mystery: ["sea", "pippinHunchback", "tellerOfTales", "theDread"],
+    tense: ["theEscalation", "darkling", "lordOfLand", "stormfront"],
+    heroic: ["threeSheets", "achaidhCheide", "celticImpulse", "adventure"],
+    tragic: ["lostTime", "heartbreaking", "longNoteTwo"],
+    combat: ["threeSheets", "volatileReaction", "stormfront", "clashDefiant", "blackVortex"]
+  },
+  ballroom: {
+    calm: ["minstrelGuild", "suonatoreLiuto", "villageConsort", "amberlight", "simplicity"],
+    mystery: ["pippinHunchback", "ageOfWonder", "ascendingVale", "glow"],
+    tense: ["finalCount", "theEscalation", "oppressiveGloom", "lordOfLand"],
+    heroic: ["minstrelGuild", "ascendingVale", "crusade", "riseAbove"],
+    tragic: ["heartbreaking", "lostTime", "homeWasYou", "longNoteTwo"],
+    combat: ["finalCount", "clashDefiant", "volatileReaction", "fiveArmies", "hyperion"]
   }
 };
 
 const BARD_LUTE_TRACKS = [
+  { id: "lute-minstrel", title: "Minstrel Guild (средневековый зал)", composer: "Kevin MacLeod", src: "audio/music/minstrel-guild.mp3", duration: 186 },
+  { id: "lute-folk", title: "Folk Round (таверна и флейта)", composer: "Kevin MacLeod", src: "audio/music/folk-round.mp3", duration: 184 },
+  { id: "lute-pippin", title: "Pippin the Hunchback (бард-рассказчик)", composer: "Kevin MacLeod", src: "audio/music/pippin-the-hunchback.mp3", duration: 193 },
   { id: "lute-suonatore", title: "Suonatore di Liuto (лютня)", composer: "Kevin MacLeod", src: "audio/music/suonatore-di-liuto.mp3", duration: 144.509 },
   { id: "lute-consort", title: "Village Consort (баллада)", composer: "Kevin MacLeod", src: "audio/music/village-consort.mp3", duration: 214.831 },
   { id: "lute-cuillin", title: "Skye Cuillin (кельтская флейта)", composer: "Kevin MacLeod", src: "audio/music/skye-cuillin.mp3", duration: 193.44 },
@@ -647,71 +809,105 @@ const LOCATIONS = [
     id: "castle",
     title: "Замок и тронный зал",
     shortTitle: "Замок",
-    description: "Каменные своды крепости, очаг и тяжёлые дубовые двери.",
+    description: "Каменные своды крепости, тепло большого камина и покой зала.",
     artwork: "scenes/castle.jpg",
-    ambience: "audio/ambience/tavern.tense.normal.mp3",
-    ambienceTitle: "Тихий очаг, гулкий камень и редкий скрип дверей",
+    ambience: "audio/effects/fireplace.normal.ogg",
+    ambienceTitle: "Уютный большой камин и мягкое тепло очага",
     outdoor: false,
     natureNight: false,
     hasTense: false,
-    companionDsp: "hearth",
     icon: "castle"
   },
   {
     id: "ship",
     title: "Корабль в море",
     shortTitle: "Корабль",
-    description: "Океанский прибой, скрип деревянного корпуса и такелаж.",
+    description: "Парусник в открытом море, волны за бортом и скрип такелажа.",
     artwork: "scenes/ship.jpg",
-    ambience: "audio/effects/surf.normal.mp3",
-    ambienceTitle: "Волны за бортом и скрип дубовых балок",
+    ambience: "audio/ambience/sailboat.normal.mp3",
+    ambienceTitle: "Парусник на волнах, ветер в снастях и деревянный корпус",
     outdoor: true,
     natureNight: false,
     hasTense: false,
-    companionDsp: "creaks",
     icon: "ship"
   },
   {
     id: "winter",
     title: "Зимние горы",
     shortTitle: "Зима",
-    description: "Заснеженный перевал, ледяная позёмка и горный ветер.",
+    description: "Заснеженный перевал, ледяная позёмка и завывание горной вьюги.",
     artwork: "scenes/winter.jpg",
-    ambience: "audio/weather/wind.normal.mp3",
+    ambience: "audio/weather/blizzard.normal.mp3",
     ambienceTitle: "Холодное завывание ветра и морозная вьюга",
     outdoor: true,
     natureNight: false,
     hasTense: false,
-    companionDsp: "blizzard",
     icon: "mountain"
   },
   {
     id: "crypt",
     title: "Склеп и руины",
     shortTitle: "Склеп",
-    description: "Проклятые катакомбы, давящая тишина и шёпот древних стен.",
+    description: "Древние каменные своды, давящая глубина и тишина катакомб.",
     artwork: "scenes/crypt.jpg",
-    ambience: "audio/ambience/dungeon.normal.mp3",
-    ambienceTitle: "Каменная пустота, глубокий гул и редкие капли",
+    ambience: "audio/ambience/crypt-deep.normal.ogg",
+    ambienceTitle: "Глубокое мрачное эхо древних подземелий и склепов",
     outdoor: false,
     natureNight: false,
     hasTense: false,
-    companionDsp: "cryptDrone",
     icon: "crypt"
   },
   {
     id: "battlefield",
     title: "Поле боя и осада",
     shortTitle: "Поле боя",
-    description: "Дым пожарищ, далёкий лязг оружия и глухие удары осады.",
+    description: "Тлеющие костры и пожарища после битвы на закате.",
     artwork: "scenes/battlefield.jpg",
     ambience: "audio/effects/campfire.normal.mp3",
-    ambienceTitle: "Тлеющие костры, далёкий лязг и грохот осады",
+    ambienceTitle: "Тлеющий огонь пожарища (дополните воронами, ветром или грозой)",
     outdoor: true,
     natureNight: false,
     hasTense: false,
-    companionDsp: "battleAmbience",
     icon: "swords"
+  },
+  {
+    id: "desert",
+    title: "Пустыня и оазис",
+    shortTitle: "Пустыня",
+    description: "Сухой ветер в песчаных арках, караванные фонари и восточные мотивы.",
+    artwork: "scenes/desert.jpg",
+    ambience: "audio/ambience/desert-mesa.normal.ogg",
+    ambienceTitle: "Сухой ветер пустынного каньона и простор дюн",
+    outdoor: true,
+    natureNight: false,
+    hasTense: false,
+    icon: "desert"
+  },
+  {
+    id: "port",
+    title: "Пиратский порт",
+    shortTitle: "Порт",
+    description: "Волны гавани у деревянных причалов и покачивающиеся корабли.",
+    artwork: "scenes/port.jpg",
+    ambience: "audio/ambience/sailboat.normal.mp3",
+    ambienceTitle: "Волны гавани и деревянные суда у причала",
+    outdoor: true,
+    natureNight: false,
+    hasTense: false,
+    icon: "anchor"
+  },
+  {
+    id: "ballroom",
+    title: "Бал во дворце",
+    shortTitle: "Дворец",
+    description: "Светские разговоры под хрустальными люстрами и придворная музыка.",
+    artwork: "scenes/ballroom.jpg",
+    ambience: "audio/effects/voices.normal.mp3",
+    ambienceTitle: "Негромкий гул светского зала",
+    outdoor: false,
+    natureNight: false,
+    hasTense: false,
+    icon: "crown"
   }
 ];
 
@@ -720,188 +916,110 @@ const WEATHER_LAYERS = [
     id: "rain",
     title: "Дождь",
     src: "audio/weather/rain.normal.mp3",
-    description: "Капли и всплески по лужам и деревянному настилу",
-    icon: "rain",
-    procedural: false
+    description: "Уличный дождь по лужам и деревянному настилу",
+    icon: "rain"
+  },
+  {
+    id: "rainWindow",
+    title: "Дождь за окном",
+    src: "audio/weather/rain-window.normal.mp3",
+    description: "Уютный дождь по стеклу и крыше помещения",
+    icon: "rain"
+  },
+  {
+    id: "rainTent",
+    title: "Дождь по палатке",
+    src: "audio/weather/rain-tent.normal.mp3",
+    description: "Стук капель по шатру на привале",
+    icon: "rain"
+  },
+  {
+    id: "rainLeaves",
+    title: "Дождь в лесу",
+    src: "audio/weather/rain-leaves.normal.mp3",
+    description: "Шум дождя по листве и кронам деревьев",
+    icon: "rain"
+  },
+  {
+    id: "heavyRain",
+    title: "Ливень",
+    src: "audio/weather/heavy-rain.normal.mp3",
+    description: "Сильный штормовой ливень стеной",
+    icon: "rain"
   },
   {
     id: "storm",
     title: "Гроза",
     src: "audio/weather/storm.normal.mp3",
     description: "Громкие удары и долгие раскаты грома без дождя",
-    icon: "storm",
-    procedural: false
+    icon: "storm"
   },
   {
     id: "wind",
     title: "Ветер",
     src: "audio/weather/wind.normal.mp3",
     description: "Сильное завывание ветра без посторонних звуков",
-    icon: "wind",
-    procedural: false
+    icon: "wind"
   },
   {
     id: "blizzard",
-    title: "Метель",
-    src: null,
-    description: "Морозная вьюга и ледяная позёмка (генератор Web Audio)",
-    icon: "snowflake",
-    procedural: true
+    title: "Вьюга",
+    src: "audio/weather/blizzard.normal.mp3",
+    description: "Завывающая зимняя метель и снежный ветер",
+    icon: "snowflake"
   }
 ];
 
+const ENV_GROUPS = [
+  { id: "water", title: "Огонь и вода" },
+  { id: "places", title: "Дорога и места" },
+  { id: "nature", title: "Природа и животные" },
+  { id: "mystic", title: "Мистика и мрак" }
+];
+
 const ENV_LAYERS = [
-  {
-    id: "campfire",
-    title: "Костёр",
-    src: "audio/effects/campfire.normal.mp3",
-    description: "Горение дров и треск углей",
-    icon: "flame",
-    procedural: false
-  },
-  {
-    id: "hearth",
-    title: "Камин",
-    src: null,
-    description: "Мягкое тепло очага и редкий треск поленьев (Web Audio)",
-    icon: "hearth",
-    procedural: true
-  },
-  {
-    id: "river",
-    title: "Река рядом",
-    src: "audio/effects/river.normal.mp3",
-    description: "Близкое непрерывное течение",
-    icon: "droplets",
-    procedural: false
-  },
-  {
-    id: "surf",
-    title: "Прибой",
-    src: "audio/effects/surf.normal.mp3",
-    description: "Морские волны на берегу",
-    icon: "waves",
-    procedural: false
-  },
-  {
-    id: "foliage",
-    title: "Шум листвы",
-    src: "audio/effects/foliage.normal.mp3",
-    description: "Шелест листьев и ветвей без птиц",
-    icon: "leaf",
-    procedural: false
-  },
-  {
-    id: "blacksmith",
-    title: "Кузница",
-    src: "audio/effects/blacksmith.normal.mp3",
-    description: "Молот и наковальня",
-    icon: "hammer",
-    procedural: false
-  },
-  {
-    id: "wagon",
-    title: "Скрип телеги",
-    src: "audio/effects/wagon.normal.mp3",
-    description: "Старая деревянная повозка и скрипящие оси",
-    icon: "caravan",
-    procedural: false
-  },
-  {
-    id: "hooves",
-    title: "Цокот копыт",
-    src: "audio/effects/hooves.normal.mp3",
-    description: "Лошадь шагает по каменной мостовой",
-    icon: "hooves",
-    procedural: false
-  },
-  {
-    id: "boots",
-    title: "Шаги сапог",
-    src: "audio/effects/boots.normal.mp3",
-    description: "Отчётливые шаги по камню",
-    icon: "footprints",
-    procedural: false
-  },
-  {
-    id: "voices",
-    title: "Голоса",
-    src: "audio/effects/voices.normal.mp3",
-    description: "Негромкий гомон людей в помещении",
-    icon: "voices",
-    procedural: false
-  },
-  {
-    id: "crickets",
-    title: "Сверчки",
-    src: "audio/effects/crickets.normal.mp3",
-    description: "Непрерывный стрекот сверчков",
-    icon: "crickets",
-    procedural: false
-  },
-  {
-    id: "birds",
-    title: "Птицы",
-    src: "audio/effects/birds.day.mp3",
-    description: "Дневные птицы днём и редкие ночные крики ночью",
-    icon: "birds",
-    procedural: false
-  },
-  {
-    id: "whispers",
-    title: "Шёпоты тьмы",
-    src: null,
-    description: "Тревожные потусторонние шёпоты для склепов и руин (Web Audio)",
-    icon: "ghost",
-    procedural: true
-  },
-  {
-    id: "cryptDrone",
-    title: "Гул склепа",
-    src: null,
-    description: "Глубокий давящий резонанс древних катакомб (Web Audio)",
-    icon: "skull",
-    procedural: true
-  },
-  {
-    id: "torch",
-    title: "Факел",
-    src: null,
-    description: "Близкое шипение и треск смоляного факела (Web Audio)",
-    icon: "torch",
-    procedural: true
-  },
-  {
-    id: "cauldron",
-    title: "Кипящий котёл",
-    src: null,
-    description: "Алхимическое варево и пузыри в котле (Web Audio)",
-    icon: "cauldron",
-    procedural: true
-  },
-  {
-    id: "creaks",
-    title: "Скрип дома",
-    src: null,
-    description: "Редкий скрип старых половиц и деревянных балок (Web Audio)",
-    icon: "creak",
-    procedural: true
-  },
-  {
-    id: "clockwork",
-    title: "Часы / механизм",
-    src: null,
-    description: "Мерное тиканье шестерён башни мага или ловушки (Web Audio)",
-    icon: "clock",
-    procedural: true
-  }
+  // Огонь и вода
+  { id: "campfire", group: "water", title: "Костёр", src: "audio/effects/campfire.normal.mp3", description: "Горение дров и треск углей", icon: "flame" },
+  { id: "fireplace", group: "water", title: "Камин", src: "audio/effects/fireplace.normal.ogg", description: "Уютный домашний камин в таверне или замке", icon: "hearth" },
+  { id: "river", group: "water", title: "Река рядом", src: "audio/effects/river.normal.mp3", description: "Близкое непрерывное течение", icon: "droplets" },
+  { id: "waterfall", group: "water", title: "Водопад", src: "audio/effects/waterfall.normal.mp3", description: "Мощный поток падающей воды", icon: "droplets" },
+  { id: "surf", group: "water", title: "Прибой", src: "audio/effects/surf.normal.mp3", description: "Морские волны на берегу", icon: "waves" },
+  { id: "underwater", group: "water", title: "Под водой", src: "audio/effects/underwater.normal.mp3", description: "Глубокое погружение и подводный мир", icon: "waves" },
+  // Дорога и места
+  { id: "library", group: "places", title: "Библиотека", src: "audio/effects/library.normal.mp3", description: "Тихий архив и шелест страниц книг", icon: "book" },
+  { id: "blacksmith", group: "places", title: "Кузница", src: "audio/effects/blacksmith.normal.mp3", description: "Молот и наковальня", icon: "hammer" },
+  { id: "cauldron", group: "places", title: "Кипящий котёл", src: "audio/effects/cauldron.normal.mp3", description: "Бурление и кипение воды в котле", icon: "cauldron" },
+  { id: "clock", group: "places", title: "Часы", src: "audio/effects/clock.normal.mp3", description: "Мерное тиканье механических часов", icon: "clock" },
+  { id: "voices", group: "places", title: "Голоса", src: "audio/effects/voices.normal.mp3", description: "Негромкий гомон людей в помещении", icon: "voices" },
+  { id: "boat", group: "places", title: "Вёсельная лодка", src: "audio/effects/boat.normal.mp3", description: "Плеск вёсел и движение лодки по воде", icon: "ship" },
+  { id: "wagon", group: "places", title: "Скрип телеги", src: "audio/effects/wagon.normal.mp3", description: "Старая деревянная повозка и скрипящие оси", icon: "caravan" },
+  { id: "hooves", group: "places", title: "Цокот копыт", src: "audio/effects/hooves.normal.mp3", description: "Лошадь шагает по каменной мостовой", icon: "hooves" },
+  { id: "gallop", group: "places", title: "Галоп", src: "audio/effects/gallop.normal.mp3", description: "Быстрый топот скачущих коней", icon: "hooves" },
+  { id: "boots", group: "places", title: "Шаги по камню", src: "audio/effects/boots.normal.mp3", description: "Отчётливые шаги сапог по камню", icon: "footprints" },
+  { id: "leafsteps", group: "places", title: "Шаги по листве", src: "audio/effects/leafsteps.normal.mp3", description: "Шорох шагов по лесной тропе", icon: "footprints" },
+  { id: "snowsteps", group: "places", title: "Шаги по снегу", src: "audio/effects/snowsteps.normal.mp3", description: "Хруст зимней тропы под ногами", icon: "footprints" },
+  // Природа и животные
+  { id: "foliage", group: "nature", title: "Шум листвы", src: "audio/effects/foliage.normal.mp3", description: "Шелест листьев и ветвей без птиц", icon: "leaf" },
+  { id: "birds", group: "nature", title: "Птицы", src: "audio/effects/birds.day.mp3", description: "Дневные птицы днём и редкие ночные крики ночью", icon: "birds" },
+  { id: "crickets", group: "nature", title: "Сверчки", src: "audio/effects/crickets.normal.mp3", description: "Непрерывный стрекот сверчков", icon: "crickets" },
+  { id: "frogs", group: "nature", title: "Лягушки", src: "audio/effects/frogs.normal.mp3", description: "Вечерние лягушки у болота или пруда", icon: "droplets" },
+  { id: "seagulls", group: "nature", title: "Чайки", src: "audio/effects/seagulls.normal.mp3", description: "Крики морских чаек над гаванью", icon: "birds" },
+  { id: "crows", group: "nature", title: "Вороны", src: "audio/effects/crows.normal.mp3", description: "Карканье ворон над полем боя или руинами", icon: "crow" },
+  { id: "owl", group: "nature", title: "Сова", src: "audio/effects/owl.normal.mp3", description: "Уханье ночной совы в темноте", icon: "birds" },
+  { id: "wolf", group: "nature", title: "Волки", src: "audio/effects/wolf.normal.mp3", description: "Далёкий волчий вой в ночном лесу", icon: "wolf" },
+  { id: "dogs", group: "nature", title: "Собаки вдали", src: "audio/effects/dogs.normal.mp3", description: "Отдалённый лай собак в деревне или у заставы", icon: "wolf" },
+  // Мистика и мрак
+  { id: "abyss", group: "mystic", title: "Глубины бездны", src: "audio/effects/abyss.normal.ogg", description: "Давящий подземный фон тёмных планов и руин", icon: "skull" },
+  { id: "ritual", group: "mystic", title: "Ритуал (чаша)", src: "audio/effects/ritual.normal.mp3", description: "Резонанс поющей чаши для алтаря и магии", icon: "sparkle" },
+  { id: "chimes", group: "mystic", title: "Колокольчики", src: "audio/effects/chimes.normal.mp3", description: "Перезвон ветряных колокольчиков у храма", icon: "bell" }
 ];
 
 const MOODS = [
   { id: "calm", title: "Безмятежно", shortTitle: "Покой", description: "Мягкие струнные и тёплая мелодия." },
   { id: "mystery", title: "Таинственно", shortTitle: "Тайна", description: "Воздушная оркестровая неопределённость." },
   { id: "tense", title: "Тревожно", shortTitle: "Тревога", description: "Нарастающий пульс и тёмная драматичность." },
-  { id: "heroic", title: "Героически", shortTitle: "Подвиг", description: "Медь, струнные и широкий простор." }
+  { id: "heroic", title: "Героически", shortTitle: "Подвиг", description: "Медь, струнные и широкий простор." },
+  { id: "tragic", title: "Трагически", shortTitle: "Печаль", description: "Тихие минорные темы для утрат, руин и прощаний." }
 ];
 
 const INTENSITIES = [
@@ -909,42 +1027,6 @@ const INTENSITIES = [
   { level: 1, title: "Путь", detail: "Движение" },
   { level: 2, title: "Опасность", detail: "Нарастание" },
   { level: 3, title: "Бой", detail: "Боевая музыка" }
-];
-
-const SFX_CATEGORIES = [
-  { id: "combat", title: "Бой" },
-  { id: "magic", title: "Магия" },
-  { id: "world", title: "Мир и ловушки" },
-  { id: "drama", title: "Акценты и твари" }
-];
-
-const SFX_PADS = [
-  // Бой
-  { id: "sword", title: "Лязг мечей", category: "combat", hotkey: "1", icon: "swords", desc: "Удар клинка о клинок (вариативный)" },
-  { id: "arrow", title: "Свист стрелы", category: "combat", hotkey: "2", icon: "arrow", desc: "Тетива, полёт и попадание в цель" },
-  { id: "impact", title: "Тяжёлый удар", category: "combat", hotkey: "3", icon: "impact", desc: "Глухой критический удар или падение" },
-  { id: "horn", title: "Боевой рог", category: "combat", hotkey: "4", icon: "horn", desc: "Далёкий сигнал тревоги или атаки" },
-  // Магия
-  { id: "fireball", title: "Огненный шар", category: "magic", hotkey: "5", icon: "flame", desc: "Вспышка пламени и ударная волна" },
-  { id: "ice", title: "Ледяной треск", category: "magic", hotkey: "6", icon: "snowflake", desc: "Хруст мороза и осколки льда" },
-  { id: "darkWhisper", title: "Тёмная магия", category: "magic", hotkey: "7", icon: "ghost", desc: "Некромантия и шёпот из тени" },
-  { id: "heal", title: "Исцеление", category: "magic", hotkey: null, icon: "sparkle", desc: "Светлый гармонический перезвон" },
-  { id: "teleport", title: "Телепорт", category: "magic", hotkey: null, icon: "portal", desc: "Пространственный хлопок и вихрь" },
-  // Мир и ловушки
-  { id: "door", title: "Скрип двери", category: "world", hotkey: "8", icon: "door", desc: "Тяжёлая деревянная дверь на петлях" },
-  { id: "trap", title: "Щелчок ловушки", category: "world", hotkey: null, icon: "trap", desc: "Спусковой механизм и пружина" },
-  { id: "collapse", title: "Обвал камней", category: "world", hotkey: null, icon: "rocks", desc: "Грохот осыпающейся кладки" },
-  { id: "coins", title: "Звон монет", category: "world", hotkey: null, icon: "coins", desc: "Горсть золотых в кошеле" },
-  { id: "knock", title: "Стук в дверь", category: "world", hotkey: null, icon: "knock", desc: "Три глухих удара в дубовую дверь" },
-  { id: "twig", title: "Хруст ветки", category: "world", hotkey: null, icon: "twig", desc: "Резкий треск ветки под сапогом в темноте" },
-  { id: "glasses", title: "Звон бокалов", category: "world", hotkey: null, icon: "glasses", desc: "Тост в таверне или на пиру" },
-  // Акценты и существа
-  { id: "thunder", title: "Удар грома", category: "drama", hotkey: "9", icon: "storm", desc: "Внезапная молния и раскат" },
-  { id: "bell", title: "Колокол", category: "drama", hotkey: null, icon: "bell", desc: "Глубокий храмовый или набатный удар" },
-  { id: "roar", title: "Рык зверя", category: "drama", hotkey: null, icon: "skull", desc: "Низкий утробный рёв монстра" },
-  { id: "wolf", title: "Волчий вой", category: "drama", hotkey: null, icon: "wolf", desc: "Протяжный далёкий вой в ночном лесу" },
-  { id: "crow", title: "Крик ворона", category: "drama", hotkey: null, icon: "crow", desc: "Два хриплых карканья над руинами" },
-  { id: "hush", title: "Тишина в зале!", category: "drama", hotkey: null, icon: "mute", desc: "Резко приглушает всю сцену на 3.5 сек для важной фразы мастера" }
 ];
 
 const DEFAULT_SCENE = {
@@ -996,8 +1078,8 @@ const BUILTIN_PRESETS = [
     musicEnabled: true,
     bardEnabled: false,
     ambienceEnabled: true,
-    weather: ["rain"],
-    effects: ["hearth"],
+    weather: ["rainWindow"],
+    effects: ["campfire"],
     trackVolumes: {}
   },
   {
@@ -1048,24 +1130,41 @@ const BUILTIN_PRESETS = [
     bardEnabled: false,
     ambienceEnabled: true,
     weather: [],
-    effects: ["cryptDrone"],
+    effects: [],
     trackVolumes: {}
   },
   {
-    id: "dungeon-combat",
-    name: "Бой в катакомбах",
+    id: "pirate-harbor",
+    name: "Пиратский порт",
     campaign: "Заготовки",
-    location: "dungeon",
-    mood: "tense",
-    intensity: 3,
-    timeOfDay: "night",
-    indoor: true,
+    location: "port",
+    mood: "calm",
+    intensity: 1,
+    timeOfDay: "day",
+    indoor: false,
     nightAuto: false,
     musicEnabled: true,
     bardEnabled: false,
     ambienceEnabled: true,
     weather: [],
-    effects: ["cryptDrone", "whispers"],
+    effects: ["seagulls", "voices"],
+    trackVolumes: {}
+  },
+  {
+    id: "winter-hunt",
+    name: "Зимний перевал",
+    campaign: "Заготовки",
+    location: "winter",
+    mood: "tense",
+    intensity: 1,
+    timeOfDay: "night",
+    indoor: false,
+    nightAuto: false,
+    musicEnabled: true,
+    bardEnabled: false,
+    ambienceEnabled: true,
+    weather: ["blizzard"],
+    effects: ["snowsteps", "wolf"],
     trackVolumes: {}
   },
   {
@@ -1093,7 +1192,6 @@ const DEFAULT_VOLUMES = {
   ambience: 0.55,
   weather: 0.48,
   effects: 0.52,
-  sfx: 0.78,
   master: 0.82
 };
 
@@ -1123,8 +1221,8 @@ function resolveAmbiencePath(basePath, id, scene) {
 
 function getAtmosphereMultiplier(scene, kind, id) {
   if (kind !== "ambience" && kind !== "effect") return 1;
-  const moodScale = { calm: 1, mystery: 0.92, tense: 0.82, heroic: 0.96 }[scene.mood] ?? 1;
-  if (scene.timeOfDay === "day" || id === "crickets" || id === "birds" || id === "whispers" || id === "cryptDrone") {
+  const moodScale = { calm: 1, mystery: 0.92, tense: 0.82, heroic: 0.96, tragic: 0.88 }[scene.mood] ?? 1;
+  if (scene.timeOfDay === "day" || id === "crickets" || id === "birds" || id === "owl" || id === "wolf" || id === "frogs" || id === "abyss") {
     return moodScale;
   }
   return moodScale * (kind === "ambience" ? 0.62 : 0.84);
@@ -1276,7 +1374,11 @@ const ICON_PATHS = {
   crow: `<path d="M21 6c-3 0-5 2-7 4-2.5 2.5-6 4-11 4 3 2 7 3 11 1 3-1.5 5-4 7-9Z"/><path d="m14 10-3-6"/>`,
   twig: `<path d="m4 20 7-7 2 2 7-7"/><path d="m11 13-3-5"/><path d="m13 15 4 3"/>`,
   glasses: `<path d="M8 22h8"/><path d="M7 10h10"/><path d="M12 15v7"/><path d="M12 15a5 5 0 0 0 5-5c0-2-.5-4-2-8H9c-1.5 4-2 6-2 8a5 5 0 0 0 5 5Z"/>`,
-  wifi: `<path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.859a10 10 0 0 1 14 0"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/>`
+  wifi: `<path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.859a10 10 0 0 1 14 0"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/>`,
+  desert: `<circle cx="17" cy="6" r="3"/><path d="M2 19c4-3 7-3 10 0s6 3 10 0"/><path d="M2 15c3-2 6-2 9 0"/>`,
+  anchor: `<path d="M12 22V8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/><circle cx="12" cy="5" r="3"/>`,
+  crown: `<path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/>`,
+  book: `<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/>`
 };
 
 function iconSvg(name, size = 18, strokeWidth = 1.65, fill = "none") {
@@ -1303,8 +1405,8 @@ function loadAppState() {
     transition: 1.6,
     batterySaver: false,
     customMeta: {
-      music: [],   // [{ id, title, composer, duration }]
-      sfx: {}      // { [padId]: { name, custom: true, title?, category? } }
+      music: [], // [{ id, title, composer, duration }]
+      bard: []   // [{ id, title, composer, duration }]
     }
   };
   try {
@@ -1333,7 +1435,7 @@ function loadAppState() {
       batterySaver: parsed.batterySaver === true,
       customMeta: {
         music: Array.isArray(parsed.customMeta?.music) ? parsed.customMeta.music : [],
-        sfx: parsed.customMeta?.sfx && typeof parsed.customMeta.sfx === "object" ? parsed.customMeta.sfx : {}
+        bard: Array.isArray(parsed.customMeta?.bard) ? parsed.customMeta.bard : []
       }
     };
   } catch {
@@ -1449,1346 +1551,8 @@ async function deleteMediaBlob(key) {
 }
 
 
-// === src/sfx-synth.js ===
-﻿// OmniBard 2.0 - Процедурный синтез разовых SFX (One-Shot) и атмосферных генераторов на Web Audio API
-
-function rand(min, max) {
-  return min + Math.random() * (max - min);
-}
-
-function createNoiseBuffer(ctx, durationSec, color = "white") {
-  const sr = ctx.sampleRate;
-  const len = Math.max(1, Math.floor(sr * durationSec));
-  const buf = ctx.createBuffer(2, len, sr);
-  for (let ch = 0; ch < 2; ch++) {
-    const out = buf.getChannelData(ch);
-    let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
-    let last = 0;
-    for (let i = 0; i < len; i++) {
-      const w = Math.random() * 2 - 1;
-      if (color === "white") {
-        out[i] = w;
-      } else if (color === "pink") {
-        b0 = 0.99886 * b0 + w * 0.0555179;
-        b1 = 0.99332 * b1 + w * 0.0750759;
-        b2 = 0.96900 * b2 + w * 0.1538520;
-        b3 = 0.86650 * b3 + w * 0.3104856;
-        b4 = 0.55000 * b4 + w * 0.5329522;
-        b5 = -0.7616 * b5 - w * 0.0168980;
-        out[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.11;
-        b6 = w * 0.115926;
-      } else {
-        // brown
-        last = (last + 0.02 * w) / 1.02;
-        out[i] = last * 3.2;
-      }
-    }
-  }
-  return buf;
-}
-
-function createHallImpulse(ctx, seconds = 2.1, decay = 2.6) {
-  const sr = ctx.sampleRate;
-  const len = Math.floor(sr * seconds);
-  const buf = ctx.createBuffer(2, len, sr);
-  for (let ch = 0; ch < 2; ch++) {
-    const data = buf.getChannelData(ch);
-    let lp = 0;
-    for (let i = 0; i < len; i++) {
-      const t = i / len;
-      const env = Math.pow(1 - t, decay);
-      const raw = (Math.random() * 2 - 1) * env;
-      lp = lp * 0.72 + raw * 0.28;
-      data[i] = lp;
-    }
-  }
-  return buf;
-}
-
-class SfxSynth {
-  constructor() {
-    this.ctx = null;
-    this.output = null;
-    this.reverb = null;
-    this.reverbGain = null;
-    this.whiteBuf = null;
-    this.pinkBuf = null;
-    this.brownBuf = null;
-    this.customBuffers = new Map(); // padId -> AudioBuffer
-  }
-
-  attach(ctx, destination) {
-    if (this.ctx === ctx && this.output === destination) return;
-    this.ctx = ctx;
-    this.output = destination;
-    this.whiteBuf = createNoiseBuffer(ctx, 4, "white");
-    this.pinkBuf = createNoiseBuffer(ctx, 5, "pink");
-    this.brownBuf = createNoiseBuffer(ctx, 5, "brown");
-
-    this.reverb = ctx.createConvolver();
-    this.reverb.buffer = createHallImpulse(ctx, 2.2, 2.5);
-    this.reverbGain = ctx.createGain();
-    this.reverbGain.gain.value = 0.34;
-    this.reverb.connect(this.reverbGain);
-    this.reverbGain.connect(destination);
-  }
-
-  async setCustomAudio(padId, blob) {
-    if (!this.ctx) return;
-    const arr = await blob.arrayBuffer();
-    const decoded = await this.ctx.decodeAudioData(arr.slice(0));
-    this.customBuffers.set(padId, decoded);
-  }
-
-  clearCustomAudio(padId) {
-    this.customBuffers.delete(padId);
-  }
-
-  connectOut(node, wet = 0.28) {
-    node.connect(this.output);
-    if (wet > 0 && this.reverb) {
-      const send = this.ctx.createGain();
-      send.gain.value = wet;
-      node.connect(send);
-      send.connect(this.reverb);
-    }
-  }
-
-  trigger(padId) {
-    if (!this.ctx || !this.output) return;
-    const now = this.ctx.currentTime;
-
-    // Если пользователь загрузил собственный звук на эту кнопку
-    if (this.customBuffers.has(padId)) {
-      const src = this.ctx.createBufferSource();
-      src.buffer = this.customBuffers.get(padId);
-      src.playbackRate.value = rand(0.97, 1.03);
-      const gain = this.ctx.createGain();
-      gain.gain.value = 0.95;
-      src.connect(gain);
-      gain.connect(this.output);
-      src.start(now);
-      return;
-    }
-
-    switch (padId) {
-      case "sword": return this.playSword(now);
-      case "arrow": return this.playArrow(now);
-      case "impact": return this.playImpact(now);
-      case "horn": return this.playHorn(now);
-      case "fireball": return this.playFireball(now);
-      case "ice": return this.playIce(now);
-      case "darkWhisper": return this.playDarkWhisper(now);
-      case "heal": return this.playHeal(now);
-      case "teleport": return this.playTeleport(now);
-      case "door": return this.playDoor(now);
-      case "trap": return this.playTrap(now);
-      case "collapse": return this.playCollapse(now);
-      case "coins": return this.playCoins(now);
-      case "knock": return this.playKnock(now);
-      case "thunder": return this.playThunder(now);
-      case "bell": return this.playBell(now);
-      case "roar": return this.playRoar(now);
-      case "wolf": return this.playWolf(now);
-      case "crow": return this.playCrow(now);
-      case "twig": return this.playTwig(now);
-      case "glasses": return this.playGlasses(now);
-      case "hush": return this.playHushThump(now);
-      default: return;
-    }
-  }
-
-  playSword(t) {
-    const ctx = this.ctx;
-    const pitch = rand(0.9, 1.12);
-    // Металлический звон из негармонических резонансных мод клинка
-    const modes = [1180, 1790, 2610, 3420, 4680, 6120];
-    const bus = ctx.createGain();
-    bus.gain.setValueAtTime(0.45, t);
-    this.connectOut(bus, 0.32);
-
-    modes.forEach((freq, idx) => {
-      const osc = ctx.createOscillator();
-      osc.type = idx % 2 === 0 ? "triangle" : "sine";
-      osc.frequency.setValueAtTime(freq * pitch * rand(0.98, 1.02), t);
-      osc.frequency.exponentialRampToValueAtTime(freq * pitch * 0.97, t + 0.55);
-      const g = ctx.createGain();
-      const amp = 0.24 / (idx + 1);
-      g.gain.setValueAtTime(0.0001, t);
-      g.gain.linearRampToValueAtTime(amp, t + 0.003);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + rand(0.32, 0.72) / (1 + idx * 0.22));
-      osc.connect(g);
-      g.connect(bus);
-      osc.start(t);
-      osc.stop(t + 0.8);
-    });
-
-    // Скрежет стали и искровая атака
-    const noise = ctx.createBufferSource();
-    noise.buffer = this.whiteBuf;
-    const bp = ctx.createBiquadFilter();
-    bp.type = "bandpass";
-    bp.frequency.setValueAtTime(4200 * pitch, t);
-    bp.frequency.exponentialRampToValueAtTime(1600 * pitch, t + 0.16);
-    bp.Q.value = 3.2;
-    const ng = ctx.createGain();
-    ng.gain.setValueAtTime(0.55, t);
-    ng.gain.exponentialRampToValueAtTime(0.0001, t + 0.18);
-    noise.connect(bp);
-    bp.connect(ng);
-    ng.connect(bus);
-    noise.start(t, rand(0, 2), 0.22);
-  }
-
-  playArrow(t) {
-    const ctx = this.ctx;
-    const pitch = rand(0.92, 1.08);
-    const bus = ctx.createGain();
-    bus.gain.value = 0.65;
-    this.connectOut(bus, 0.18);
-
-    // Щелчок тетивы
-    const twang = ctx.createOscillator();
-    twang.type = "triangle";
-    twang.frequency.setValueAtTime(210 * pitch, t);
-    twang.frequency.exponentialRampToValueAtTime(92 * pitch, t + 0.12);
-    const tg = ctx.createGain();
-    tg.gain.setValueAtTime(0.28, t);
-    tg.gain.exponentialRampToValueAtTime(0.0001, t + 0.14);
-    twang.connect(tg);
-    tg.connect(bus);
-    twang.start(t);
-    twang.stop(t + 0.16);
-
-    // Свист полёта стрелы
-    const whoosh = ctx.createBufferSource();
-    whoosh.buffer = this.whiteBuf;
-    const bp = ctx.createBiquadFilter();
-    bp.type = "bandpass";
-    bp.Q.value = 5.5;
-    bp.frequency.setValueAtTime(2800 * pitch, t + 0.02);
-    bp.frequency.exponentialRampToValueAtTime(680 * pitch, t + 0.32);
-    const wg = ctx.createGain();
-    wg.gain.setValueAtTime(0.0001, t);
-    wg.gain.linearRampToValueAtTime(0.45, t + 0.07);
-    wg.gain.exponentialRampToValueAtTime(0.0001, t + 0.34);
-    whoosh.connect(bp);
-    bp.connect(wg);
-    wg.connect(bus);
-    whoosh.start(t + 0.01, rand(0, 2), 0.36);
-
-    // Глухой удар древка в дерево/цель
-    const hitT = t + rand(0.26, 0.34);
-    const thud = ctx.createOscillator();
-    thud.type = "sine";
-    thud.frequency.setValueAtTime(165 * pitch, hitT);
-    thud.frequency.exponentialRampToValueAtTime(52, hitT + 0.09);
-    const hg = ctx.createGain();
-    hg.gain.setValueAtTime(0.42, hitT);
-    hg.gain.exponentialRampToValueAtTime(0.0001, hitT + 0.11);
-    thud.connect(hg);
-    hg.connect(bus);
-    thud.start(hitT);
-    thud.stop(hitT + 0.13);
-  }
-
-  playImpact(t) {
-    const ctx = this.ctx;
-    const bus = ctx.createGain();
-    bus.gain.value = 0.85;
-    this.connectOut(bus, 0.35);
-
-    const sub = ctx.createOscillator();
-    sub.type = "sine";
-    sub.frequency.setValueAtTime(rand(115, 138), t);
-    sub.frequency.exponentialRampToValueAtTime(32, t + 0.36);
-    const sg = ctx.createGain();
-    sg.gain.setValueAtTime(0.85, t);
-    sg.gain.exponentialRampToValueAtTime(0.0001, t + 0.42);
-    sub.connect(sg);
-    sg.connect(bus);
-    sub.start(t);
-    sub.stop(t + 0.45);
-
-    const crunch = ctx.createBufferSource();
-    crunch.buffer = this.brownBuf;
-    const lp = ctx.createBiquadFilter();
-    lp.type = "lowpass";
-    lp.frequency.setValueAtTime(950, t);
-    lp.frequency.exponentialRampToValueAtTime(140, t + 0.25);
-    const cg = ctx.createGain();
-    cg.gain.setValueAtTime(0.6, t);
-    cg.gain.exponentialRampToValueAtTime(0.0001, t + 0.28);
-    crunch.connect(lp);
-    lp.connect(cg);
-    cg.connect(bus);
-    crunch.start(t, rand(0, 2), 0.32);
-  }
-
-  playHorn(t) {
-    const ctx = this.ctx;
-    const base = rand(128, 142); // Глубокий рог около C3/D3
-    const bus = ctx.createGain();
-    bus.gain.setValueAtTime(0.0001, t);
-    bus.gain.linearRampToValueAtTime(0.48, t + 0.38);
-    bus.gain.setValueAtTime(0.45, t + 1.5);
-    bus.gain.exponentialRampToValueAtTime(0.0001, t + 2.6);
-
-    const lp = ctx.createBiquadFilter();
-    lp.type = "lowpass";
-    lp.frequency.setValueAtTime(420, t);
-    lp.frequency.linearRampToValueAtTime(1180, t + 0.55);
-    lp.frequency.linearRampToValueAtTime(640, t + 2.4);
-    lp.Q.value = 1.6;
-    bus.connect(lp);
-    this.connectOut(lp, 0.58);
-
-    // 2 расстроенных sawtooth + квинта для мощного медного тембра
-    [1, 1.006, 1.498].forEach((ratio, idx) => {
-      const osc = ctx.createOscillator();
-      osc.type = idx === 2 ? "triangle" : "sawtooth";
-      osc.frequency.setValueAtTime(base * ratio * 0.96, t);
-      osc.frequency.linearRampToValueAtTime(base * ratio, t + 0.35);
-      osc.frequency.linearRampToValueAtTime(base * ratio * 0.992, t + 2.5);
-      const g = ctx.createGain();
-      g.gain.value = idx === 2 ? 0.22 : 0.35;
-      osc.connect(g);
-      g.connect(bus);
-      osc.start(t);
-      osc.stop(t + 2.7);
-    });
-  }
-
-  playFireball(t) {
-    const ctx = this.ctx;
-    const bus = ctx.createGain();
-    bus.gain.value = 0.85;
-    this.connectOut(bus, 0.42);
-
-    // Короткий свист запуска
-    const pre = ctx.createBufferSource();
-    pre.buffer = this.pinkBuf;
-    const preF = ctx.createBiquadFilter();
-    preF.type = "bandpass";
-    preF.frequency.setValueAtTime(420, t);
-    preF.frequency.exponentialRampToValueAtTime(1600, t + 0.18);
-    preF.Q.value = 2.2;
-    const preG = ctx.createGain();
-    preG.gain.setValueAtTime(0.001, t);
-    preG.gain.linearRampToValueAtTime(0.35, t + 0.16);
-    preG.gain.exponentialRampToValueAtTime(0.001, t + 0.24);
-    pre.connect(preF);
-    preF.connect(preG);
-    preG.connect(bus);
-    pre.start(t, rand(0, 2), 0.28);
-
-    // Взрыв ударной волны
-    const boomT = t + 0.16;
-    const sub = ctx.createOscillator();
-    sub.type = "sine";
-    sub.frequency.setValueAtTime(98, boomT);
-    sub.frequency.exponentialRampToValueAtTime(24, boomT + 0.75);
-    const sg = ctx.createGain();
-    sg.gain.setValueAtTime(0.85, boomT);
-    sg.gain.exponentialRampToValueAtTime(0.0001, boomT + 0.9);
-    sub.connect(sg);
-    sg.connect(bus);
-    sub.start(boomT);
-    sub.stop(boomT + 0.95);
-
-    // Рёв пламени
-    const roar = ctx.createBufferSource();
-    roar.buffer = this.brownBuf;
-    const lp = ctx.createBiquadFilter();
-    lp.type = "lowpass";
-    lp.frequency.setValueAtTime(1900, boomT);
-    lp.frequency.exponentialRampToValueAtTime(180, boomT + 1.65);
-    const rg = ctx.createGain();
-    rg.gain.setValueAtTime(0.001, boomT);
-    rg.gain.linearRampToValueAtTime(0.85, boomT + 0.04);
-    rg.gain.exponentialRampToValueAtTime(0.0001, boomT + 1.7);
-    roar.connect(lp);
-    lp.connect(rg);
-    rg.connect(bus);
-    roar.start(boomT, rand(0, 2), 1.8);
-  }
-
-  playIce(t) {
-    const ctx = this.ctx;
-    const bus = ctx.createGain();
-    bus.gain.value = 0.6;
-    this.connectOut(bus, 0.45);
-
-    // Серия хрустальных тресков и осколков
-    for (let i = 0; i < 8; i++) {
-      const dt = i * rand(0.028, 0.075);
-      const osc = ctx.createOscillator();
-      osc.type = "sine";
-      const f = rand(2100, 6200);
-      osc.frequency.setValueAtTime(f, t + dt);
-      osc.frequency.exponentialRampToValueAtTime(f * rand(0.86, 0.96), t + dt + 0.16);
-      const g = ctx.createGain();
-      g.gain.setValueAtTime(0.0001, t + dt);
-      g.gain.linearRampToValueAtTime(rand(0.12, 0.28), t + dt + 0.004);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + dt + rand(0.12, 0.34));
-      osc.connect(g);
-      g.connect(bus);
-      osc.start(t + dt);
-      osc.stop(t + dt + 0.4);
-    }
-
-    const frost = ctx.createBufferSource();
-    frost.buffer = this.whiteBuf;
-    const hp = ctx.createBiquadFilter();
-    hp.type = "highpass";
-    hp.frequency.value = 3400;
-    const fg = ctx.createGain();
-    fg.gain.setValueAtTime(0.001, t);
-    fg.gain.linearRampToValueAtTime(0.28, t + 0.08);
-    fg.gain.exponentialRampToValueAtTime(0.0001, t + 0.85);
-    frost.connect(hp);
-    hp.connect(fg);
-    fg.connect(bus);
-    frost.start(t, rand(0, 2), 0.9);
-  }
-
-  playDarkWhisper(t) {
-    const ctx = this.ctx;
-    const bus = ctx.createGain();
-    bus.gain.value = 0.62;
-    this.connectOut(bus, 0.65);
-
-    // 3 формантных шипящих голоса
-    [680, 1250, 2150].forEach((center, idx) => {
-      const src = ctx.createBufferSource();
-      src.buffer = this.pinkBuf;
-      const bp = ctx.createBiquadFilter();
-      bp.type = "bandpass";
-      bp.Q.value = 9;
-      bp.frequency.setValueAtTime(center * rand(0.85, 1.15), t);
-      bp.frequency.linearRampToValueAtTime(center * rand(0.75, 1.3), t + 1.1);
-      bp.frequency.linearRampToValueAtTime(center * 0.8, t + 2.1);
-      const g = ctx.createGain();
-      g.gain.setValueAtTime(0.0001, t + idx * 0.14);
-      g.gain.linearRampToValueAtTime(0.32, t + 0.6 + idx * 0.14);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + 2.2);
-      src.connect(bp);
-      bp.connect(g);
-      g.connect(bus);
-      src.start(t + idx * 0.12, rand(0, 2), 2.3);
-    });
-
-    // Тревожный низкий пульс
-    const sub = ctx.createOscillator();
-    sub.type = "sine";
-    sub.frequency.setValueAtTime(62, t);
-    sub.frequency.exponentialRampToValueAtTime(44, t + 2.0);
-    const sg = ctx.createGain();
-    sg.gain.setValueAtTime(0.0001, t);
-    sg.gain.linearRampToValueAtTime(0.34, t + 0.4);
-    sg.gain.exponentialRampToValueAtTime(0.0001, t + 2.1);
-    sub.connect(sg);
-    sg.connect(bus);
-    sub.start(t);
-    sub.stop(t + 2.2);
-  }
-
-  playHeal(t) {
-    const ctx = this.ctx;
-    const bus = ctx.createGain();
-    bus.gain.value = 0.5;
-    this.connectOut(bus, 0.62);
-
-    // Тёплый мажорный перезвон с плавным арпеджио (D5, F#5, A5, D6, E6)
-    const notes = [587.33, 739.99, 880.0, 1174.66, 1318.51];
-    notes.forEach((f, idx) => {
-      const dt = idx * 0.085;
-      const osc = ctx.createOscillator();
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(f, t + dt);
-      const g = ctx.createGain();
-      g.gain.setValueAtTime(0.0001, t + dt);
-      g.gain.linearRampToValueAtTime(0.22 / (1 + idx * 0.15), t + dt + 0.06);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + dt + 1.55);
-      osc.connect(g);
-      g.connect(bus);
-      osc.start(t + dt);
-      osc.stop(t + dt + 1.65);
-    });
-  }
-
-  playTeleport(t) {
-    const ctx = this.ctx;
-    const bus = ctx.createGain();
-    bus.gain.value = 0.65;
-    this.connectOut(bus, 0.5);
-
-    // Всасывающий вихрь вверх + пространственный хлопок
-    const sweep = ctx.createOscillator();
-    sweep.type = "sine";
-    sweep.frequency.setValueAtTime(140, t);
-    sweep.frequency.exponentialRampToValueAtTime(1600, t + 0.34);
-    sweep.frequency.exponentialRampToValueAtTime(70, t + 0.62);
-    const sg = ctx.createGain();
-    sg.gain.setValueAtTime(0.001, t);
-    sg.gain.linearRampToValueAtTime(0.38, t + 0.32);
-    sg.gain.exponentialRampToValueAtTime(0.0001, t + 0.68);
-    sweep.connect(sg);
-    sg.connect(bus);
-    sweep.start(t);
-    sweep.stop(t + 0.72);
-
-    const air = ctx.createBufferSource();
-    air.buffer = this.pinkBuf;
-    const bp = ctx.createBiquadFilter();
-    bp.type = "bandpass";
-    bp.Q.value = 4;
-    bp.frequency.setValueAtTime(300, t);
-    bp.frequency.exponentialRampToValueAtTime(3400, t + 0.34);
-    bp.frequency.exponentialRampToValueAtTime(220, t + 0.7);
-    const ag = ctx.createGain();
-    ag.gain.setValueAtTime(0.001, t);
-    ag.gain.linearRampToValueAtTime(0.55, t + 0.34);
-    ag.gain.exponentialRampToValueAtTime(0.0001, t + 0.75);
-    air.connect(bp);
-    bp.connect(ag);
-    ag.connect(bus);
-    air.start(t, rand(0, 2), 0.8);
-  }
-
-  playDoor(t) {
-    const ctx = this.ctx;
-    const bus = ctx.createGain();
-    bus.gain.value = 0.58;
-    this.connectOut(bus, 0.42);
-
-    // Скрип петель (модулированный резонансный пилообразный импульс)
-    const osc = ctx.createOscillator();
-    osc.type = "sawtooth";
-    const startF = rand(180, 240);
-    osc.frequency.setValueAtTime(startF, t);
-    osc.frequency.linearRampToValueAtTime(startF * 1.45, t + 0.45);
-    osc.frequency.linearRampToValueAtTime(startF * 1.12, t + 0.95);
-    osc.frequency.linearRampToValueAtTime(startF * 1.62, t + 1.35);
-
-    const bp1 = ctx.createBiquadFilter();
-    bp1.type = "bandpass";
-    bp1.frequency.value = 780;
-    bp1.Q.value = 8;
-
-    const g = ctx.createGain();
-    g.gain.setValueAtTime(0.0001, t);
-    g.gain.linearRampToValueAtTime(0.26, t + 0.18);
-    g.gain.linearRampToValueAtTime(0.14, t + 0.65);
-    g.gain.linearRampToValueAtTime(0.24, t + 1.05);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + 1.45);
-
-    osc.connect(bp1);
-    bp1.connect(g);
-    g.connect(bus);
-    osc.start(t);
-    osc.stop(t + 1.5);
-  }
-
-  playTrap(t) {
-    const ctx = this.ctx;
-    const bus = ctx.createGain();
-    bus.gain.value = 0.72;
-    this.connectOut(bus, 0.25);
-
-    // Чёткий механический щелчок замка/плиты + срыв пружины
-    [0, 0.085].forEach((dt, idx) => {
-      const click = ctx.createBufferSource();
-      click.buffer = this.whiteBuf;
-      const bp = ctx.createBiquadFilter();
-      bp.type = "bandpass";
-      bp.frequency.value = idx === 0 ? 2800 : 1900;
-      bp.Q.value = 4;
-      const g = ctx.createGain();
-      g.gain.setValueAtTime(idx === 0 ? 0.55 : 0.72, t + dt);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + dt + (idx === 0 ? 0.035 : 0.09));
-      click.connect(bp);
-      bp.connect(g);
-      g.connect(bus);
-      click.start(t + dt, rand(0, 2), 0.1);
-    });
-
-    const spring = ctx.createOscillator();
-    spring.type = "triangle";
-    spring.frequency.setValueAtTime(840, t + 0.085);
-    spring.frequency.exponentialRampToValueAtTime(220, t + 0.28);
-    const sg = ctx.createGain();
-    sg.gain.setValueAtTime(0.26, t + 0.085);
-    sg.gain.exponentialRampToValueAtTime(0.0001, t + 0.3);
-    spring.connect(sg);
-    sg.connect(bus);
-    spring.start(t + 0.085);
-    spring.stop(t + 0.32);
-  }
-
-  playCollapse(t) {
-    const ctx = this.ctx;
-    const bus = ctx.createGain();
-    bus.gain.value = 0.8;
-    this.connectOut(bus, 0.5);
-
-    // Серия падающих камней + пыльный грохот
-    const rumble = ctx.createBufferSource();
-    rumble.buffer = this.brownBuf;
-    const lp = ctx.createBiquadFilter();
-    lp.type = "lowpass";
-    lp.frequency.setValueAtTime(520, t);
-    lp.frequency.exponentialRampToValueAtTime(110, t + 2.2);
-    const rg = ctx.createGain();
-    rg.gain.setValueAtTime(0.001, t);
-    rg.gain.linearRampToValueAtTime(0.75, t + 0.12);
-    rg.gain.exponentialRampToValueAtTime(0.0001, t + 2.4);
-    rumble.connect(lp);
-    lp.connect(rg);
-    rg.connect(bus);
-    rumble.start(t, rand(0, 1.5), 2.5);
-
-    for (let i = 0; i < 7; i++) {
-      const dt = rand(0.04, 1.35);
-      const thud = ctx.createOscillator();
-      thud.type = "sine";
-      thud.frequency.setValueAtTime(rand(70, 140), t + dt);
-      thud.frequency.exponentialRampToValueAtTime(28, t + dt + 0.16);
-      const tg = ctx.createGain();
-      tg.gain.setValueAtTime(rand(0.18, 0.45), t + dt);
-      tg.gain.exponentialRampToValueAtTime(0.0001, t + dt + 0.22);
-      thud.connect(tg);
-      tg.connect(bus);
-      thud.start(t + dt);
-      thud.stop(t + dt + 0.24);
-    }
-  }
-
-  playCoins(t) {
-    const ctx = this.ctx;
-    const bus = ctx.createGain();
-    bus.gain.value = 0.48;
-    this.connectOut(bus, 0.25);
-
-    const count = 7;
-    for (let i = 0; i < count; i++) {
-      const dt = i * rand(0.025, 0.065);
-      const f1 = rand(3600, 5600);
-      [f1, f1 * 1.41, f1 * 2.13].forEach((f, j) => {
-        const osc = ctx.createOscillator();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(f, t + dt);
-        const g = ctx.createGain();
-        g.gain.setValueAtTime(0.0001, t + dt);
-        g.gain.linearRampToValueAtTime(0.15 / (j + 1), t + dt + 0.003);
-        g.gain.exponentialRampToValueAtTime(0.0001, t + dt + rand(0.18, 0.35));
-        osc.connect(g);
-        g.connect(bus);
-        osc.start(t + dt);
-        osc.stop(t + dt + 0.4);
-      });
-    }
-  }
-
-  playKnock(t) {
-    const ctx = this.ctx;
-    const bus = ctx.createGain();
-    bus.gain.value = 0.78;
-    this.connectOut(bus, 0.34);
-
-    [0, 0.26, 0.53].forEach((dt) => {
-      const k = t + dt + rand(-0.015, 0.015);
-      const body = ctx.createOscillator();
-      body.type = "sine";
-      body.frequency.setValueAtTime(rand(150, 175), k);
-      body.frequency.exponentialRampToValueAtTime(68, k + 0.075);
-      const bg = ctx.createGain();
-      bg.gain.setValueAtTime(0.55, k);
-      bg.gain.exponentialRampToValueAtTime(0.0001, k + 0.09);
-      body.connect(bg);
-      bg.connect(bus);
-      body.start(k);
-      body.stop(k + 0.11);
-
-      const tap = ctx.createBufferSource();
-      tap.buffer = this.pinkBuf;
-      const bp = ctx.createBiquadFilter();
-      bp.type = "bandpass";
-      bp.frequency.value = 620;
-      bp.Q.value = 2.5;
-      const tg = ctx.createGain();
-      tg.gain.setValueAtTime(0.45, k);
-      tg.gain.exponentialRampToValueAtTime(0.0001, k + 0.045);
-      tap.connect(bp);
-      bp.connect(tg);
-      tg.connect(bus);
-      tap.start(k, rand(0, 2), 0.06);
-    });
-  }
-
-  playThunder(t) {
-    const ctx = this.ctx;
-    const bus = ctx.createGain();
-    bus.gain.value = 0.92;
-    this.connectOut(bus, 0.65);
-
-    // Сухой треск молнии
-    const crack = ctx.createBufferSource();
-    crack.buffer = this.whiteBuf;
-    const bp = ctx.createBiquadFilter();
-    bp.type = "bandpass";
-    bp.frequency.setValueAtTime(1600, t);
-    bp.frequency.exponentialRampToValueAtTime(220, t + 0.35);
-    const cg = ctx.createGain();
-    cg.gain.setValueAtTime(0.85, t);
-    cg.gain.exponentialRampToValueAtTime(0.0001, t + 0.42);
-    crack.connect(bp);
-    bp.connect(cg);
-    cg.connect(bus);
-    crack.start(t, rand(0, 1.5), 0.45);
-
-    // Долгий низкий раскат
-    const roll = ctx.createBufferSource();
-    roll.buffer = this.brownBuf;
-    const lp = ctx.createBiquadFilter();
-    lp.type = "lowpass";
-    lp.frequency.setValueAtTime(260, t + 0.04);
-    lp.frequency.exponentialRampToValueAtTime(65, t + 3.4);
-    const rg = ctx.createGain();
-    rg.gain.setValueAtTime(0.001, t);
-    rg.gain.linearRampToValueAtTime(0.95, t + 0.08);
-    rg.gain.linearRampToValueAtTime(0.55, t + 0.9);
-    rg.gain.linearRampToValueAtTime(0.68, t + 1.35);
-    rg.gain.exponentialRampToValueAtTime(0.0001, t + 3.6);
-    roll.connect(lp);
-    lp.connect(rg);
-    rg.connect(bus);
-    roll.start(t, rand(0, 1), 3.7);
-  }
-
-  playBell(t) {
-    const ctx = this.ctx;
-    const base = rand(188, 206);
-    const bus = ctx.createGain();
-    bus.gain.value = 0.56;
-    this.connectOut(bus, 0.65);
-
-    // Классический колокольный спектр (hum, prime, minor third, fifth, nominal)
-    const partials = [
-      [0.5, 0.42, 3.6],
-      [1.0, 0.55, 3.0],
-      [1.19, 0.36, 2.6],
-      [1.5, 0.25, 2.2],
-      [2.0, 0.32, 1.9],
-      [2.76, 0.16, 1.2]
-    ];
-    partials.forEach(([ratio, amp, dur]) => {
-      const osc = ctx.createOscillator();
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(base * ratio, t);
-      const g = ctx.createGain();
-      g.gain.setValueAtTime(0.0001, t);
-      g.gain.linearRampToValueAtTime(amp, t + 0.008);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-      osc.connect(g);
-      g.connect(bus);
-      osc.start(t);
-      osc.stop(t + dur + 0.05);
-    });
-  }
-
-  playRoar(t) {
-    const ctx = this.ctx;
-    const bus = ctx.createGain();
-    bus.gain.value = 0.78;
-    this.connectOut(bus, 0.48);
-
-    // Низкий хриплый рёв (sawtooth + шумовая хрипотца через формантный фильтр)
-    const osc = ctx.createOscillator();
-    osc.type = "sawtooth";
-    osc.frequency.setValueAtTime(rand(78, 92), t);
-    osc.frequency.linearRampToValueAtTime(118, t + 0.32);
-    osc.frequency.exponentialRampToValueAtTime(48, t + 1.55);
-
-    const growl = ctx.createOscillator();
-    growl.type = "sine";
-    growl.frequency.value = 26;
-    const growlGain = ctx.createGain();
-    growlGain.gain.value = 18;
-    growl.connect(growlGain);
-    growlGain.connect(osc.frequency);
-
-    const bp = ctx.createBiquadFilter();
-    bp.type = "bandpass";
-    bp.frequency.setValueAtTime(340, t);
-    bp.frequency.linearRampToValueAtTime(520, t + 0.4);
-    bp.frequency.exponentialRampToValueAtTime(160, t + 1.6);
-    bp.Q.value = 2.4;
-
-    const g = ctx.createGain();
-    g.gain.setValueAtTime(0.001, t);
-    g.gain.linearRampToValueAtTime(0.55, t + 0.22);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + 1.7);
-
-    osc.connect(bp);
-    bp.connect(g);
-    g.connect(bus);
-    osc.start(t);
-    growl.start(t);
-    osc.stop(t + 1.75);
-    growl.stop(t + 1.75);
-
-    // Дыхание/рык
-    const breath = ctx.createBufferSource();
-    breath.buffer = this.brownBuf;
-    const blp = ctx.createBiquadFilter();
-    blp.type = "bandpass";
-    blp.frequency.value = 460;
-    blp.Q.value = 1.6;
-    const bg = ctx.createGain();
-    bg.gain.setValueAtTime(0.001, t);
-    bg.gain.linearRampToValueAtTime(0.6, t + 0.25);
-    bg.gain.exponentialRampToValueAtTime(0.0001, t + 1.65);
-    breath.connect(blp);
-    blp.connect(bg);
-    bg.connect(bus);
-    breath.start(t, rand(0, 1.5), 1.75);
-  }
-
-  playWolf(t) {
-    const ctx = this.ctx;
-    const bus = ctx.createGain();
-    bus.gain.value = 0.52;
-    this.connectOut(bus, 0.72);
-
-    const osc = ctx.createOscillator();
-    osc.type = "triangle";
-    const f0 = rand(290, 340);
-    osc.frequency.setValueAtTime(f0 * 0.78, t);
-    osc.frequency.exponentialRampToValueAtTime(f0 * 1.48, t + 0.55);
-    osc.frequency.linearRampToValueAtTime(f0 * 1.42, t + 1.45);
-    osc.frequency.exponentialRampToValueAtTime(f0 * 0.72, t + 2.45);
-
-    const vib = ctx.createOscillator();
-    vib.frequency.value = 5.4;
-    const vg = ctx.createGain();
-    vg.gain.value = 7;
-    vib.connect(vg);
-    vg.connect(osc.frequency);
-
-    const bp = ctx.createBiquadFilter();
-    bp.type = "bandpass";
-    bp.frequency.setValueAtTime(680, t);
-    bp.frequency.linearRampToValueAtTime(1050, t + 0.7);
-    bp.frequency.linearRampToValueAtTime(520, t + 2.4);
-    bp.Q.value = 2.8;
-
-    const g = ctx.createGain();
-    g.gain.setValueAtTime(0.0001, t);
-    g.gain.linearRampToValueAtTime(0.55, t + 0.45);
-    g.gain.linearRampToValueAtTime(0.42, t + 1.6);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + 2.55);
-
-    osc.connect(bp);
-    bp.connect(g);
-    g.connect(bus);
-    osc.start(t);
-    vib.start(t);
-    osc.stop(t + 2.6);
-    vib.stop(t + 2.6);
-  }
-
-  playCrow(t) {
-    const ctx = this.ctx;
-    const bus = ctx.createGain();
-    bus.gain.value = 0.54;
-    this.connectOut(bus, 0.55);
-
-    [0, 0.42].forEach((dt) => {
-      const k = t + dt + rand(-0.02, 0.03);
-      const osc = ctx.createOscillator();
-      osc.type = "sawtooth";
-      const base = rand(430, 510);
-      osc.frequency.setValueAtTime(base * 1.1, k);
-      osc.frequency.exponentialRampToValueAtTime(base * 0.82, k + 0.28);
-
-      const rasp = ctx.createOscillator();
-      rasp.frequency.value = 44;
-      const rg = ctx.createGain();
-      rg.gain.value = 65;
-      rasp.connect(rg);
-      rg.connect(osc.frequency);
-
-      const bp = ctx.createBiquadFilter();
-      bp.type = "bandpass";
-      bp.frequency.value = 1350;
-      bp.Q.value = 3.5;
-
-      const g = ctx.createGain();
-      g.gain.setValueAtTime(0.0001, k);
-      g.gain.linearRampToValueAtTime(0.46, k + 0.04);
-      g.gain.exponentialRampToValueAtTime(0.0001, k + 0.31);
-
-      osc.connect(bp);
-      bp.connect(g);
-      g.connect(bus);
-      osc.start(k);
-      rasp.start(k);
-      osc.stop(k + 0.34);
-      rasp.stop(k + 0.34);
-    });
-  }
-
-  playTwig(t) {
-    const ctx = this.ctx;
-    const bus = ctx.createGain();
-    bus.gain.value = 0.72;
-    this.connectOut(bus, 0.28);
-
-    [0, 0.045, 0.095].forEach((dt, idx) => {
-      const snap = ctx.createBufferSource();
-      snap.buffer = this.whiteBuf;
-      const bp = ctx.createBiquadFilter();
-      bp.type = "bandpass";
-      bp.frequency.value = rand(1800, 3800) - idx * 350;
-      bp.Q.value = 3.0;
-      const g = ctx.createGain();
-      g.gain.setValueAtTime(idx === 1 ? 0.8 : 0.45, t + dt);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + dt + rand(0.025, 0.055));
-      snap.connect(bp);
-      bp.connect(g);
-      g.connect(bus);
-      snap.start(t + dt, rand(0, 2), 0.07);
-    });
-  }
-
-  playGlasses(t) {
-    const ctx = this.ctx;
-    const bus = ctx.createGain();
-    bus.gain.value = 0.46;
-    this.connectOut(bus, 0.34);
-
-    [0, 0.055].forEach((dt) => {
-      const f = rand(2150, 2650);
-      [1, 1.54, 2.38].forEach((ratio, idx) => {
-        const osc = ctx.createOscillator();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(f * ratio, t + dt);
-        const g = ctx.createGain();
-        g.gain.setValueAtTime(0.0001, t + dt);
-        g.gain.linearRampToValueAtTime(0.24 / (idx + 1), t + dt + 0.003);
-        g.gain.exponentialRampToValueAtTime(0.0001, t + dt + rand(0.32, 0.58) / (1 + idx * 0.35));
-        osc.connect(g);
-        g.connect(bus);
-        osc.start(t + dt);
-        osc.stop(t + dt + 0.65);
-      });
-    });
-  }
-
-  playHushThump(t) {
-    const ctx = this.ctx;
-    const sub = ctx.createOscillator();
-    sub.type = "sine";
-    sub.frequency.setValueAtTime(92, t);
-    sub.frequency.exponentialRampToValueAtTime(38, t + 0.24);
-    const g = ctx.createGain();
-    g.gain.setValueAtTime(0.45, t);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.28);
-    sub.connect(g);
-    this.connectOut(g, 0.2);
-    sub.start(t);
-    sub.stop(t + 0.3);
-  }
-}
-
-// Процедурные бесшовные слои атмосферы (Метель, Камин, Шёпоты тьмы, Гул склепа)
-class ProceduralLayer {
-  constructor(ctx, kindId, destination) {
-    this.ctx = ctx;
-    this.kindId = kindId;
-    this.output = ctx.createGain();
-    this.output.gain.value = 0;
-    this.output.connect(destination);
-    this.running = false;
-    this.nodes = [];
-    this.crackleTimer = null;
-    this.targetLevel = 0;
-  }
-
-  start() {
-    if (this.running) return;
-    this.running = true;
-    const ctx = this.ctx;
-
-    if (this.kindId === "blizzard") {
-      const buf = createNoiseBuffer(ctx, 6, "pink");
-      const src = ctx.createBufferSource();
-      src.buffer = buf;
-      src.loop = true;
-
-      const bp = ctx.createBiquadFilter();
-      bp.type = "bandpass";
-      bp.frequency.value = 540;
-      bp.Q.value = 3.2;
-
-      const lfo = ctx.createOscillator();
-      lfo.type = "sine";
-      lfo.frequency.value = 0.14;
-      const lfoGain = ctx.createGain();
-      lfoGain.gain.value = 310;
-      lfo.connect(lfoGain);
-      lfoGain.connect(bp.frequency);
-
-      const ice = ctx.createBufferSource();
-      ice.buffer = createNoiseBuffer(ctx, 5, "white");
-      ice.loop = true;
-      const hp = ctx.createBiquadFilter();
-      hp.type = "highpass";
-      hp.frequency.value = 4200;
-      const iceG = ctx.createGain();
-      iceG.gain.value = 0.08;
-
-      const bodyG = ctx.createGain();
-      bodyG.gain.value = 0.55;
-
-      src.connect(bp);
-      bp.connect(bodyG);
-      bodyG.connect(this.output);
-
-      ice.connect(hp);
-      hp.connect(iceG);
-      iceG.connect(this.output);
-
-      src.start();
-      ice.start();
-      lfo.start();
-      this.nodes.push(src, ice, lfo, bp, hp, bodyG, iceG, lfoGain);
-    } else if (this.kindId === "hearth") {
-      // Мягкий глубокий гул камина + случайный негромкий треск поленьев
-      const buf = createNoiseBuffer(ctx, 6, "brown");
-      const src = ctx.createBufferSource();
-      src.buffer = buf;
-      src.loop = true;
-
-      const lp = ctx.createBiquadFilter();
-      lp.type = "lowpass";
-      lp.frequency.value = 280;
-      const bodyG = ctx.createGain();
-      bodyG.gain.value = 0.45;
-      src.connect(lp);
-      lp.connect(bodyG);
-      bodyG.connect(this.output);
-      src.start();
-      this.nodes.push(src, lp, bodyG);
-
-      const white = createNoiseBuffer(ctx, 2, "white");
-      const schedulePop = () => {
-        if (!this.running) return;
-        const now = ctx.currentTime;
-        const pop = ctx.createBufferSource();
-        pop.buffer = white;
-        const f = ctx.createBiquadFilter();
-        f.type = "bandpass";
-        f.frequency.value = rand(1400, 4200);
-        f.Q.value = 3;
-        const pg = ctx.createGain();
-        pg.gain.setValueAtTime(rand(0.06, 0.2), now);
-        pg.gain.exponentialRampToValueAtTime(0.0001, now + rand(0.015, 0.05));
-        pop.connect(f);
-        f.connect(pg);
-        pg.connect(this.output);
-        pop.start(now, rand(0, 1.5), 0.06);
-        this.crackleTimer = window.setTimeout(schedulePop, rand(180, 1100));
-      };
-      schedulePop();
-    } else if (this.kindId === "whispers") {
-      // Два медленно плывущих формантных шёпота
-      const buf = createNoiseBuffer(ctx, 6, "pink");
-      [820, 1650].forEach((freq, idx) => {
-        const src = ctx.createBufferSource();
-        src.buffer = buf;
-        src.loop = true;
-        const bp = ctx.createBiquadFilter();
-        bp.type = "bandpass";
-        bp.frequency.value = freq;
-        bp.Q.value = 10;
-
-        const lfo = ctx.createOscillator();
-        lfo.frequency.value = idx === 0 ? 0.19 : 0.13;
-        const lg = ctx.createGain();
-        lg.gain.value = idx === 0 ? 220 : 380;
-        lfo.connect(lg);
-        lg.connect(bp.frequency);
-
-        const ampLfo = ctx.createOscillator();
-        ampLfo.frequency.value = idx === 0 ? 0.09 : 0.07;
-        const ampG = ctx.createGain();
-        ampG.gain.value = 0.22;
-        const vca = ctx.createGain();
-        vca.gain.value = 0.26;
-        ampLfo.connect(ampG);
-        ampG.connect(vca.gain);
-
-        src.connect(bp);
-        bp.connect(vca);
-        vca.connect(this.output);
-        src.start(0, idx * 2.1);
-        lfo.start();
-        ampLfo.start();
-        this.nodes.push(src, bp, lfo, lg, ampLfo, ampG, vca);
-      });
-    } else if (this.kindId === "cryptDrone") {
-      // Глубокий давящий резонанс каменных катакомб (55 Гц + 82.4 Гц + модуляция)
-      [55, 82.4, 109.6].forEach((freq, idx) => {
-        const osc = ctx.createOscillator();
-        osc.type = idx === 0 ? "sine" : "triangle";
-        osc.frequency.value = freq;
-        const lp = ctx.createBiquadFilter();
-        lp.type = "lowpass";
-        lp.frequency.value = 190;
-        const g = ctx.createGain();
-        g.gain.value = idx === 0 ? 0.24 : 0.1;
-
-        const lfo = ctx.createOscillator();
-        lfo.frequency.value = 0.06 + idx * 0.03;
-        const lg = ctx.createGain();
-        lg.gain.value = 0.04;
-        lfo.connect(lg);
-        lg.connect(g.gain);
-
-        osc.connect(lp);
-        lp.connect(g);
-        g.connect(this.output);
-        osc.start();
-        lfo.start();
-        this.nodes.push(osc, lp, g, lfo, lg);
-      });
-    } else if (this.kindId === "torch") {
-      // Близкий факел: мягкий шипящий ветер пламени + плотный живой треск смолы
-      const buf = createNoiseBuffer(ctx, 5, "pink");
-      const src = ctx.createBufferSource();
-      src.buffer = buf;
-      src.loop = true;
-      const bp = ctx.createBiquadFilter();
-      bp.type = "bandpass";
-      bp.frequency.value = 620;
-      bp.Q.value = 1.1;
-      const lfo = ctx.createOscillator();
-      lfo.frequency.value = 3.2;
-      const lg = ctx.createGain();
-      lg.gain.value = 120;
-      lfo.connect(lg);
-      lg.connect(bp.frequency);
-      const bodyG = ctx.createGain();
-      bodyG.gain.value = 0.36;
-      src.connect(bp);
-      bp.connect(bodyG);
-      bodyG.connect(this.output);
-      src.start();
-      lfo.start();
-      this.nodes.push(src, bp, lfo, lg, bodyG);
-
-      const white = createNoiseBuffer(ctx, 2, "white");
-      const pop = () => {
-        if (!this.running) return;
-        const now = ctx.currentTime;
-        const s = ctx.createBufferSource();
-        s.buffer = white;
-        const f = ctx.createBiquadFilter();
-        f.type = "bandpass";
-        f.frequency.value = rand(2200, 5200);
-        f.Q.value = 2.5;
-        const g = ctx.createGain();
-        g.gain.setValueAtTime(rand(0.05, 0.16), now);
-        g.gain.exponentialRampToValueAtTime(0.0001, now + rand(0.012, 0.038));
-        s.connect(f);
-        f.connect(g);
-        g.connect(this.output);
-        s.start(now, rand(0, 1.5), 0.05);
-        this.crackleTimer = window.setTimeout(pop, rand(90, 520));
-      };
-      pop();
-    } else if (this.kindId === "cauldron") {
-      // Кипящий алхимический котёл: густой гул + органические пузыри
-      const buf = createNoiseBuffer(ctx, 5, "brown");
-      const src = ctx.createBufferSource();
-      src.buffer = buf;
-      src.loop = true;
-      const lp = ctx.createBiquadFilter();
-      lp.type = "lowpass";
-      lp.frequency.value = 360;
-      const bg = ctx.createGain();
-      bg.gain.value = 0.28;
-      src.connect(lp);
-      lp.connect(bg);
-      bg.connect(this.output);
-      src.start();
-      this.nodes.push(src, lp, bg);
-
-      const bubble = () => {
-        if (!this.running) return;
-        const now = ctx.currentTime;
-        const osc = ctx.createOscillator();
-        osc.type = "sine";
-        const f = rand(210, 520);
-        osc.frequency.setValueAtTime(f, now);
-        osc.frequency.exponentialRampToValueAtTime(f * rand(1.6, 2.3), now + rand(0.05, 0.11));
-        const g = ctx.createGain();
-        g.gain.setValueAtTime(0.0001, now);
-        g.gain.linearRampToValueAtTime(rand(0.08, 0.2), now + 0.015);
-        g.gain.exponentialRampToValueAtTime(0.0001, now + 0.12);
-        osc.connect(g);
-        g.connect(this.output);
-        osc.start(now);
-        osc.stop(now + 0.14);
-        this.crackleTimer = window.setTimeout(bubble, rand(110, 420));
-      };
-      bubble();
-    } else if (this.kindId === "creaks") {
-      // Редкие скрипы старого деревянного дома / корабельных балок
-      const scheduleCreak = () => {
-        if (!this.running) return;
-        const now = ctx.currentTime;
-        const osc = ctx.createOscillator();
-        osc.type = "sawtooth";
-        const f = rand(120, 260);
-        const dur = rand(0.35, 0.9);
-        osc.frequency.setValueAtTime(f, now);
-        osc.frequency.linearRampToValueAtTime(f * rand(0.82, 1.28), now + dur);
-        const bp = ctx.createBiquadFilter();
-        bp.type = "bandpass";
-        bp.frequency.value = rand(520, 950);
-        bp.Q.value = 8;
-        const g = ctx.createGain();
-        g.gain.setValueAtTime(0.0001, now);
-        g.gain.linearRampToValueAtTime(rand(0.06, 0.15), now + dur * 0.4);
-        g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-        osc.connect(bp);
-        bp.connect(g);
-        g.connect(this.output);
-        osc.start(now);
-        osc.stop(now + dur + 0.05);
-        this.crackleTimer = window.setTimeout(scheduleCreak, rand(2400, 6800));
-      };
-      scheduleCreak();
-    } else if (this.kindId === "clockwork") {
-      // Мерный часовой механизм башни мага / подземелья
-      const white = createNoiseBuffer(ctx, 1.5, "white");
-      let tick = true;
-      const step = () => {
-        if (!this.running) return;
-        const now = ctx.currentTime;
-        const s = ctx.createBufferSource();
-        s.buffer = white;
-        const bp = ctx.createBiquadFilter();
-        bp.type = "bandpass";
-        bp.frequency.value = tick ? 2900 : 2250;
-        bp.Q.value = 6.5;
-        const g = ctx.createGain();
-        g.gain.setValueAtTime(tick ? 0.24 : 0.18, now);
-        g.gain.exponentialRampToValueAtTime(0.0001, now + 0.032);
-        s.connect(bp);
-        bp.connect(g);
-        g.connect(this.output);
-        s.start(now, rand(0, 1), 0.04);
-        tick = !tick;
-        this.crackleTimer = window.setTimeout(step, 500);
-      };
-      step();
-    } else if (this.kindId === "battleAmbience") {
-      // Далёкий гул осады: тлеющий пожар, глухие удары и редкий лязг вдали
-      const buf = createNoiseBuffer(ctx, 6, "brown");
-      const src = ctx.createBufferSource();
-      src.buffer = buf;
-      src.loop = true;
-      const lp = ctx.createBiquadFilter();
-      lp.type = "lowpass";
-      lp.frequency.value = 340;
-      const bg = ctx.createGain();
-      bg.gain.value = 0.42;
-      src.connect(lp);
-      lp.connect(bg);
-      bg.connect(this.output);
-      src.start();
-      this.nodes.push(src, lp, bg);
-
-      const distantHit = () => {
-        if (!this.running) return;
-        const now = ctx.currentTime;
-        const isClash = Math.random() > 0.55;
-        if (isClash) {
-          const osc = ctx.createOscillator();
-          osc.type = "triangle";
-          osc.frequency.setValueAtTime(rand(950, 1900), now);
-          const bp = ctx.createBiquadFilter();
-          bp.type = "bandpass";
-          bp.frequency.value = 1400;
-          const g = ctx.createGain();
-          g.gain.setValueAtTime(rand(0.04, 0.11), now);
-          g.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
-          osc.connect(bp);
-          bp.connect(g);
-          g.connect(this.output);
-          osc.start(now);
-          osc.stop(now + 0.25);
-        } else {
-          const osc = ctx.createOscillator();
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(rand(70, 105), now);
-          osc.frequency.exponentialRampToValueAtTime(28, now + 0.35);
-          const g = ctx.createGain();
-          g.gain.setValueAtTime(rand(0.12, 0.26), now);
-          g.gain.exponentialRampToValueAtTime(0.0001, now + 0.42);
-          osc.connect(g);
-          g.connect(this.output);
-          osc.start(now);
-          osc.stop(now + 0.45);
-        }
-        this.crackleTimer = window.setTimeout(distantHit, rand(750, 2600));
-      };
-      distantHit();
-    }
-  }
-
-  setLevel(level, fadeSec = 1.2) {
-    this.targetLevel = Math.max(0, Math.min(1, level));
-    if (this.targetLevel > 0.001 && !this.running) {
-      this.start();
-    }
-    const now = this.ctx.currentTime;
-    this.output.gain.cancelScheduledValues(now);
-    this.output.gain.setValueAtTime(this.output.gain.value, now);
-    this.output.gain.linearRampToValueAtTime(this.targetLevel, now + Math.max(0.04, fadeSec));
-  }
-
-  stop(fadeSec = 1.0) {
-    if (!this.running) return;
-    this.setLevel(0, fadeSec);
-    if (this.crackleTimer) {
-      clearTimeout(this.crackleTimer);
-      this.crackleTimer = null;
-    }
-    const oldNodes = this.nodes;
-    this.nodes = [];
-    this.running = false;
-    window.setTimeout(() => {
-      oldNodes.forEach((n) => {
-        try {
-          if (typeof n.stop === "function") n.stop();
-          n.disconnect();
-        } catch {
-          // ignore
-        }
-      });
-    }, Math.max(100, fadeSec * 1000 + 80));
-  }
-}
-
-
 // === src/audio-engine.js ===
-﻿// OmniBard 2.0 - Двухдековый аудиодвижок с плейлистами, фильтром «В помещении», режимом «В бой!» и SFX
-
+﻿// OmniBard 2.3 - Чистый двухдековый аудиодвижок (только реальные аудиозаписи, без синтезаторов)
 
 const clamp01 = (v) => Math.max(0, Math.min(1, v));
 
@@ -2813,13 +1577,10 @@ class AudioEngine {
     this.masterFadeFrame = null;
     this.operation = 0;
     this.pauseTimer = null;
-    this.hushTimer = null;
-    this.hushActive = false;
     this.errorListener = null;
 
     // Web Audio nodes
     this.context = null;
-    this.sfxContext = null; // Отдельный AudioContext для процедурных SFX в file:// directMode
     this.master = null;
     this.musicBus = null;
     this.bardBus = null;
@@ -2827,18 +1588,16 @@ class AudioEngine {
     this.weatherBus = null;
     this.weatherIndoorFilter = null;
     this.effectsBus = null;
-    this.sfxBus = null;
     this.analyser = null;
 
-    // Decks
+    // A/B Deck pairs (100% реальные аудиозаписи)
     this.music = null;
     this.bard = null;
     this.ambience = null;
     this.weather = {};
     this.effects = {};
-    this.proceduralLayers = {};
 
-    // Music & Bard queues
+    // Music & Bard playlists
     this.musicQueue = [];
     this.musicQueueKey = "";
     this.musicIndex = 0;
@@ -2846,12 +1605,9 @@ class AudioEngine {
     this.bardOrder = shuffleArray(BARD_TRACKS);
     this.bardIndex = 0;
 
-    // Custom user-uploaded music tracks: { id, title, composer, src (blob url), duration, custom: true }
+    // Пользовательские треки (загруженные файлы/папки)
     this.customMusic = {};
     this.customBard = {};
-
-    // SFX Synthesizer
-    this.sfxSynth = new SfxSynth();
   }
 
   setErrorListener(fn) {
@@ -2879,10 +1635,27 @@ class AudioEngine {
 
   removeCustomMusic(id) {
     const item = this.customMusic[id];
-    if (item && item.src && item.src.startsWith("blob:")) {
-      URL.revokeObjectURL(item.src);
-    }
+    if (item && item.src && item.src.startsWith("blob:")) URL.revokeObjectURL(item.src);
     delete this.customMusic[id];
+  }
+
+  registerCustomBard(meta, blobUrl) {
+    this.customBard[meta.id] = {
+      id: meta.id,
+      title: meta.title,
+      composer: meta.composer || "Свой бард",
+      src: blobUrl,
+      duration: meta.duration || 180,
+      custom: true
+    };
+  }
+
+  removeCustomBard(id) {
+    const item = this.customBard[id];
+    if (item && item.src && item.src.startsWith("blob:")) URL.revokeObjectURL(item.src);
+    delete this.customBard[id];
+    this.bardOrder = shuffleArray(this.getBardPool());
+    this.bardIndex = 0;
   }
 
   getAllMusicTracks() {
@@ -2893,13 +1666,16 @@ class AudioEngine {
     return this.customMusic[id] || MUSIC_TRACKS[id] || null;
   }
 
+  getBardPool() {
+    const base = this.scene.bardStyle === "lute" ? BARD_LUTE_TRACKS : BARD_TRACKS;
+    return [...base, ...Object.values(this.customBard)];
+  }
+
   ensureMusicQueue(forceRebuild = false) {
     const slot = this.scene.intensity >= 3 ? "combat" : this.scene.mood;
     const key = `${this.scene.location}:${slot}`;
     if (forceRebuild || this.musicQueueKey !== key || this.musicQueue.length === 0) {
       const ids = getMusicQueueIds(this.scene, Object.keys(this.customMusic));
-      // Первые 2-3 локационных трека перемешиваем мягко, чтобы не всегда начинать с одного и того же,
-      // но всегда остаёмся строго в рамках выбранного настроения/боя!
       const head = shuffleArray(ids.slice(0, Math.min(3, ids.length)));
       const tail = shuffleArray(ids.slice(Math.min(3, ids.length)));
       this.musicQueue = [...head, ...tail];
@@ -2918,22 +1694,6 @@ class AudioEngine {
     return this.getTrackById(id) || MUSIC_TRACKS.wilds;
   }
 
-  getBardPool() {
-    const base = this.scene.bardStyle === "lute" ? BARD_LUTE_TRACKS : BARD_TRACKS;
-    return [...base, ...Object.values(this.customBard)];
-  }
-
-  registerCustomBard(meta, blobUrl) {
-    this.customBard[meta.id] = {
-      id: meta.id,
-      title: meta.title,
-      composer: meta.composer || "Свой бард",
-      src: blobUrl,
-      duration: meta.duration || 180,
-      custom: true
-    };
-  }
-
   getSelectedBardTrack() {
     const style = this.scene.bardStyle || "tavern";
     if (!this.bardOrder || this.bardOrder.length === 0 || this.bardStyleLoaded !== style) {
@@ -2949,9 +1709,7 @@ class AudioEngine {
       this.advanceBardTrack();
       return;
     }
-    if (this.scene.selectedTrackId) {
-      this.scene.selectedTrackId = null;
-    }
+    if (this.scene.selectedTrackId) this.scene.selectedTrackId = null;
     this.ensureMusicQueue();
     this.musicIndex = (this.musicIndex + 1) % Math.max(1, this.musicQueue.length);
     if (this.initialized && this.scene.musicEnabled) {
@@ -2971,9 +1729,7 @@ class AudioEngine {
       }
       return;
     }
-    if (this.scene.selectedTrackId) {
-      this.scene.selectedTrackId = null;
-    }
+    if (this.scene.selectedTrackId) this.scene.selectedTrackId = null;
     this.ensureMusicQueue();
     this.musicIndex = (this.musicIndex - 1 + this.musicQueue.length) % Math.max(1, this.musicQueue.length);
     if (this.initialized && this.scene.musicEnabled) {
@@ -3008,9 +1764,7 @@ class AudioEngine {
       }
       return;
     }
-    if (this.scene.selectedTrackId) {
-      this.scene.selectedTrackId = null;
-    }
+    if (this.scene.selectedTrackId) this.scene.selectedTrackId = null;
     this.ensureMusicQueue();
     this.musicIndex++;
     if (this.musicIndex >= this.musicQueue.length) {
@@ -3040,8 +1794,8 @@ class AudioEngine {
       this.music,
       this.bard,
       this.ambience,
-      ...WEATHER_LAYERS.filter((w) => !w.procedural).map((w) => this.weather[w.id]),
-      ...ENV_LAYERS.filter((e) => !e.procedural).map((e) => this.effects[e.id])
+      ...WEATHER_LAYERS.map((w) => this.weather[w.id]),
+      ...ENV_LAYERS.map((e) => this.effects[e.id])
     ].filter(Boolean);
   }
 
@@ -3075,8 +1829,9 @@ class AudioEngine {
       pair.kind === "ambience" || pair.kind === "effect"
         ? getAtmosphereMultiplier(this.scene, pair.kind, pair.kind === "effect" ? pair.id : undefined)
         : 1;
-    // В directMode эмулируем "В помещении" лёгким приглушением погоды
-    const indoorFallback = this.directMode && this.scene.indoor && pair.kind === "weather" ? 0.42 : 1;
+    // Дождь за окном уже записан из помещения, его не нужно душить фильтром
+    const indoorFallback =
+      this.directMode && this.scene.indoor && pair.kind === "weather" && pair.id !== "rainWindow" ? 0.45 : 1;
     return clamp01(userTrim * mult * indoorFallback);
   }
 
@@ -3086,19 +1841,19 @@ class AudioEngine {
         this.ramp(p.output.gain, this.getPairTrim(p), 0.08);
       }
     }
-    this.syncProceduralLayers();
     this.applyDirectVolumes();
   }
 
   applyIndoorFilter() {
     if (!this.weatherIndoorFilter || !this.context) return;
-    const targetFreq = this.scene.indoor ? 580 : 20000;
+    const onlyWindowRain = this.scene.weather.length === 1 && this.scene.weather[0] === "rainWindow";
+    const targetFreq = this.scene.indoor && !onlyWindowRain ? 640 : 20000;
     const now = this.context.currentTime;
     this.weatherIndoorFilter.frequency.cancelScheduledValues(now);
     this.weatherIndoorFilter.frequency.setValueAtTime(this.weatherIndoorFilter.frequency.value, now);
     this.weatherIndoorFilter.frequency.exponentialRampToValueAtTime(targetFreq, now + 0.55);
 
-    const busTarget = this.volumes.weather * (this.scene.indoor ? 0.72 : 1.0);
+    const busTarget = this.volumes.weather * (this.scene.indoor && !onlyWindowRain ? 0.78 : 1.0);
     if (this.weatherBus) {
       this.ramp(this.weatherBus.gain, busTarget, 0.35);
     }
@@ -3106,7 +1861,6 @@ class AudioEngine {
 
   applyDirectVolumes() {
     if (!this.directMode) return;
-    const hushScale = this.hushActive ? 0.08 : 1;
     for (const p of this.getPairs()) {
       const busVol =
         p.kind === "music" ? this.volumes.music :
@@ -3116,7 +1870,7 @@ class AudioEngine {
         this.volumes.effects;
       const trim = this.getPairTrim(p);
       p.decks.forEach((d) => {
-        d.element.volume = clamp01(d.level * busVol * trim * this.directMaster * hushScale);
+        d.element.volume = clamp01(d.level * busVol * trim * this.directMaster);
       });
     }
   }
@@ -3124,7 +1878,6 @@ class AudioEngine {
   createDeck(kind, outputNode) {
     const el = new Audio();
     el.preload = "auto";
-    // Музыка и бард не зацикливаются жёстко - автосмена через ended!
     el.loop = kind !== "bard" && kind !== "music";
     if (kind === "bard") {
       el.addEventListener("ended", () => {
@@ -3182,88 +1935,6 @@ class AudioEngine {
     };
   }
 
-  ensureSfxContext() {
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if (!AudioCtx) return null;
-    if (!this.directMode && this.context) {
-      this.sfxSynth.attach(this.context, this.sfxBus);
-      return this.context;
-    }
-    if (!this.sfxContext) {
-      this.sfxContext = new AudioCtx();
-      this.sfxBus = this.sfxContext.createGain();
-      this.sfxBus.gain.value = clamp01(this.volumes.sfx * this.volumes.master);
-      this.sfxBus.connect(this.sfxContext.destination);
-      this.sfxSynth.attach(this.sfxContext, this.sfxBus);
-      // Инициализируем процедурные слои в отдельном AudioContext даже для file://!
-      this.initProceduralLayers(this.sfxContext, this.sfxContext.destination);
-    }
-    return this.sfxContext;
-  }
-
-  initProceduralLayers(ctx, fallbackDest) {
-    const weatherDest = this.weatherIndoorFilter || fallbackDest;
-    const effectsDest = this.effectsBus || fallbackDest;
-    for (const w of WEATHER_LAYERS.filter((x) => x.procedural)) {
-      if (!this.proceduralLayers[w.id]) {
-        this.proceduralLayers[w.id] = new ProceduralLayer(ctx, w.id, weatherDest);
-      }
-    }
-    for (const e of ENV_LAYERS.filter((x) => x.procedural)) {
-      if (!this.proceduralLayers[e.id]) {
-        this.proceduralLayers[e.id] = new ProceduralLayer(ctx, e.id, effectsDest);
-      }
-    }
-    if (!this.proceduralLayers.battleAmbience) {
-      this.proceduralLayers.battleAmbience = new ProceduralLayer(ctx, "battleAmbience", this.ambienceBus || fallbackDest);
-    }
-  }
-
-  syncProceduralLayers() {
-    const loc = getLocation(this.scene.location);
-    const companion = this.scene.ambienceEnabled ? loc.companionDsp : null;
-
-    for (const w of WEATHER_LAYERS.filter((x) => x.procedural)) {
-      const layer = this.proceduralLayers[w.id];
-      if (!layer) continue;
-      const isDirect = this.scene.weather.includes(w.id);
-      const isCompanion = companion === w.id;
-      const active = this.playing && (isDirect || isCompanion);
-      if (active) {
-        const trim = isDirect ? this.getTrackVolume(`weather:${w.id}`) : 0.42 * this.getTrackVolume(`location:${loc.id}`);
-        const busScale = this.directMode ? this.volumes.weather * this.volumes.master * (this.scene.indoor ? 0.42 : 1) : 1;
-        layer.setLevel(clamp01(trim * busScale), this.transitionSeconds);
-      } else {
-        layer.stop(this.transitionSeconds);
-      }
-    }
-    for (const e of ENV_LAYERS.filter((x) => x.procedural)) {
-      const layer = this.proceduralLayers[e.id];
-      if (!layer) continue;
-      const isDirect = this.scene.effects.includes(e.id);
-      const isCompanion = companion === e.id;
-      const active = this.playing && (isDirect || isCompanion);
-      if (active) {
-        const trim = isDirect ? this.getTrackVolume(`effect:${e.id}`) : 0.45 * this.getTrackVolume(`location:${loc.id}`);
-        const mult = getAtmosphereMultiplier(this.scene, "effect", e.id);
-        const busScale = this.directMode ? this.volumes.effects * this.volumes.master : 1;
-        layer.setLevel(clamp01(trim * mult * busScale), this.transitionSeconds);
-      } else {
-        layer.stop(this.transitionSeconds);
-      }
-    }
-    const battleLayer = this.proceduralLayers.battleAmbience;
-    if (battleLayer) {
-      if (this.playing && companion === "battleAmbience") {
-        const trim = 0.65 * this.getTrackVolume(`location:${loc.id}`);
-        const busScale = this.directMode ? this.volumes.ambience * this.volumes.master : 1;
-        battleLayer.setLevel(clamp01(trim * busScale), this.transitionSeconds);
-      } else {
-        battleLayer.stop(this.transitionSeconds);
-      }
-    }
-  }
-
   ensureGraph() {
     if (this.initialized) return;
     this.directMode = !this.isWebAudioFullMode();
@@ -3272,13 +1943,8 @@ class AudioEngine {
       this.music = this.createPair("music", "music");
       this.bard = this.createPair("bard", "bard");
       this.ambience = this.createPair("ambience", "ambience");
-      for (const w of WEATHER_LAYERS.filter((x) => !x.procedural)) {
-        this.weather[w.id] = this.createPair("weather", w.id);
-      }
-      for (const e of ENV_LAYERS.filter((x) => !x.procedural)) {
-        this.effects[e.id] = this.createPair("effect", e.id);
-      }
-      this.ensureSfxContext();
+      for (const w of WEATHER_LAYERS) this.weather[w.id] = this.createPair("weather", w.id);
+      for (const e of ENV_LAYERS) this.effects[e.id] = this.createPair("effect", e.id);
       this.initialized = true;
       this.applyDirectVolumes();
       return;
@@ -3295,7 +1961,6 @@ class AudioEngine {
     const weatherBus = ctx.createGain();
     const weatherIndoorFilter = ctx.createBiquadFilter();
     const effectsBus = ctx.createGain();
-    const sfxBus = ctx.createGain();
     const analyser = ctx.createAnalyser();
 
     analyser.fftSize = 512;
@@ -3305,12 +1970,11 @@ class AudioEngine {
     musicBus.gain.value = this.volumes.music;
     bardBus.gain.value = this.volumes.bard;
     ambienceBus.gain.value = this.volumes.ambience;
-    weatherBus.gain.value = this.volumes.weather * (this.scene.indoor ? 0.72 : 1);
+    weatherBus.gain.value = this.volumes.weather;
     effectsBus.gain.value = this.volumes.effects;
-    sfxBus.gain.value = this.volumes.sfx;
 
     weatherIndoorFilter.type = "lowpass";
-    weatherIndoorFilter.frequency.value = this.scene.indoor ? 580 : 20000;
+    weatherIndoorFilter.frequency.value = this.scene.indoor ? 640 : 20000;
     weatherIndoorFilter.Q.value = 0.7;
 
     musicBus.connect(master);
@@ -3319,7 +1983,6 @@ class AudioEngine {
     weatherIndoorFilter.connect(weatherBus);
     weatherBus.connect(master);
     effectsBus.connect(master);
-    sfxBus.connect(analyser); // SFX не заглушается при Hush-эффекте и не зависит от паузы сцены!
 
     master.connect(analyser);
     analyser.connect(ctx.destination);
@@ -3332,24 +1995,17 @@ class AudioEngine {
     this.weatherBus = weatherBus;
     this.weatherIndoorFilter = weatherIndoorFilter;
     this.effectsBus = effectsBus;
-    this.sfxBus = sfxBus;
     this.analyser = analyser;
 
     this.music = this.createPair("music", "music", musicBus);
     this.bard = this.createPair("bard", "bard", bardBus);
     this.ambience = this.createPair("ambience", "ambience", ambienceBus);
-    for (const w of WEATHER_LAYERS.filter((x) => !x.procedural)) {
-      this.weather[w.id] = this.createPair("weather", w.id, weatherIndoorFilter);
-    }
-    for (const e of ENV_LAYERS.filter((x) => !x.procedural)) {
-      this.effects[e.id] = this.createPair("effect", e.id, effectsBus);
-    }
-
-    this.sfxSynth.attach(ctx, sfxBus);
-    this.initProceduralLayers(ctx, effectsBus);
+    for (const w of WEATHER_LAYERS) this.weather[w.id] = this.createPair("weather", w.id, weatherIndoorFilter);
+    for (const e of ENV_LAYERS) this.effects[e.id] = this.createPair("effect", e.id, effectsBus);
 
     this.initialized = true;
     this.applyPairTrims();
+    this.applyIndoorFilter();
   }
 
   ramp(param, target, seconds) {
@@ -3387,11 +2043,8 @@ class AudioEngine {
       const p = Math.min(1, (now - startT) / dur);
       deck.level = startVal + (target - startVal) * p;
       this.applyDirectVolumes();
-      if (p < 1) {
-        deck.fadeFrame = requestAnimationFrame(step);
-      } else {
-        deck.fadeFrame = null;
-      }
+      if (p < 1) deck.fadeFrame = requestAnimationFrame(step);
+      else deck.fadeFrame = null;
     };
     deck.fadeFrame = requestAnimationFrame(step);
   }
@@ -3409,11 +2062,8 @@ class AudioEngine {
       const p = Math.min(1, (now - startT) / dur);
       this.directMaster = startVal + (target - startVal) * p;
       this.applyDirectVolumes();
-      if (p < 1) {
-        this.masterFadeFrame = requestAnimationFrame(step);
-      } else {
-        this.masterFadeFrame = null;
-      }
+      if (p < 1) this.masterFadeFrame = requestAnimationFrame(step);
+      else this.masterFadeFrame = null;
     };
     this.masterFadeFrame = requestAnimationFrame(step);
   }
@@ -3552,7 +2202,7 @@ class AudioEngine {
         : this.stopDeck(this.ambience)
     ];
 
-    for (const w of WEATHER_LAYERS.filter((x) => !x.procedural)) {
+    for (const w of WEATHER_LAYERS) {
       const pair = this.weather[w.id];
       const src = resolveAmbiencePath(w.src, w.id, this.scene);
       ops.push(
@@ -3562,7 +2212,7 @@ class AudioEngine {
       );
     }
 
-    for (const e of ENV_LAYERS.filter((x) => !x.procedural)) {
+    for (const e of ENV_LAYERS) {
       const pair = this.effects[e.id];
       const src = resolveAmbiencePath(e.src, e.id, this.scene);
       ops.push(
@@ -3572,7 +2222,6 @@ class AudioEngine {
       );
     }
 
-    this.syncProceduralLayers();
     await Promise.all(ops);
   }
 
@@ -3585,9 +2234,6 @@ class AudioEngine {
       if (this.context && this.context.state === "suspended") {
         await this.context.resume();
       }
-      if (this.sfxContext && this.sfxContext.state === "suspended") {
-        await this.sfxContext.resume();
-      }
       if (op !== this.operation) return;
       await this.syncScene();
       if (op !== this.operation || !this.playing) return;
@@ -3599,7 +2245,6 @@ class AudioEngine {
       if (op !== this.operation) return;
       this.playing = false;
       this.getPairs().forEach((p) => p.decks.forEach((d) => d.element.pause()));
-      this.syncProceduralLayers();
       this.fadeMaster(0, 0.1);
       const msg =
         err instanceof DOMException && err.name === "NotAllowedError"
@@ -3617,7 +2262,6 @@ class AudioEngine {
     const op = ++this.operation;
     if (!this.initialized) return;
     this.fadeMaster(0, fadeSec);
-    this.syncProceduralLayers();
     if (this.pauseTimer) clearTimeout(this.pauseTimer);
     this.pauseTimer = setTimeout(() => {
       if (op !== this.operation || this.playing) return;
@@ -3633,7 +2277,11 @@ class AudioEngine {
 
     if ((nextScene.bardEnabled && !this.scene.bardEnabled) || nextScene.bardStyle !== this.scene.bardStyle) {
       this.bardStyleLoaded = nextScene.bardStyle || "tavern";
-      this.bardOrder = shuffleArray(nextScene.bardStyle === "lute" ? [...BARD_LUTE_TRACKS, ...Object.values(this.customBard)] : [...BARD_TRACKS, ...Object.values(this.customBard)]);
+      this.bardOrder = shuffleArray(
+        nextScene.bardStyle === "lute"
+          ? [...BARD_LUTE_TRACKS, ...Object.values(this.customBard)]
+          : [...BARD_TRACKS, ...Object.values(this.customBard)]
+      );
       this.bardIndex = 0;
     }
 
@@ -3664,89 +2312,26 @@ class AudioEngine {
       ambience: clamp01(vols.ambience),
       weather: clamp01(vols.weather),
       effects: clamp01(vols.effects),
-      sfx: clamp01(vols.sfx ?? this.volumes.sfx),
       master: clamp01(vols.master)
     };
     if (!this.initialized) return;
     if (this.directMode) {
       if (this.playing) this.directMaster = this.volumes.master;
-      if (this.sfxBus && this.sfxContext) {
-        this.sfxBus.gain.value = clamp01(this.volumes.sfx * this.volumes.master);
-      }
       this.applyDirectVolumes();
-      this.syncProceduralLayers();
       return;
     }
     this.ramp(this.musicBus.gain, this.volumes.music, 0.06);
     this.ramp(this.bardBus.gain, this.volumes.bard, 0.06);
     this.ramp(this.ambienceBus.gain, this.volumes.ambience, 0.06);
-    this.ramp(this.weatherBus.gain, this.volumes.weather * (this.scene.indoor ? 0.72 : 1), 0.06);
+    this.applyIndoorFilter();
     this.ramp(this.effectsBus.gain, this.volumes.effects, 0.06);
-    this.ramp(this.sfxBus.gain, clamp01(this.volumes.sfx * this.volumes.master), 0.06);
-    if (this.playing && !this.hushActive) {
+    if (this.playing) {
       this.ramp(this.master.gain, this.volumes.master, 0.06);
     }
   }
 
   setTransition(sec) {
     this.transitionSeconds = Math.max(0.4, Math.min(4, sec));
-  }
-
-  async triggerSfx(padId) {
-    this.ensureGraph();
-    const ctx = this.directMode ? this.ensureSfxContext() : this.context;
-    if (!ctx) return;
-    if (ctx.state === "suspended") {
-      await ctx.resume();
-    }
-    if (this.sfxBus) {
-      this.sfxBus.gain.value = clamp01(this.volumes.sfx * Math.max(0.2, this.volumes.master));
-    }
-
-    if (padId === "hush") {
-      this.triggerHush();
-    }
-    this.sfxSynth.trigger(padId);
-  }
-
-  triggerHush() {
-    if (this.hushTimer) {
-      clearTimeout(this.hushTimer);
-      this.hushTimer = null;
-    }
-    if (this.hushActive) {
-      // Повторное нажатие сразу возвращает громкость
-      this.hushActive = false;
-      if (this.playing) {
-        this.fadeMaster(this.volumes.master, 0.7);
-      }
-      this.applyDirectVolumes();
-      return;
-    }
-    this.hushActive = true;
-    if (this.playing) {
-      this.fadeMaster(this.volumes.master * 0.08, 0.14);
-    }
-    this.applyDirectVolumes();
-    this.hushTimer = setTimeout(() => {
-      this.hushActive = false;
-      this.hushTimer = null;
-      if (this.playing) {
-        this.fadeMaster(this.volumes.master, 1.4);
-      }
-      this.applyDirectVolumes();
-    }, 3500);
-  }
-
-  async loadCustomSfxBlob(padId, blob) {
-    this.ensureGraph();
-    const ctx = this.directMode ? this.ensureSfxContext() : this.context;
-    if (!ctx) return;
-    await this.sfxSynth.setCustomAudio(padId, blob);
-  }
-
-  clearCustomSfx(padId) {
-    this.sfxSynth.clearCustomAudio(padId);
   }
 
   getSnapshot() {
@@ -3767,7 +2352,6 @@ class AudioEngine {
       currentTime: mCur,
       duration: mDur,
       playing: this.playing,
-      hushActive: this.hushActive,
       directMode: this.directMode,
       buffering: this.playing && this.scene.musicEnabled && !!mEl && mEl.readyState < 3,
       bardTrack,
@@ -3790,7 +2374,6 @@ class AudioEngine {
     this.playing = false;
     ++this.operation;
     if (this.pauseTimer) clearTimeout(this.pauseTimer);
-    if (this.hushTimer) clearTimeout(this.hushTimer);
     if (this.masterFadeFrame) cancelAnimationFrame(this.masterFadeFrame);
     for (const p of this.getPairs()) {
       ++p.sequence;
@@ -3803,11 +2386,7 @@ class AudioEngine {
       });
       p.output?.disconnect();
     }
-    for (const layer of Object.values(this.proceduralLayers)) {
-      layer.stop(0.05);
-    }
     if (this.context) this.context.close();
-    if (this.sfxContext) this.sfxContext.close();
     this.initialized = false;
   }
 }
@@ -3964,7 +2543,7 @@ class StageVisualizer {
 
 
 // === src/app.js ===
-﻿// OmniBard 2.0 - Главный UI-контроллер пульта мастера НРИ
+﻿// OmniBard 2.3 - Чистый UI для Android и ПК (только реальные аудиозаписи, без SFX и синтеза)
 
 
 
@@ -3993,8 +2572,9 @@ class OmniBardApp {
     this.preCombatScene = null;
     this.lastMaster = this.state.volumes.master || 0.82;
     this.activeCampaign = "Все";
-    this.mobileTab = "center"; // left | center | right
-    this.modal = null; // null | { type: "save" | "edit" | "tracks" | "hotkeys" | "sfxCustom", data? }
+    this.mobileTab = "scene"; // scene | presets | sound
+    this.modal = null; // null | { type: "save" | "edit" | "tracks" | "hotkeys", data? }
+    this.uploadTarget = "music"; // "music" | "bard"
     this.toastText = "";
     this.toastTimer = null;
     this.visualizer = null;
@@ -4015,33 +2595,13 @@ class OmniBardApp {
   }
 
   async restoreCustomMedia() {
-    // Восстанавливаем загруженные пользовательские треки и SFX из IndexedDB
     for (const meta of this.state.customMeta.music || []) {
       const blob = await loadMediaBlob(`music:${meta.id}`);
-      if (blob) {
-        this.engine.registerCustomMusic(meta, URL.createObjectURL(blob));
-      }
+      if (blob) this.engine.registerCustomMusic(meta, URL.createObjectURL(blob));
     }
-    const sfxMeta = this.state.customMeta.sfx || {};
-    for (const padId of Object.keys(sfxMeta)) {
-      const blob = await loadMediaBlob(`sfx:${padId}`);
-      if (blob) {
-        this._pendingCustomSfx = this._pendingCustomSfx || {};
-        this._pendingCustomSfx[padId] = blob;
-      }
-    }
-  }
-
-  async hydratePendingSfx() {
-    if (!this._pendingCustomSfx) return;
-    const entries = Object.entries(this._pendingCustomSfx);
-    this._pendingCustomSfx = null;
-    for (const [padId, blob] of entries) {
-      try {
-        await this.engine.loadCustomSfxBlob(padId, blob);
-      } catch {
-        // ignore decode error
-      }
+    for (const meta of this.state.customMeta.bard || []) {
+      const blob = await loadMediaBlob(`bard:${meta.id}`);
+      if (blob) this.engine.registerCustomBard(meta, URL.createObjectURL(blob));
     }
   }
 
@@ -4090,7 +2650,6 @@ class OmniBardApp {
     }
     try {
       await this.engine.start();
-      await this.hydratePendingSfx();
       this.playing = true;
       this.syncDynamicUI();
     } catch {
@@ -4132,7 +2691,7 @@ class OmniBardApp {
         selectedTrackId: null
       });
       this.engine.setScene(this.state.scene);
-      this.showToast("Режим боя! Тревожная локация и боевая музыка");
+      this.showToast("Режим боя: тревожная локация и боевая музыка");
     } else {
       this.combatActive = false;
       if (this.preCombatScene) {
@@ -4142,7 +2701,7 @@ class OmniBardApp {
         this.state.scene = normalizeScene({ ...this.state.scene, mood: "calm", intensity: 1 });
       }
       this.engine.setScene(this.state.scene);
-      this.showToast("Бой окончен - возврат к предыдущей сцене");
+      this.showToast("Бой окончен - возврат к прежней сцене");
     }
     this.persist();
     this.syncDynamicUI();
@@ -4156,7 +2715,6 @@ class OmniBardApp {
       indoor: !loc.outdoor,
       selectedTrackId: null
     };
-    // Если ночь и переходим в закрытую локацию с включённым nightAuto - убираем уличных сверчков и сов
     if (this.state.scene.nightAuto && !loc.natureNight) {
       next.effects = this.state.scene.effects.filter((e) => e !== "crickets" && e !== "birds");
       next.nightAuto = false;
@@ -4187,34 +2745,9 @@ class OmniBardApp {
   toggleIndoor() {
     const nextIndoor = !this.state.scene.indoor;
     this.updateScene({ indoor: nextIndoor });
-    if (this.engine.directMode && nextIndoor) {
-      this.showToast("В помещении: погода приглушена (для EQ-фильтра запустите .bat)");
-    } else {
-      this.showToast(nextIndoor ? "Акустика: в помещении (погода за стенами)" : "Акустика: на открытом воздухе");
-    }
+    this.showToast(nextIndoor ? "В помещении: уличная погода приглушена" : "На открытом воздухе");
   }
 
-  async fireSfx(padId, btnEl = null) {
-    try {
-      await this.hydratePendingSfx();
-      await this.engine.triggerSfx(padId);
-      const target = btnEl || this.root.querySelector(`[data-sfx="${padId}"]`);
-      if (target) {
-        target.classList.remove("is-fired");
-        void target.offsetWidth;
-        target.classList.add("is-fired");
-        setTimeout(() => target.classList.remove("is-fired"), 260);
-      }
-      if (padId === "hush") {
-        this.showToast(this.engine.hushActive ? "Тишина в зале! (повторный клик вернёт звук)" : "Звук сцены восстановлен");
-        this.renderSfxPanel();
-      }
-    } catch {
-      this.showToast("Не удалось воспроизвести эффект");
-    }
-  }
-
-  // Сохранение / обновление / загрузка сцен
   openSaveModal(existingScene = null) {
     this.modal = existingScene
       ? { type: "edit", data: existingScene }
@@ -4262,6 +2795,7 @@ class OmniBardApp {
     this.combatActive = preset.intensity >= 3 && preset.mood === "tense";
     this.preCombatScene = null;
     this.updateScene(preset);
+    if (window.innerWidth <= 960) this.setMobileTab("scene");
     this.showToast(`Загружена сцена «${preset.name}»`);
   }
 
@@ -4281,7 +2815,7 @@ class OmniBardApp {
     a.download = `omnibard-scenes-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
-    this.showToast("Сцены и настройки экспортированы в JSON");
+    this.showToast("Сцены сохранены в JSON");
   }
 
   async importPresetsFile(file) {
@@ -4289,11 +2823,10 @@ class OmniBardApp {
       const text = await file.text();
       const parsed = parseImportedJson(text);
       const existingIds = new Set(this.state.saved.map((s) => s.id));
-      const merged = [
+      this.state.saved = [
         ...parsed.saved.filter((s) => !existingIds.has(s.id)),
         ...this.state.saved
       ];
-      this.state.saved = merged;
       if (parsed.volumes) this.updateVolumes(parsed.volumes);
       if (parsed.transition) {
         this.state.transition = parsed.transition;
@@ -4308,70 +2841,63 @@ class OmniBardApp {
     }
   }
 
-  async handleCustomMusicUpload(files) {
+  async handleCustomAudioUpload(files, target = "music") {
     let added = 0;
     for (const file of files) {
       if (!file.type.startsWith("audio/") && !/\.(mp3|wav|ogg|m4a|flac)$/i.test(file.name)) continue;
-      const id = `custom-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
+      const id = `custom-${target}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
       const title = file.name.replace(/\.[^.]+$/, "");
-      const meta = { id, title, composer: "Свой трек", duration: 180 };
+      const meta = { id, title, composer: target === "bard" ? "Свой бард" : "Свой трек", duration: 180 };
       try {
-        await saveMediaBlob(`music:${id}`, file);
+        await saveMediaBlob(`${target}:${id}`, file);
       } catch {
-        // даже если IDB недоступен, трек отработает в текущей сессии
+        // session fallback
       }
-      this.engine.registerCustomMusic(meta, URL.createObjectURL(file));
-      this.state.customMeta.music = [...(this.state.customMeta.music || []), meta];
+      const url = URL.createObjectURL(file);
+      if (target === "bard") {
+        this.engine.registerCustomBard(meta, url);
+        this.state.customMeta.bard = [...(this.state.customMeta.bard || []), meta];
+      } else {
+        this.engine.registerCustomMusic(meta, url);
+        this.state.customMeta.music = [...(this.state.customMeta.music || []), meta];
+      }
       added++;
     }
     if (added > 0) {
       this.persist();
-      this.showToast(`Добавлено своих треков: ${added}`);
+      this.showToast(target === "bard" ? `Добавлено песен барда: ${added}` : `Добавлено треков в музыку: ${added}`);
       if (this.modal?.type === "tracks") this.renderModal();
+      this.renderMusicPanel();
     }
   }
 
-  async removeCustomMusicTrack(id) {
-    this.engine.removeCustomMusic(id);
-    this.state.customMeta.music = (this.state.customMeta.music || []).filter((m) => m.id !== id);
-    await deleteMediaBlob(`music:${id}`);
-    if (this.state.scene.selectedTrackId === id) {
-      this.updateScene({ selectedTrackId: null });
+  async removeCustomAudio(id, target = "music") {
+    if (target === "bard") {
+      this.engine.removeCustomBard(id);
+      this.state.customMeta.bard = (this.state.customMeta.bard || []).filter((m) => m.id !== id);
+      await deleteMediaBlob(`bard:${id}`);
+    } else {
+      this.engine.removeCustomMusic(id);
+      this.state.customMeta.music = (this.state.customMeta.music || []).filter((m) => m.id !== id);
+      await deleteMediaBlob(`music:${id}`);
+      if (this.state.scene.selectedTrackId === id) this.updateScene({ selectedTrackId: null });
     }
     this.persist();
     if (this.modal?.type === "tracks") this.renderModal();
+    this.renderMusicPanel();
     this.showToast("Пользовательский трек удалён");
   }
 
-  async handleCustomSfxUpload(padId, file) {
-    try {
-      await saveMediaBlob(`sfx:${padId}`, file);
-    } catch {
-      // session fallback
+  setMobileTab(tab) {
+    this.mobileTab = tab;
+    this.root.querySelectorAll("[data-mtab]").forEach((b) => {
+      b.classList.toggle("is-active", b.dataset.mtab === tab);
+    });
+    const shell = this.root.querySelector("#app-shell");
+    if (shell) {
+      shell.dataset.mobileTab = tab;
     }
-    try {
-      await this.engine.loadCustomSfxBlob(padId, file);
-      this.state.customMeta.sfx = {
-        ...(this.state.customMeta.sfx || {}),
-        [padId]: { name: file.name }
-      };
-      this.persist();
-      this.renderSfxPanel();
-      this.showToast(`Свой звук назначен на кнопку (${file.name})`);
-    } catch {
-      this.showToast("Не удалось декодировать аудиофайл SFX");
-    }
-  }
-
-  async resetCustomSfx(padId) {
-    this.engine.clearCustomSfx(padId);
-    const next = { ...(this.state.customMeta.sfx || {}) };
-    delete next[padId];
-    this.state.customMeta.sfx = next;
-    await deleteMediaBlob(`sfx:${padId}`);
-    this.persist();
-    this.renderSfxPanel();
-    this.showToast("Возвращён встроенный звук эффекта");
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   closeModal() {
@@ -4380,54 +2906,39 @@ class OmniBardApp {
     if (host) host.innerHTML = "";
   }
 
-  // Первичный рендер каркаса
   renderShell() {
-    const isFull = this.engine.isWebAudioFullMode();
     this.root.innerHTML = `
-      <div class="app-shell" id="app-shell">
+      <div class="app-shell" id="app-shell" data-mobile-tab="scene">
         <header class="app-header">
           <div class="brand-block">
             <div class="brand-title-wrap">
-              <div class="brand-name"><span class="brand-dot"></span>OMNIBARD 2.0</div>
-              <span class="brand-sub">Пульт мастера НРИ · музыка, атмосферы и саундборд</span>
+              <div class="brand-name"><span class="brand-dot"></span>OMNIBARD</div>
+              <span class="brand-sub">Музыка и атмосферы для настольных историй</span>
             </div>
-            <span class="mode-pill ${isFull ? "is-full" : "is-direct"}" title="${isFull ? "Полноценный Web Audio API: EQ-фильтр помещения, анализатор, процедурные слои" : "Локальный режим file://. Для EQ-фильтра и анализатора запускайте через Запустить OmniBard.bat"}">
-              ${isFull ? "Web Audio Pro" : "Автономный file://"}
-            </span>
           </div>
 
           <div class="header-actions">
-            <button type="button" class="combat-btn" id="hdr-combat-btn" title="Переключить режим боя (горячая клавиша B)">
+            <button type="button" class="combat-btn" id="hdr-combat-btn" title="Переключить режим боя">
               ${iconSvg("swords", 16)}
               <span id="hdr-combat-label">В бой!</span>
-              <span class="kbd">B</span>
-            </button>
-            <button type="button" class="icon-btn" id="hdr-indoor-btn" title="Акустика помещения: приглушает дождь и ветер за стенами (I)">
-              ${iconSvg("house", 16)}
-              <span id="hdr-indoor-label">Снаружи</span>
+              <span class="kbd desktop-only">B</span>
             </button>
             <button type="button" class="icon-btn" id="hdr-save-btn" title="Сохранить текущую сцену">
               ${iconSvg("save", 16)}
-              <span>Сохранить</span>
+              <span class="hide-xs">Сохранить</span>
             </button>
-            <button type="button" class="icon-btn" id="hdr-mute-btn" title="Включить/выключить звук (M)">
+            <button type="button" class="icon-btn" id="hdr-mute-btn" title="Выключить или вернуть звук">
               ${iconSvg("volume", 17)}
             </button>
-            <button type="button" class="icon-btn" id="hdr-hotkeys-btn" title="Горячие клавиши (?)">
+            <button type="button" class="icon-btn desktop-only" id="hdr-hotkeys-btn" title="Горячие клавиши (?)">
               ${iconSvg("keyboard", 17)}
             </button>
           </div>
         </header>
 
-        <nav class="mobile-tabs" id="mobile-tabs">
-          <button type="button" class="mobile-tab" data-mtab="left">${iconSvg("bookmark", 15)} Сцены</button>
-          <button type="button" class="mobile-tab is-active" data-mtab="center">${iconSvg("sliders", 15)} Микшер</button>
-          <button type="button" class="mobile-tab" data-mtab="right">${iconSvg("swords", 15)} SFX и Звук</button>
-        </nav>
-
-        <div class="dm-grid">
-          <div class="dm-col dm-col-left" data-col="left">
-            <section class="scene-stage" id="scene-stage">
+        <div class="layout-grid">
+          <div class="col-left">
+            <section class="scene-stage view-scene" id="scene-stage">
               <div class="scene-artwork" id="scene-artwork">
                 ${LOCATIONS.map((l) => `<img data-art="${l.id}" src="${l.artwork}" alt="" draggable="false">`).join("")}
               </div>
@@ -4458,13 +2969,13 @@ class OmniBardApp {
                   </div>
                   <div class="track-mini-actions">
                     <button type="button" class="mini-icon-btn" id="btn-prev-track" title="Предыдущий трек">${iconSvg("prev", 15)}</button>
-                    <button type="button" class="mini-icon-btn" id="btn-next-track" title="Следующий трек (N)">${iconSvg("next", 15)}</button>
-                    <button type="button" class="mini-icon-btn" id="btn-loop-track" title="Зациклить текущий трек">${iconSvg("repeat", 15)}</button>
-                    <button type="button" class="mini-icon-btn" id="btn-open-tracks" title="Выбрать композицию / загрузить свой MP3">${iconSvg("list", 15)}</button>
+                    <button type="button" class="mini-icon-btn" id="btn-next-track" title="Следующий трек">${iconSvg("next", 15)}</button>
+                    <button type="button" class="mini-icon-btn" id="btn-loop-track" title="Повторять один трек">${iconSvg("repeat", 15)}</button>
+                    <button type="button" class="mini-icon-btn" id="btn-open-tracks" title="Каталог музыки и свои файлы">${iconSvg("list", 15)}</button>
                   </div>
                 </div>
                 <div class="progress-row">
-                  <div class="track-progress" id="track-progress" title="Кликните для перемотки">
+                  <div class="track-progress" id="track-progress" title="Перемотка">
                     <div class="track-progress-fill" id="track-progress-fill" style="width: 0%"></div>
                   </div>
                   <time class="progress-time" id="track-time">0:00 / 0:00</time>
@@ -4472,26 +2983,22 @@ class OmniBardApp {
               </div>
             </section>
 
-            <section class="panel" id="scenes-panel"></section>
+            <section class="panel view-presets" id="scenes-panel"></section>
+            <section class="panel view-sound" id="mixer-panel"></section>
           </div>
 
-          <div class="dm-col dm-col-center is-mobile-active" data-col="center">
-            <section class="panel" id="locations-panel"></section>
-            <section class="panel" id="music-panel"></section>
-            <section class="panel" id="weather-panel"></section>
-            <section class="panel" id="env-panel"></section>
-          </div>
-
-          <div class="dm-col dm-col-right" data-col="right">
-            <section class="panel" id="sfx-panel"></section>
-            <section class="panel" id="mixer-panel"></section>
+          <div class="col-right">
+            <section class="panel view-scene" id="locations-panel"></section>
+            <section class="panel view-scene" id="music-panel"></section>
+            <section class="panel view-scene" id="weather-panel"></section>
+            <section class="panel view-scene" id="env-panel"></section>
           </div>
         </div>
 
-        <footer class="transport-bar">
+        <div class="bottom-dock">
           <div class="transport-inner">
             <div class="transport-left">
-              <button type="button" class="play-btn" id="tr-play-btn" title="Играть / Пауза (Space)">
+              <button type="button" class="play-btn" id="tr-play-btn" title="Играть / Пауза">
                 ${iconSvg("play", 20, 2, "currentColor")}
               </button>
               <div class="transport-meta">
@@ -4500,26 +3007,41 @@ class OmniBardApp {
               </div>
             </div>
             <div class="transport-controls">
-              <button type="button" class="icon-btn" id="tr-next-btn" title="Следующий трек (N)">
+              <button type="button" class="icon-btn" id="tr-next-btn" title="Следующий трек">
                 ${iconSvg("next", 16)}
               </button>
-              <button type="button" class="icon-btn" id="tr-fade-btn" title="Плавно остановить (F)">
+              <button type="button" class="icon-btn" id="tr-fade-btn" title="Плавно остановить">
                 ${iconSvg("stop", 15, 2, "currentColor")}
-                <span>Фейд-стоп</span>
+                <span class="hide-xs">Стоп</span>
               </button>
-              <div class="master-quick">
-                <button type="button" class="mini-icon-btn" id="tr-mute-btn" title="Выключить звук (M)">${iconSvg("volume", 16)}</button>
+              <div class="master-quick desktop-only">
+                <button type="button" class="mini-icon-btn" id="tr-mute-btn" title="Выключить звук">${iconSvg("volume", 16)}</button>
                 <input type="range" class="range" id="tr-master-slider" min="0" max="100" value="${Math.round(this.state.volumes.master * 100)}">
               </div>
             </div>
           </div>
-        </footer>
+
+          <nav class="mobile-bottom-nav" aria-label="Разделы приложения">
+            <button type="button" class="mnav-btn is-active" data-mtab="scene">
+              ${iconSvg("compass", 19)}
+              <span>Сцена</span>
+            </button>
+            <button type="button" class="mnav-btn" data-mtab="presets">
+              ${iconSvg("bookmark", 19)}
+              <span>Мои сцены</span>
+            </button>
+            <button type="button" class="mnav-btn" data-mtab="sound">
+              ${iconSvg("sliders", 19)}
+              <span>Звук</span>
+            </button>
+          </nav>
+        </div>
 
         <div id="modal-host"></div>
         <div class="toast" id="toast-el" role="status" aria-live="polite"></div>
         <input type="file" id="import-json-input" accept=".json,application/json" style="display:none">
-        <input type="file" id="custom-sfx-input" accept="audio/*" style="display:none">
-        <input type="file" id="custom-music-input" accept="audio/*" multiple style="display:none">
+        <input type="file" id="custom-audio-input" accept="audio/*" multiple style="display:none">
+        <input type="file" id="custom-folder-input" accept="audio/*" webkitdirectory directory multiple style="display:none">
       </div>
     `;
 
@@ -4531,7 +3053,6 @@ class OmniBardApp {
     this.renderWeatherPanel();
     this.renderEnvPanel();
     this.renderScenesPanel();
-    this.renderSfxPanel();
     this.renderMixerPanel();
   }
 
@@ -4558,19 +3079,11 @@ class OmniBardApp {
   }
 
   syncHeaderAndTransport() {
-    const sc = this.state.scene;
     const combatBtn = this.root.querySelector("#hdr-combat-btn");
     const combatLbl = this.root.querySelector("#hdr-combat-label");
     if (combatBtn && combatLbl) {
       combatBtn.classList.toggle("is-active", this.combatActive);
       combatLbl.textContent = this.combatActive ? "Выйти из боя" : "В бой!";
-    }
-
-    const indoorBtn = this.root.querySelector("#hdr-indoor-btn");
-    const indoorLbl = this.root.querySelector("#hdr-indoor-label");
-    if (indoorBtn && indoorLbl) {
-      indoorBtn.classList.toggle("is-active", sc.indoor);
-      indoorLbl.textContent = sc.indoor ? "В помещении" : "Снаружи";
     }
 
     const muted = this.state.volumes.master === 0;
@@ -4664,15 +3177,15 @@ class OmniBardApp {
 
     if (eyebrow) {
       eyebrow.textContent = sc.bardEnabled
-        ? snap.bardBuffering ? "Загружаем песню..." : "Сейчас поёт бард"
+        ? snap.bardBuffering ? "Загружаем песню..." : "Сейчас играет бард"
         : sc.musicEnabled
-          ? snap.buffering ? "Загружаем запись..." : sc.selectedTrackId ? "Выбрано вручную" : "Автоплейлист сцены"
+          ? snap.buffering ? "Загружаем запись..." : sc.selectedTrackId ? "Выбрано вручную" : "Музыка сцены"
           : "Музыкальная дорожка";
     }
     if (title) title.textContent = sc.musicEnabled || sc.bardEnabled ? track.title : "Музыка выключена";
     if (sub) {
       sub.textContent = sc.bardEnabled
-        ? `${track.composer} · песня со словами`
+        ? `${track.composer} · ${sc.bardStyle === "lute" ? "лютня и баллады" : "песни таверны"}`
         : sc.musicEnabled
           ? `${track.composer} · ${INTENSITIES[sc.intensity].title}${sc.loopTrack ? " · повтор" : " · автосмена"}`
           : "Остальные слои работают отдельно";
@@ -4686,7 +3199,7 @@ class OmniBardApp {
       trScene.textContent = this.combatActive
         ? `БОЙ · ${getLocation(sc.location).shortTitle}`
         : this.playing
-          ? `Живое звучание · ${formatSceneSubtitle(sc)}`
+          ? `Звучит · ${formatSceneSubtitle(sc)}`
           : formatSceneSubtitle(sc);
     }
     if (trTrack) {
@@ -4709,14 +3222,14 @@ class OmniBardApp {
 
     el.innerHTML = `
       <div class="panel-head">
-        <h2>${iconSvg("compass", 16)} Локация и среда</h2>
-        <span class="sub">${LOCATIONS.length} сцен · тревожный вариант отмечен точкой</span>
+        <h2>${iconSvg("compass", 16)} Локация</h2>
+        <span class="sub">${LOCATIONS.length} сцен · точкой отмечен тревожный вариант</span>
       </div>
 
       <div class="location-grid">
         ${LOCATIONS.map((item) => `
           <button type="button" class="loc-btn ${sc.location === item.id ? "is-selected" : ""}" data-loc="${item.id}" title="${escapeHtml(item.description)}">
-            ${item.hasTense ? `<span class="loc-dot" title="Есть отдельный тревожный эмбиент без разговоров"></span>` : ""}
+            ${item.hasTense ? `<span class="loc-dot" title="Есть отдельный тревожный вариант без смеха и толпы"></span>` : ""}
             ${iconSvg(item.icon, 18)}
             <span>${escapeHtml(item.shortTitle)}</span>
           </button>
@@ -4731,7 +3244,7 @@ class OmniBardApp {
             <small>${escapeHtml(loc.ambienceTitle)}</small>
           </div>
         </button>
-        <div class="inline-vol" title="Индивидуальная громкость локации">
+        <div class="inline-vol" title="Громкость фона локации">
           <input type="range" class="range mini" data-track-vol="location:${sc.location}" min="0" max="100" value="${locVol}">
           <span>${locVol}%</span>
         </div>
@@ -4739,17 +3252,17 @@ class OmniBardApp {
 
       <div class="env-toggles-row">
         <div class="seg-group">
-          <span class="seg-label"><span>Время суток</span><span>${loc.natureNight ? "авто: сверчки/совы" : "закрытая сцена"}</span></span>
+          <span class="seg-label"><span>Время суток</span><span>${loc.natureNight ? "ночью: сверчки и птицы" : "закрытая сцена"}</span></span>
           <div class="seg-control">
             <button type="button" class="seg-btn ${sc.timeOfDay === "day" ? "is-selected" : ""}" data-tod="day">${iconSvg("sun", 15)} День</button>
             <button type="button" class="seg-btn ${sc.timeOfDay === "night" ? "is-selected" : ""}" data-tod="night">${iconSvg("moon", 15)} Ночь</button>
           </div>
         </div>
         <div class="seg-group">
-          <span class="seg-label"><span>Акустика погоды</span><span>${sc.indoor ? "EQ-фильтр 580 Гц" : "открыто"}</span></span>
+          <span class="seg-label"><span>Помещение</span><span>${sc.indoor ? "погода за стенами" : "открытый воздух"}</span></span>
           <div class="seg-control">
             <button type="button" class="seg-btn ${!sc.indoor ? "is-selected" : ""}" data-indoor="false">${iconSvg("trees", 15)} Снаружи</button>
-            <button type="button" class="seg-btn ${sc.indoor ? "is-selected" : ""}" data-indoor="true">${iconSvg("house", 15)} В помещении</button>
+            <button type="button" class="seg-btn ${sc.indoor ? "is-selected" : ""}" data-indoor="true">${iconSvg("house", 15)} Внутри</button>
           </div>
         </div>
       </div>
@@ -4765,11 +3278,14 @@ class OmniBardApp {
     const bKey = `bard:${snap.bardTrack.id}`;
     const mVol = Math.round((sc.trackVolumes[mKey] ?? 1) * 100);
     const bVol = Math.round((sc.trackVolumes[bKey] ?? 1) * 100);
+    const customCount = (this.state.customMeta.music?.length || 0) + (this.state.customMeta.bard?.length || 0);
 
     el.innerHTML = `
       <div class="panel-head">
-        <h2>${iconSvg("music", 16)} Музыка, бард и накал</h2>
-        <button type="button" class="sfx-upload-btn" data-action="open-tracks">${iconSvg("list", 13)} Каталог / свой MP3</button>
+        <h2>${iconSvg("music", 16)} Музыка и бард</h2>
+        <button type="button" class="add-audio-btn" data-action="open-tracks">
+          ${iconSvg("upload", 13)} Свои треки / папка${customCount ? ` (${customCount})` : ""}
+        </button>
       </div>
 
       <div class="main-layer-row ${sc.musicEnabled ? "is-active" : ""}">
@@ -4780,7 +3296,7 @@ class OmniBardApp {
             <small>${escapeHtml(snap.track.title)} · ${escapeHtml(snap.track.composer)}</small>
           </div>
         </button>
-        <div class="inline-vol" title="Громкость текущей композиции">
+        <div class="inline-vol" title="Громкость композиции">
           <input type="range" class="range mini" data-track-vol="${mKey}" min="0" max="100" value="${mVol}">
           <span>${mVol}%</span>
         </div>
@@ -4790,22 +3306,22 @@ class OmniBardApp {
         <button type="button" class="main-layer-toggle" data-toggle="bard">
           ${iconSvg("guitar", 18)}
           <div class="main-layer-copy">
-            <strong>Бард · ${sc.bardEnabled ? "Поёт" : "Выкл."}</strong>
-            <small>${escapeHtml(snap.bardTrack.title)} · ${sc.bardStyle === "lute" ? "спокойная лютня и баллады" : "5 весёлых кабацких песен"}</small>
+            <strong>Бард · ${sc.bardEnabled ? "Играет" : "Выкл."}</strong>
+            <small>${escapeHtml(snap.bardTrack.title)} · ${sc.bardStyle === "lute" ? "лютня и баллады" : "весёлые песни со словами"}</small>
           </div>
         </button>
         <div class="bard-style-pills" title="Стиль барда">
           <button type="button" class="mini-pill ${sc.bardStyle !== "lute" ? "is-selected" : ""}" data-bard-style="tavern">Кабак</button>
           <button type="button" class="mini-pill ${sc.bardStyle === "lute" ? "is-selected" : ""}" data-bard-style="lute">Лютня</button>
         </div>
-        <div class="inline-vol" title="Громкость песни барда">
+        <div class="inline-vol" title="Громкость барда">
           <input type="range" class="range mini" data-track-vol="${bKey}" min="0" max="100" value="${bVol}">
           <span>${bVol}%</span>
         </div>
       </div>
 
       <div class="seg-label" style="margin: 10px 0 6px;"><span>Настроение музыки</span><span>${escapeHtml(getMood(sc.mood).description)}</span></div>
-      <div class="pill-grid-4">
+      <div class="pill-grid-5">
         ${MOODS.map((m) => `
           <button type="button" class="pill-btn ${sc.mood === m.id ? "is-selected" : ""}" data-mood="${m.id}">
             ${escapeHtml(m.shortTitle)}
@@ -4813,7 +3329,7 @@ class OmniBardApp {
         `).join("")}
       </div>
 
-      <div class="seg-label" style="margin: 10px 0 6px;"><span>Уровень напряжения</span><span>${escapeHtml(INTENSITIES[sc.intensity].detail)}</span></div>
+      <div class="seg-label" style="margin: 10px 0 6px;"><span>Напряжение</span><span>${escapeHtml(INTENSITIES[sc.intensity].detail)}</span></div>
       <div class="pill-grid-4">
         ${INTENSITIES.map((it) => `
           <button type="button" class="pill-btn ${it.level === 3 ? "is-combat-slot" : ""} ${sc.intensity === it.level ? "is-selected" : ""}" data-intensity="${it.level}">
@@ -4835,7 +3351,7 @@ class OmniBardApp {
     el.innerHTML = `
       <div class="panel-head">
         <h2>${iconSvg("rain", 16)} Погода</h2>
-        <span class="sub">Сочетайте слои · ползунок прямо на активной плитке</span>
+        <span class="sub">Сочетайте слои · ползунок на активной плитке</span>
       </div>
       <div class="tiles-grid">
         <div class="sound-tile ${sc.weather.length === 0 ? "is-active" : ""}">
@@ -4852,7 +3368,6 @@ class OmniBardApp {
               <button type="button" class="sound-tile-btn" data-weather="${w.id}">
                 ${iconSvg(w.icon, 16)}
                 <span class="title">${escapeHtml(w.title)}</span>
-                ${w.procedural ? `<span class="tile-badge-proc">DSP</span>` : ""}
               </button>
               ${active ? `
                 <div class="tile-slider-wrap">
@@ -4875,77 +3390,34 @@ class OmniBardApp {
     el.innerHTML = `
       <div class="panel-head">
         <h2>${iconSvg("flame", 16)} Окружение</h2>
-        <span class="sub">${ENV_LAYERS.length} независимых слоёв</span>
-      </div>
-      <div class="tiles-grid">
-        <div class="sound-tile ${sc.effects.length === 0 ? "is-active" : ""}">
-          <button type="button" class="sound-tile-btn" data-env-clear="1">
-            ${iconSvg("mute", 16)}
-            <span class="title">Всё выкл.</span>
-          </button>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span class="sub">${ENV_LAYERS.length} живых записей</span>
+          ${sc.effects.length > 0 ? `<button type="button" class="add-audio-btn" data-env-clear="1">${iconSvg("mute", 12)} Выкл. все (${sc.effects.length})</button>` : ""}
         </div>
-        ${ENV_LAYERS.map((e) => {
-          const active = sc.effects.includes(e.id);
-          const vol = Math.round((sc.trackVolumes[`effect:${e.id}`] ?? 1) * 100);
-          return `
-            <div class="sound-tile ${active ? "is-active" : ""}" title="${escapeHtml(e.description)}">
-              <button type="button" class="sound-tile-btn" data-env="${e.id}">
-                ${iconSvg(e.icon, 16)}
-                <span class="title">${escapeHtml(e.title)}</span>
-                ${e.procedural ? `<span class="tile-badge-proc">DSP</span>` : ""}
-              </button>
-              ${active ? `
-                <div class="tile-slider-wrap">
-                  <input type="range" class="range mini" data-track-vol="effect:${e.id}" min="0" max="100" value="${vol}">
-                  <span>${vol}</span>
-                </div>
-              ` : ""}
-            </div>
-          `;
-        }).join("")}
-      </div>
-    `;
-  }
-
-  renderSfxPanel() {
-    const el = this.root.querySelector("#sfx-panel");
-    if (!el) return;
-    const customSfx = this.state.customMeta.sfx || {};
-    const sfxVol = Math.round((this.state.volumes.sfx ?? 0.78) * 100);
-
-    el.innerHTML = `
-      <div class="panel-head">
-        <h2>${iconSvg("swords", 16)} Саундборд (One-Shot SFX)</h2>
-        <span class="sub">Клавиши 1-9 · ПКМ = свой MP3</span>
       </div>
 
-      <div class="mixer-row" style="margin-bottom: 12px;">
-        <label for="sfx-bus-vol">${iconSvg("volume", 14)} Эффекты</label>
-        <input type="range" id="sfx-bus-vol" class="range" data-bus-vol="sfx" min="0" max="100" value="${sfxVol}">
-        <output data-bus-out="sfx">${sfxVol}</output>
-      </div>
-
-      ${SFX_CATEGORIES.map((cat) => {
-        const pads = SFX_PADS.filter((p) => p.category === cat.id);
+      ${ENV_GROUPS.map((grp) => {
+        const items = ENV_LAYERS.filter((e) => e.group === grp.id);
         return `
-          <div class="sfx-category">
-            <div class="sfx-cat-title">${escapeHtml(cat.title)}</div>
-            <div class="sfx-grid">
-              ${pads.map((p) => {
-                const isCustom = !!customSfx[p.id];
-                const isHushOn = p.id === "hush" && this.engine.hushActive;
+          <div class="env-subgroup">
+            <div class="env-subgroup-title">${escapeHtml(grp.title)}</div>
+            <div class="tiles-grid">
+              ${items.map((e) => {
+                const active = sc.effects.includes(e.id);
+                const vol = Math.round((sc.trackVolumes[`effect:${e.id}`] ?? 1) * 100);
                 return `
-                  <button
-                    type="button"
-                    class="sfx-pad ${p.id === "hush" ? "is-hush" : ""} ${isHushOn ? "is-active" : ""}"
-                    data-sfx="${p.id}"
-                    title="${escapeHtml(p.desc)}${isCustom ? ` (свой файл: ${customSfx[p.id].name})` : ""} - ПКМ: назначить свой файл"
-                  >
-                    <span class="sfx-icon">${iconSvg(p.icon, 16)}</span>
-                    <span class="sfx-name">${escapeHtml(p.title)}</span>
-                    ${isCustom ? `<span class="sfx-custom-dot" title="Назначен свой аудиофайл"></span>` : ""}
-                    ${p.hotkey ? `<span class="kbd">${p.hotkey}</span>` : ""}
-                  </button>
+                  <div class="sound-tile ${active ? "is-active" : ""}" title="${escapeHtml(e.description)}">
+                    <button type="button" class="sound-tile-btn" data-env="${e.id}">
+                      ${iconSvg(e.icon, 16)}
+                      <span class="title">${escapeHtml(e.title)}</span>
+                    </button>
+                    ${active ? `
+                      <div class="tile-slider-wrap">
+                        <input type="range" class="range mini" data-track-vol="effect:${e.id}" min="0" max="100" value="${vol}">
+                        <span>${vol}</span>
+                      </div>
+                    ` : ""}
+                  </div>
                 `;
               }).join("")}
             </div>
@@ -4974,7 +3446,7 @@ class OmniBardApp {
 
     el.innerHTML = `
       <div class="panel-head">
-        <h2>${iconSvg("bookmark", 16)} Сцены и кампании</h2>
+        <h2>${iconSvg("bookmark", 16)} Мои сцены</h2>
         <div style="display:flex; gap:4px;">
           <button type="button" class="mini-icon-btn" data-action="save-scene" title="Сохранить текущую сцену">${iconSvg("plus", 15)}</button>
           <button type="button" class="mini-icon-btn" data-action="export-json" title="Экспорт сцен в JSON">${iconSvg("download", 15)}</button>
@@ -5002,7 +3474,7 @@ class OmniBardApp {
                   <strong>${escapeHtml(p.name)}</strong>
                   <small>${escapeHtml(p.campaign || "Общие")} · ${escapeHtml(loc.shortTitle)} · ${escapeHtml(getMood(p.mood).shortTitle)} · ${p.timeOfDay === "night" ? "Ночь" : "День"}</small>
                 </div>
-                ${shiftKey ? `<span class="kbd" title="Shift+${idx + 1}">${shiftKey}</span>` : ""}
+                ${shiftKey ? `<span class="kbd desktop-only" title="Shift+${idx + 1}">${shiftKey}</span>` : ""}
               </button>
               <div class="scene-card-actions">
                 <button type="button" class="mini-icon-btn" data-overwrite-saved="${escapeHtml(p.id)}" title="Перезаписать текущим миксом">${iconSvg("save", 14)}</button>
@@ -5021,7 +3493,7 @@ class OmniBardApp {
                 ${iconSvg(loc.icon, 17)}
                 <div class="scene-card-copy">
                   <strong>${escapeHtml(p.name)}</strong>
-                  <small>Заготовка · ${escapeHtml(loc.shortTitle)} · ${escapeHtml(getMood(p.mood).shortTitle)}${p.indoor ? " · В помещении" : ""}</small>
+                  <small>Заготовка · ${escapeHtml(loc.shortTitle)} · ${escapeHtml(getMood(p.mood).shortTitle)}${p.indoor ? " · Внутри" : ""}</small>
                 </div>
               </button>
             </div>
@@ -5046,8 +3518,8 @@ class OmniBardApp {
 
     el.innerHTML = `
       <div class="panel-head">
-        <h2>${iconSvg("sliders", 16)} Общий микшер</h2>
-        <button type="button" class="mini-icon-btn" data-action="reset-volumes" title="Сбросить громкости по умолчанию">${iconSvg("reset", 15)}</button>
+        <h2>${iconSvg("sliders", 16)} Звук и микшер</h2>
+        <button type="button" class="mini-icon-btn" data-action="reset-volumes" title="Сбросить громкости">${iconSvg("reset", 15)}</button>
       </div>
 
       ${buses.map((b) => {
@@ -5103,7 +3575,11 @@ class OmniBardApp {
     if (this.modal.type === "save" || this.modal.type === "edit") {
       const existing = this.modal.data;
       const defaultName = existing ? existing.name : formatSceneSubtitle(this.state.scene);
-      const defaultCamp = existing ? existing.campaign || "Общие сцены" : this.activeCampaign !== "Все" && this.activeCampaign !== "Заготовки" ? this.activeCampaign : "Моя кампания";
+      const defaultCamp = existing
+        ? existing.campaign || "Общие сцены"
+        : this.activeCampaign !== "Все" && this.activeCampaign !== "Заготовки"
+          ? this.activeCampaign
+          : "Моя кампания";
       host.innerHTML = `
         <div class="modal-backdrop">
           <div class="modal-card">
@@ -5124,30 +3600,56 @@ class OmniBardApp {
           </div>
         </div>
       `;
-      const form = host.querySelector("#save-scene-form");
-      form.addEventListener("submit", (e) => {
+      host.querySelector("#save-scene-form").addEventListener("submit", (e) => {
         e.preventDefault();
-        const name = host.querySelector("#m-scene-name").value;
-        const camp = host.querySelector("#m-scene-camp").value;
-        this.saveSceneFromModal(name, camp, existing ? existing.id : null);
+        this.saveSceneFromModal(
+          host.querySelector("#m-scene-name").value,
+          host.querySelector("#m-scene-camp").value,
+          existing ? existing.id : null
+        );
       });
       return;
     }
 
     if (this.modal.type === "tracks") {
       const tracks = Object.values(this.engine.getAllMusicTracks());
+      const customBard = Object.values(this.engine.customBard);
       const current = this.engine.getSelectedMusicTrack();
       host.innerHTML = `
         <div class="modal-backdrop">
           <div class="modal-card">
             <div class="modal-head">
-              <h3>Выбор композиции и свои треки</h3>
+              <h3>Музыка и свои треки</h3>
               <button type="button" class="mini-icon-btn" data-close-modal="1">${iconSvg("x", 17)}</button>
             </div>
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-              <button type="button" class="btn-primary" data-action="upload-music">${iconSvg("upload", 15)} Загрузить свой MP3 / WAV</button>
-              <button type="button" class="btn-secondary" data-action="auto-track">Автоподбор локации</button>
+
+            <div class="seg-control" style="margin-bottom: 10px;">
+              <button type="button" class="seg-btn ${this.uploadTarget === "music" ? "is-selected" : ""}" data-upload-target="music">Добавить в Музыку</button>
+              <button type="button" class="seg-btn ${this.uploadTarget === "bard" ? "is-selected" : ""}" data-upload-target="bard">Добавить в Барда</button>
             </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom: 10px;">
+              <button type="button" class="btn-primary" data-action="upload-files">${iconSvg("upload", 15)} Выбрать файлы</button>
+              <button type="button" class="btn-secondary" data-action="upload-folder">${iconSvg("upload", 15)} Выбрать папку</button>
+              <button type="button" class="btn-secondary" data-action="auto-track">Автоподбор</button>
+            </div>
+
+            ${customBard.length ? `
+              <div class="field-label" style="margin-top:8px;">Свои песни барда (${customBard.length})</div>
+              <div class="track-picker-list" style="max-height: 120px; margin-bottom: 10px;">
+                ${customBard.map((t) => `
+                  <div class="track-picker-item">
+                    <div>
+                      <strong style="display:block; font-size:13px;">${escapeHtml(t.title)}</strong>
+                      <small style="color:var(--paper-500); font-size:11px;">Свой бард</small>
+                    </div>
+                    <button type="button" class="mini-icon-btn" data-del-custom-bard="${escapeHtml(t.id)}" title="Удалить">${iconSvg("trash", 14)}</button>
+                  </div>
+                `).join("")}
+              </div>
+            ` : ""}
+
+            <div class="field-label">Вся музыка (${tracks.length})</div>
             <div class="track-picker-list">
               ${tracks.map((t) => `
                 <div class="track-picker-item ${current.id === t.id ? "is-selected" : ""}">
@@ -5165,39 +3667,15 @@ class OmniBardApp {
       return;
     }
 
-    if (this.modal.type === "sfxCustom") {
-      const pad = SFX_PADS.find((p) => p.id === this.modal.data);
-      const custom = (this.state.customMeta.sfx || {})[pad.id];
-      host.innerHTML = `
-        <div class="modal-backdrop">
-          <div class="modal-card">
-            <div class="modal-head">
-              <h3>Звук кнопки «${escapeHtml(pad.title)}»</h3>
-              <button type="button" class="mini-icon-btn" data-close-modal="1">${iconSvg("x", 17)}</button>
-            </div>
-            <p style="font-size:13px; color:var(--paper-300); margin-top:0;">
-              ${custom ? `Сейчас назначен пользовательский файл: <strong>${escapeHtml(custom.name)}</strong>` : "Сейчас используется встроенный процедурный звук Web Audio."}
-            </p>
-            <div class="modal-actions" style="justify-content:space-between;">
-              ${custom ? `<button type="button" class="btn-secondary" data-reset-sfx="${pad.id}">${iconSvg("reset", 14)} Вернуть встроенный</button>` : `<span></span>`}
-              <button type="button" class="btn-primary" data-pick-sfx-file="${pad.id}">${iconSvg("upload", 15)} Выбрать MP3 / WAV</button>
-            </div>
-          </div>
-        </div>
-      `;
-      return;
-    }
-
     if (this.modal.type === "hotkeys") {
       const keys = [
         ["Space", "Играть / Пауза"],
         ["B", "В бой! / Выйти из боя"],
         ["M", "Выключить / вернуть звук"],
-        ["F", "Плавный стоп (фейд-аут)"],
+        ["F", "Плавная остановка"],
         ["N", "Следующий трек"],
-        ["I", "В помещении / Снаружи"],
+        ["I", "Внутри / Снаружи"],
         ["D", "День / Ночь"],
-        ["1 - 9", "Разовые SFX-эффекты"],
         ["Shift + 1..9", "Сохранённые сцены"],
         ["?", "Эта справка"]
       ];
@@ -5205,7 +3683,7 @@ class OmniBardApp {
         <div class="modal-backdrop">
           <div class="modal-card">
             <div class="modal-head">
-              <h3>Горячие клавиши пульта</h3>
+              <h3>Горячие клавиши на ПК</h3>
               <button type="button" class="mini-icon-btn" data-close-modal="1">${iconSvg("x", 17)}</button>
             </div>
             <div class="hotkey-list">
@@ -5226,7 +3704,6 @@ class OmniBardApp {
   }
 
   bindGlobalEvents() {
-    // Клики (делегирование)
     this.root.addEventListener("click", (e) => {
       if (e.target.classList && e.target.classList.contains("modal-backdrop")) {
         this.closeModal();
@@ -5243,11 +3720,7 @@ class OmniBardApp {
         return;
       }
 
-      if (target.dataset.closeModal) {
-        this.closeModal();
-        return;
-      }
-
+      if (target.dataset.closeModal) return this.closeModal();
       if (target.id === "tr-play-btn") return this.togglePlay();
       if (target.id === "tr-fade-btn") return this.fadeStop();
       if (target.id === "tr-next-btn" || target.id === "btn-next-track") {
@@ -5264,7 +3737,7 @@ class OmniBardApp {
       }
       if (target.id === "btn-loop-track") {
         this.updateScene({ loopTrack: !this.state.scene.loopTrack });
-        this.showToast(this.state.scene.loopTrack ? "Повтор одного трека включён" : "Включена автосмена треков");
+        this.showToast(this.state.scene.loopTrack ? "Повтор одного трека включён" : "Автосмена треков включена");
         return;
       }
       if (target.id === "btn-open-tracks" || target.dataset.action === "open-tracks") {
@@ -5273,7 +3746,6 @@ class OmniBardApp {
         return;
       }
       if (target.id === "hdr-combat-btn") return this.toggleCombat();
-      if (target.id === "hdr-indoor-btn") return this.toggleIndoor();
       if (target.id === "hdr-mute-btn" || target.id === "tr-mute-btn") return this.toggleMute();
       if (target.id === "hdr-save-btn" || target.dataset.action === "save-scene") return this.openSaveModal(null);
       if (target.id === "hdr-hotkeys-btn") {
@@ -5282,13 +3754,7 @@ class OmniBardApp {
         return;
       }
 
-      if (target.dataset.mtab) {
-        this.mobileTab = target.dataset.mtab;
-        this.root.querySelectorAll(".mobile-tab").forEach((b) => b.classList.toggle("is-active", b.dataset.mtab === this.mobileTab));
-        this.root.querySelectorAll(".dm-col").forEach((c) => c.classList.toggle("is-mobile-active", c.dataset.col === this.mobileTab));
-        return;
-      }
-
+      if (target.dataset.mtab) return this.setMobileTab(target.dataset.mtab);
       if (target.dataset.loc) return this.setLocation(target.dataset.loc);
       if (target.dataset.tod) return this.setTimeOfDay(target.dataset.tod);
       if (target.dataset.indoor) {
@@ -5317,7 +3783,7 @@ class OmniBardApp {
       }
       if (target.dataset.bardStyle) {
         this.updateScene({ bardStyle: target.dataset.bardStyle, bardEnabled: true, musicEnabled: false });
-        this.showToast(target.dataset.bardStyle === "lute" ? "Бард: спокойная лютня и флейта" : "Бард: весёлые песни таверны");
+        this.showToast(target.dataset.bardStyle === "lute" ? "Бард: лютня и баллады" : "Бард: песни таверны");
         return;
       }
       if (target.dataset.toggle === "ambience") {
@@ -5325,10 +3791,7 @@ class OmniBardApp {
         return;
       }
 
-      if (target.dataset.weatherClear) {
-        this.updateScene({ weather: [] });
-        return;
-      }
+      if (target.dataset.weatherClear) return this.updateScene({ weather: [] });
       if (target.dataset.weather) {
         const id = target.dataset.weather;
         const has = this.state.scene.weather.includes(id);
@@ -5336,10 +3799,7 @@ class OmniBardApp {
         return;
       }
 
-      if (target.dataset.envClear) {
-        this.updateScene({ effects: [], nightAuto: false });
-        return;
-      }
+      if (target.dataset.envClear) return this.updateScene({ effects: [], nightAuto: false });
       if (target.dataset.env) {
         const id = target.dataset.env;
         const has = this.state.scene.effects.includes(id);
@@ -5347,11 +3807,6 @@ class OmniBardApp {
           nightAuto: id === "crickets" || id === "birds" ? false : this.state.scene.nightAuto,
           effects: has ? this.state.scene.effects.filter((x) => x !== id) : [...this.state.scene.effects, id]
         });
-        return;
-      }
-
-      if (target.dataset.sfx) {
-        this.fireSfx(target.dataset.sfx, target);
         return;
       }
 
@@ -5371,25 +3826,16 @@ class OmniBardApp {
         if (found) this.loadPreset(found);
         return;
       }
-      if (target.dataset.overwriteSaved) {
-        this.overwriteSceneQuick(target.dataset.overwriteSaved);
-        return;
-      }
+      if (target.dataset.overwriteSaved) return this.overwriteSceneQuick(target.dataset.overwriteSaved);
       if (target.dataset.editSaved) {
         const found = this.state.saved.find((s) => s.id === target.dataset.editSaved);
         if (found) this.openSaveModal(found);
         return;
       }
-      if (target.dataset.deleteSaved) {
-        this.deleteSavedScene(target.dataset.deleteSaved);
-        return;
-      }
+      if (target.dataset.deleteSaved) return this.deleteSavedScene(target.dataset.deleteSaved);
 
       if (target.dataset.action === "export-json") return this.exportPresets();
-      if (target.dataset.action === "import-json") {
-        this.root.querySelector("#import-json-input").click();
-        return;
-      }
+      if (target.dataset.action === "import-json") return this.root.querySelector("#import-json-input").click();
       if (target.dataset.action === "reset-volumes") {
         this.updateVolumes({ ...DEFAULT_VOLUMES });
         this.state.transition = 1.6;
@@ -5406,10 +3852,14 @@ class OmniBardApp {
         this.syncDynamicUI();
         return;
       }
-      if (target.dataset.action === "upload-music") {
-        this.root.querySelector("#custom-music-input").click();
+
+      if (target.dataset.uploadTarget) {
+        this.uploadTarget = target.dataset.uploadTarget;
+        this.renderModal();
         return;
       }
+      if (target.dataset.action === "upload-files") return this.root.querySelector("#custom-audio-input").click();
+      if (target.dataset.action === "upload-folder") return this.root.querySelector("#custom-folder-input").click();
       if (target.dataset.action === "auto-track") {
         this.updateScene({ selectedTrackId: null, musicEnabled: true, bardEnabled: false });
         this.closeModal();
@@ -5423,38 +3873,15 @@ class OmniBardApp {
         this.showToast("Композиция выбрана");
         return;
       }
-      if (target.dataset.delCustomMusic) {
-        this.removeCustomMusicTrack(target.dataset.delCustomMusic);
-        return;
-      }
-      if (target.dataset.pickSfxFile) {
-        this._pendingSfxTargetPad = target.dataset.pickSfxFile;
-        this.root.querySelector("#custom-sfx-input").click();
-        return;
-      }
-      if (target.dataset.resetSfx) {
-        this.resetCustomSfx(target.dataset.resetSfx);
-        this.closeModal();
-        return;
-      }
+      if (target.dataset.delCustomMusic) return this.removeCustomAudio(target.dataset.delCustomMusic, "music");
+      if (target.dataset.delCustomBard) return this.removeCustomAudio(target.dataset.delCustomBard, "bard");
     });
 
-    // ПКМ по кнопке SFX открывает назначение своего MP3/WAV
-    this.root.addEventListener("contextmenu", (e) => {
-      const padBtn = e.target.closest("[data-sfx]");
-      if (!padBtn) return;
-      e.preventDefault();
-      this.modal = { type: "sfxCustom", data: padBtn.dataset.sfx };
-      this.renderModal();
-    });
-
-    // Ползунки громкости (live input)
     this.root.addEventListener("input", (e) => {
       const inp = e.target;
       if (inp.dataset.busVol) {
         const key = inp.dataset.busVol;
-        const val = Number(inp.value) / 100;
-        this.updateVolumes({ [key]: val });
+        this.updateVolumes({ [key]: Number(inp.value) / 100 });
         if (key === "master") this.syncHeaderAndTransport();
         return;
       }
@@ -5481,14 +3908,25 @@ class OmniBardApp {
         this.engine.applyPairTrims();
         this.persist();
         const label = inp.nextElementSibling;
-        if (label) label.textContent = inp.classList.contains("mini") && label.textContent.endsWith("%") ? `${inp.value}%` : `${inp.value}`;
+        if (label) label.textContent = label.textContent.endsWith("%") ? `${inp.value}%` : `${inp.value}`;
       }
     });
 
-    // Файловые загрузчики + Drag-and-Drop аудиофайлов прямо в окно
     this.root.querySelector("#import-json-input").addEventListener("change", (e) => {
       const file = e.target.files?.[0];
       if (file) this.importPresetsFile(file);
+      e.target.value = "";
+    });
+
+    this.root.querySelector("#custom-audio-input").addEventListener("change", (e) => {
+      const files = Array.from(e.target.files || []);
+      if (files.length) this.handleCustomAudioUpload(files, this.uploadTarget);
+      e.target.value = "";
+    });
+
+    this.root.querySelector("#custom-folder-input").addEventListener("change", (e) => {
+      const files = Array.from(e.target.files || []);
+      if (files.length) this.handleCustomAudioUpload(files, this.uploadTarget);
       e.target.value = "";
     });
 
@@ -5504,46 +3942,20 @@ class OmniBardApp {
       e.preventDefault();
       if (shell) shell.classList.remove("is-dragover");
       const files = Array.from(e.dataTransfer?.files || []);
-      if (!files.length) return;
-      const sfxPad = e.target.closest?.("[data-sfx]");
-      if (sfxPad && files[0]) {
-        this.handleCustomSfxUpload(sfxPad.dataset.sfx, files[0]);
-      } else {
-        this.handleCustomMusicUpload(files);
-      }
+      if (files.length) this.handleCustomAudioUpload(files, this.uploadTarget);
     });
 
-    this.root.querySelector("#custom-music-input").addEventListener("change", (e) => {
-      const files = Array.from(e.target.files || []);
-      if (files.length) this.handleCustomMusicUpload(files);
-      e.target.value = "";
-    });
-
-    this.root.querySelector("#custom-sfx-input").addEventListener("change", (e) => {
-      const file = e.target.files?.[0];
-      if (file && this._pendingSfxTargetPad) {
-        this.handleCustomSfxUpload(this._pendingSfxTargetPad, file);
-        this.closeModal();
-      }
-      e.target.value = "";
-    });
-
-    // Горячие клавиши мастера
+    // Горячие клавиши (только при работе с клавиатурой на ПК)
     window.addEventListener("keydown", (e) => {
       const tag = document.activeElement?.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
       if (e.ctrlKey || e.metaKey || e.altKey) return;
-
-      if (e.key === "Escape" && this.modal) {
-        this.closeModal();
-        return;
-      }
+      if (e.key === "Escape" && this.modal) return this.closeModal();
       if (this.modal) return;
 
       if (e.code === "Space") {
         e.preventDefault();
-        this.togglePlay();
-        return;
+        return this.togglePlay();
       }
       if (e.key === "?" || (e.shiftKey && e.key === "/")) {
         e.preventDefault();
@@ -5551,29 +3963,20 @@ class OmniBardApp {
         this.renderModal();
         return;
       }
-      const code = e.code;
-      if (code === "KeyB") return this.toggleCombat();
-      if (code === "KeyM") return this.toggleMute();
-      if (code === "KeyF") return this.fadeStop();
-      if (code === "KeyN") {
+      if (e.code === "KeyB") return this.toggleCombat();
+      if (e.code === "KeyM") return this.toggleMute();
+      if (e.code === "KeyF") return this.fadeStop();
+      if (e.code === "KeyN") {
         this.engine.nextTrack();
         this.updatePlaybackTick();
         this.renderMusicPanel();
         return;
       }
-      if (code === "KeyI") return this.toggleIndoor();
-      if (code === "KeyD") return this.setTimeOfDay(this.state.scene.timeOfDay === "day" ? "night" : "day");
-
-      // Цифры 1..9 - SFX, Shift+1..9 - сохранённые сцены
-      if (/^Digit[1-9]$/.test(code)) {
-        const num = Number(code.slice(5));
-        if (e.shiftKey) {
-          const preset = this.state.saved[num - 1];
-          if (preset) this.loadPreset(preset);
-        } else {
-          const pad = SFX_PADS.find((p) => p.hotkey === String(num));
-          if (pad) this.fireSfx(pad.id);
-        }
+      if (e.code === "KeyI") return this.toggleIndoor();
+      if (e.code === "KeyD") return this.setTimeOfDay(this.state.scene.timeOfDay === "day" ? "night" : "day");
+      if (e.shiftKey && /^Digit[1-9]$/.test(e.code)) {
+        const preset = this.state.saved[Number(e.code.slice(5)) - 1];
+        if (preset) this.loadPreset(preset);
       }
     });
   }

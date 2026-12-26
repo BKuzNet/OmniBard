@@ -350,6 +350,126 @@ export const MUSIC_TRACKS = {
     moods: ["tense", "mystery"],
     combat: false,
     sourceUrl: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Shadowlands%207%20-%20Codex.mp3"
+  },
+  fiveArmies: {
+    id: "fiveArmies",
+    title: "Five Armies",
+    composer: "Kevin MacLeod",
+    src: "audio/music/five-armies.mp3",
+    duration: 156,
+    moods: ["heroic", "tense"],
+    combat: true,
+    sourceUrl: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Five%20Armies.mp3"
+  },
+  blackVortex: {
+    id: "blackVortex",
+    title: "Black Vortex",
+    composer: "Kevin MacLeod",
+    src: "audio/music/black-vortex.mp3",
+    duration: 170,
+    moods: ["tense"],
+    combat: true,
+    sourceUrl: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Black%20Vortex.mp3"
+  },
+  finalCount: {
+    id: "finalCount",
+    title: "Final Count",
+    composer: "Kevin MacLeod",
+    src: "audio/music/final-count.mp3",
+    duration: 203,
+    moods: ["tense", "tragic"],
+    combat: true,
+    sourceUrl: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Final%20Count.mp3"
+  },
+  theDread: {
+    id: "theDread",
+    title: "The Dread",
+    composer: "Kevin MacLeod",
+    src: "audio/music/the-dread.mp3",
+    duration: 215,
+    moods: ["tense", "mystery"],
+    combat: false,
+    sourceUrl: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/The%20Dread.mp3"
+  },
+  longNoteTwo: {
+    id: "longNoteTwo",
+    title: "Long Note Two",
+    composer: "Kevin MacLeod",
+    src: "audio/music/long-note-two.mp3",
+    duration: 462,
+    moods: ["tragic", "mystery"],
+    combat: false,
+    sourceUrl: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Long%20Note%20Two.mp3"
+  },
+  lostTime: {
+    id: "lostTime",
+    title: "Lost Time",
+    composer: "Kevin MacLeod",
+    src: "audio/music/lost-time.mp3",
+    duration: 227,
+    moods: ["tragic", "calm"],
+    combat: false,
+    sourceUrl: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Lost%20Time.mp3"
+  },
+  heartbreaking: {
+    id: "heartbreaking",
+    title: "Heartbreaking",
+    composer: "Kevin MacLeod",
+    src: "audio/music/heartbreaking.mp3",
+    duration: 200,
+    moods: ["tragic"],
+    combat: false,
+    sourceUrl: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Heartbreaking.mp3"
+  },
+  minstrelGuild: {
+    id: "minstrelGuild",
+    title: "Minstrel Guild",
+    composer: "Kevin MacLeod",
+    src: "audio/music/minstrel-guild.mp3",
+    duration: 186,
+    moods: ["calm", "heroic"],
+    combat: false,
+    sourceUrl: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Minstrel%20Guild.mp3"
+  },
+  folkRound: {
+    id: "folkRound",
+    title: "Folk Round",
+    composer: "Kevin MacLeod",
+    src: "audio/music/folk-round.mp3",
+    duration: 184,
+    moods: ["calm", "heroic"],
+    combat: false,
+    sourceUrl: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Folk%20Round.mp3"
+  },
+  pippinHunchback: {
+    id: "pippinHunchback",
+    title: "Pippin the Hunchback",
+    composer: "Kevin MacLeod",
+    src: "audio/music/pippin-the-hunchback.mp3",
+    duration: 193,
+    moods: ["calm", "mystery"],
+    combat: false,
+    sourceUrl: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Pippin%20the%20Hunchback.mp3"
+  },
+  desertCity: {
+    id: "desertCity",
+    title: "Desert City",
+    composer: "Kevin MacLeod",
+    src: "audio/music/desert-city.mp3",
+    duration: 89,
+    moods: ["calm", "mystery"],
+    combat: false,
+    sourceUrl: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Desert%20City.mp3"
+  },
+  achaidhCheide: {
+    id: "achaidhCheide",
+    title: "Achaidh Cheide",
+    composer: "Kevin MacLeod",
+    src: "audio/music/achaidh-cheide.mp3",
+    duration: 134,
+    moods: ["calm", "heroic"],
+    combat: false,
+    sourceUrl: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Achaidh%20Cheide.mp3"
   }
 };
 
@@ -358,111 +478,153 @@ export const LOCATION_MUSIC_POOLS = {
   forest: {
     calm: ["mountains", "clearSkies", "amberlight", "skyeCuillin"],
     mystery: ["dragonLullaby", "tellerOfTales", "mountains", "unseenHorrors"],
-    tense: ["darkling", "theEscalation", "unseenHorrors", "lordOfLand"],
+    tense: ["darkling", "theEscalation", "unseenHorrors", "theDread"],
     heroic: ["wilds", "adventure", "riseAbove", "crusade"],
-    combat: ["clashDefiant", "volatileReaction", "stormfront", "drumsOfDeep", "celticImpulse"]
+    tragic: ["heartbreaking", "lostTime", "longNoteTwo", "homeWasYou"],
+    combat: ["clashDefiant", "volatileReaction", "blackVortex", "stormfront", "fiveArmies"]
   },
   village: {
-    calm: ["villageConsort", "villageDawn", "amberlight", "homeWasYou", "simplicity"],
+    calm: ["folkRound", "villageConsort", "villageDawn", "pippinHunchback", "amberlight"],
     mystery: ["tellerOfTales", "homeWasYou", "amberlight", "glow"],
     tense: ["theEscalation", "oppressiveGloom", "lordOfLand", "darkling"],
-    heroic: ["adventure", "wilds", "clearSkies", "riseAbove"],
-    combat: ["clashDefiant", "crusade", "volatileReaction", "adventure", "celticImpulse"]
+    heroic: ["adventure", "wilds", "clearSkies", "achaidhCheide"],
+    tragic: ["heartbreaking", "lostTime", "homeWasYou", "longNoteTwo"],
+    combat: ["clashDefiant", "crusade", "volatileReaction", "fiveArmies", "celticImpulse"]
   },
   city: {
-    calm: ["villageConsort", "suonatoreLiuto", "amberlight", "simplicity"],
+    calm: ["minstrelGuild", "villageConsort", "suonatoreLiuto", "amberlight"],
     mystery: ["tellerOfTales", "ascendingVale", "ageOfWonder", "lordOfLand"],
-    tense: ["theEscalation", "oppressiveGloom", "hyperion", "lordOfLand"],
-    heroic: ["crusade", "hyperion", "riseAbove", "adventure"],
-    combat: ["clashDefiant", "crusade", "stormfront", "volatileReaction", "hyperion"]
+    tense: ["theEscalation", "oppressiveGloom", "hyperion", "theDread"],
+    heroic: ["crusade", "fiveArmies", "hyperion", "riseAbove"],
+    tragic: ["lostTime", "heartbreaking", "longNoteTwo", "heroDown"],
+    combat: ["clashDefiant", "fiveArmies", "crusade", "blackVortex", "stormfront"]
   },
   market: {
-    calm: ["masterOfFeast", "suonatoreLiuto", "villageConsort", "villageDawn"],
-    mystery: ["tellerOfTales", "skyeCuillin", "amberlight"],
+    calm: ["minstrelGuild", "folkRound", "masterOfFeast", "suonatoreLiuto"],
+    mystery: ["pippinHunchback", "tellerOfTales", "skyeCuillin"],
     tense: ["theEscalation", "lordOfLand", "darkling"],
-    heroic: ["threeSheets", "celticImpulse", "adventure", "masterOfFeast"],
-    combat: ["volatileReaction", "threeSheets", "clashDefiant", "celticImpulse", "stormfront"]
+    heroic: ["achaidhCheide", "threeSheets", "celticImpulse", "adventure"],
+    tragic: ["lostTime", "heartbreaking", "homeWasYou"],
+    combat: ["volatileReaction", "threeSheets", "clashDefiant", "blackVortex", "celticImpulse"]
   },
   tavern: {
-    calm: ["suonatoreLiuto", "masterOfFeast", "villageConsort", "homeWasYou"],
-    mystery: ["tellerOfTales", "skyeCuillin", "amberlight"],
+    calm: ["minstrelGuild", "folkRound", "suonatoreLiuto", "pippinHunchback", "masterOfFeast"],
+    mystery: ["tellerOfTales", "pippinHunchback", "skyeCuillin"],
     tense: ["darkling", "theEscalation", "lordOfLand"],
-    heroic: ["threeSheets", "celticImpulse", "masterOfFeast", "adventure"],
-    combat: ["threeSheets", "volatileReaction", "clashDefiant", "celticImpulse", "drumsOfDeep"]
+    heroic: ["achaidhCheide", "threeSheets", "celticImpulse", "masterOfFeast"],
+    tragic: ["lostTime", "heartbreaking", "homeWasYou"],
+    combat: ["threeSheets", "volatileReaction", "clashDefiant", "celticImpulse", "blackVortex"]
   },
   shop: {
-    calm: ["simplicity", "villageDawn", "glow", "suonatoreLiuto", "homeWasYou"],
+    calm: ["simplicity", "pippinHunchback", "villageDawn", "glow", "suonatoreLiuto"],
     mystery: ["glow", "tellerOfTales", "ageOfWonder"],
-    tense: ["unseenHorrors", "darkling", "lordOfLand"],
-    heroic: ["masterOfFeast", "clearSkies", "adventure"],
+    tense: ["unseenHorrors", "darkling", "theDread"],
+    heroic: ["minstrelGuild", "masterOfFeast", "clearSkies"],
+    tragic: ["lostTime", "heartbreaking", "homeWasYou"],
     combat: ["volatileReaction", "clashDefiant", "threeSheets", "drumsOfDeep"]
   },
   swamp: {
     calm: ["glow", "homeWasYou", "mountains"],
-    mystery: ["unseenHorrors", "shadowlandsCodex", "dragonLullaby", "glow"],
-    tense: ["oppressiveGloom", "darkling", "unseenHorrors", "shadowlandsCodex"],
+    mystery: ["theDread", "unseenHorrors", "shadowlandsCodex", "dragonLullaby"],
+    tense: ["oppressiveGloom", "theDread", "darkling", "unseenHorrors"],
     heroic: ["ritesOfPassage", "wilds", "hyperion"],
-    combat: ["stormfront", "volatileReaction", "darkling", "drumsOfDeep", "heroDown"]
+    tragic: ["longNoteTwo", "heartbreaking", "oppressiveGloom", "lostTime"],
+    combat: ["blackVortex", "stormfront", "volatileReaction", "darkling", "finalCount"]
   },
   river: {
     calm: ["clearSkies", "skyeCuillin", "sea", "amberlight"],
     mystery: ["sea", "mountains", "ageOfWonder", "glow"],
     tense: ["theEscalation", "ritesOfPassage", "darkling"],
     heroic: ["riseAbove", "wilds", "adventure", "sea"],
-    combat: ["clashDefiant", "stormfront", "volatileReaction", "ritesOfPassage", "hyperion"]
+    tragic: ["heartbreaking", "lostTime", "longNoteTwo", "homeWasYou"],
+    combat: ["clashDefiant", "stormfront", "volatileReaction", "fiveArmies", "blackVortex"]
   },
   dungeon: {
-    calm: ["glow", "dragonLullaby", "oppressiveGloom"],
-    mystery: ["shadowlandsCodex", "unseenHorrors", "darkling", "dragonLullaby"],
-    tense: ["oppressiveGloom", "darkling", "unseenHorrors", "shadowlandsCodex", "theEscalation"],
-    heroic: ["heroDown", "ritesOfPassage", "hyperion"],
-    combat: ["volatileReaction", "clashDefiant", "stormfront", "heroDown", "drumsOfDeep"]
+    calm: ["longNoteTwo", "glow", "dragonLullaby", "oppressiveGloom"],
+    mystery: ["theDread", "shadowlandsCodex", "unseenHorrors", "darkling"],
+    tense: ["oppressiveGloom", "theDread", "darkling", "unseenHorrors", "shadowlandsCodex"],
+    heroic: ["finalCount", "heroDown", "ritesOfPassage"],
+    tragic: ["longNoteTwo", "oppressiveGloom", "heroDown", "heartbreaking"],
+    combat: ["finalCount", "blackVortex", "volatileReaction", "clashDefiant", "stormfront"]
   },
   shrine: {
     calm: ["villageDawn", "simplicity", "homeWasYou", "glow"],
-    mystery: ["ageOfWonder", "shadowlandsCodex", "dragonLullaby", "ascendingVale"],
-    tense: ["oppressiveGloom", "unseenHorrors", "ritesOfPassage", "theEscalation"],
-    heroic: ["ascendingVale", "ageOfWonder", "crusade", "riseAbove"],
-    combat: ["heroDown", "clashDefiant", "crusade", "ritesOfPassage", "hyperion"]
+    mystery: ["ageOfWonder", "shadowlandsCodex", "dragonLullaby", "longNoteTwo"],
+    tense: ["finalCount", "oppressiveGloom", "unseenHorrors", "theDread"],
+    heroic: ["ascendingVale", "ageOfWonder", "crusade", "fiveArmies"],
+    tragic: ["heartbreaking", "longNoteTwo", "lostTime", "heroDown"],
+    combat: ["finalCount", "heroDown", "fiveArmies", "clashDefiant", "crusade"]
   },
   castle: {
-    calm: ["suonatoreLiuto", "amberlight", "simplicity", "villageConsort"],
+    calm: ["suonatoreLiuto", "minstrelGuild", "amberlight", "villageConsort"],
     mystery: ["ageOfWonder", "ascendingVale", "oppressiveGloom", "lordOfLand"],
-    tense: ["theEscalation", "oppressiveGloom", "lordOfLand", "heroDown"],
-    heroic: ["crusade", "hyperion", "riseAbove", "adventure"],
-    combat: ["crusade", "clashDefiant", "heroDown", "volatileReaction", "hyperion"]
+    tense: ["theEscalation", "oppressiveGloom", "finalCount", "heroDown"],
+    heroic: ["fiveArmies", "crusade", "hyperion", "riseAbove"],
+    tragic: ["heartbreaking", "heroDown", "lostTime", "longNoteTwo"],
+    combat: ["fiveArmies", "crusade", "finalCount", "clashDefiant", "blackVortex"]
   },
   ship: {
-    calm: ["sea", "clearSkies", "skyeCuillin", "amberlight"],
+    calm: ["sea", "achaidhCheide", "clearSkies", "skyeCuillin"],
     mystery: ["sea", "mountains", "unseenHorrors", "tellerOfTales"],
-    tense: ["theEscalation", "stormfront", "ritesOfPassage", "darkling"],
-    heroic: ["threeSheets", "wilds", "riseAbove", "adventure"],
-    combat: ["stormfront", "clashDefiant", "volatileReaction", "threeSheets", "crusade"]
+    tense: ["theEscalation", "stormfront", "ritesOfPassage", "theDread"],
+    heroic: ["threeSheets", "achaidhCheide", "wilds", "riseAbove"],
+    tragic: ["lostTime", "longNoteTwo", "heartbreaking", "heroDown"],
+    combat: ["stormfront", "blackVortex", "clashDefiant", "volatileReaction", "threeSheets"]
   },
   winter: {
     calm: ["mountains", "homeWasYou", "glow", "clearSkies"],
-    mystery: ["mountains", "unseenHorrors", "dragonLullaby", "shadowlandsCodex"],
-    tense: ["oppressiveGloom", "theEscalation", "unseenHorrors", "darkling"],
-    heroic: ["riseAbove", "crusade", "wilds", "hyperion"],
-    combat: ["heroDown", "stormfront", "clashDefiant", "crusade", "ritesOfPassage"]
+    mystery: ["longNoteTwo", "mountains", "unseenHorrors", "dragonLullaby"],
+    tense: ["oppressiveGloom", "theDread", "theEscalation", "unseenHorrors"],
+    heroic: ["fiveArmies", "riseAbove", "crusade", "wilds"],
+    tragic: ["heartbreaking", "longNoteTwo", "lostTime", "heroDown"],
+    combat: ["finalCount", "heroDown", "stormfront", "fiveArmies", "clashDefiant"]
   },
   crypt: {
-    calm: ["oppressiveGloom", "shadowlandsCodex", "dragonLullaby"],
-    mystery: ["shadowlandsCodex", "unseenHorrors", "oppressiveGloom", "darkling"],
-    tense: ["oppressiveGloom", "shadowlandsCodex", "unseenHorrors", "darkling", "drumsOfDeep"],
-    heroic: ["heroDown", "ritesOfPassage", "hyperion"],
-    combat: ["heroDown", "volatileReaction", "stormfront", "clashDefiant", "darkling"]
+    calm: ["longNoteTwo", "oppressiveGloom", "shadowlandsCodex"],
+    mystery: ["theDread", "shadowlandsCodex", "unseenHorrors", "oppressiveGloom"],
+    tense: ["theDread", "oppressiveGloom", "shadowlandsCodex", "unseenHorrors", "darkling"],
+    heroic: ["finalCount", "heroDown", "ritesOfPassage"],
+    tragic: ["longNoteTwo", "heartbreaking", "oppressiveGloom", "heroDown"],
+    combat: ["finalCount", "blackVortex", "heroDown", "volatileReaction", "stormfront"]
   },
   battlefield: {
-    calm: ["oppressiveGloom", "heroDown", "homeWasYou"],
-    mystery: ["oppressiveGloom", "theEscalation", "lordOfLand"],
-    tense: ["theEscalation", "stormfront", "heroDown", "drumsOfDeep"],
-    heroic: ["crusade", "clashDefiant", "hyperion", "riseAbove"],
-    combat: ["clashDefiant", "crusade", "volatileReaction", "stormfront", "heroDown"]
+    calm: ["heroDown", "oppressiveGloom", "longNoteTwo"],
+    mystery: ["oppressiveGloom", "theEscalation", "theDread"],
+    tense: ["theEscalation", "stormfront", "heroDown", "finalCount"],
+    heroic: ["fiveArmies", "crusade", "clashDefiant", "hyperion"],
+    tragic: ["heroDown", "heartbreaking", "longNoteTwo", "lostTime"],
+    combat: ["fiveArmies", "clashDefiant", "blackVortex", "crusade", "volatileReaction"]
+  },
+  desert: {
+    calm: ["desertCity", "amberlight", "glow", "simplicity"],
+    mystery: ["desertCity", "longNoteTwo", "ageOfWonder", "theDread"],
+    tense: ["theEscalation", "theDread", "unseenHorrors", "oppressiveGloom"],
+    heroic: ["desertCity", "crusade", "wilds", "riseAbove"],
+    tragic: ["longNoteTwo", "heartbreaking", "lostTime", "heroDown"],
+    combat: ["clashDefiant", "blackVortex", "stormfront", "fiveArmies", "volatileReaction"]
+  },
+  port: {
+    calm: ["achaidhCheide", "folkRound", "sea", "masterOfFeast"],
+    mystery: ["sea", "pippinHunchback", "tellerOfTales", "theDread"],
+    tense: ["theEscalation", "darkling", "lordOfLand", "stormfront"],
+    heroic: ["threeSheets", "achaidhCheide", "celticImpulse", "adventure"],
+    tragic: ["lostTime", "heartbreaking", "longNoteTwo"],
+    combat: ["threeSheets", "volatileReaction", "stormfront", "clashDefiant", "blackVortex"]
+  },
+  ballroom: {
+    calm: ["minstrelGuild", "suonatoreLiuto", "villageConsort", "amberlight", "simplicity"],
+    mystery: ["pippinHunchback", "ageOfWonder", "ascendingVale", "glow"],
+    tense: ["finalCount", "theEscalation", "oppressiveGloom", "lordOfLand"],
+    heroic: ["minstrelGuild", "ascendingVale", "crusade", "riseAbove"],
+    tragic: ["heartbreaking", "lostTime", "homeWasYou", "longNoteTwo"],
+    combat: ["finalCount", "clashDefiant", "volatileReaction", "fiveArmies", "hyperion"]
   }
 };
 
 export const BARD_LUTE_TRACKS = [
+  { id: "lute-minstrel", title: "Minstrel Guild (средневековый зал)", composer: "Kevin MacLeod", src: "audio/music/minstrel-guild.mp3", duration: 186 },
+  { id: "lute-folk", title: "Folk Round (таверна и флейта)", composer: "Kevin MacLeod", src: "audio/music/folk-round.mp3", duration: 184 },
+  { id: "lute-pippin", title: "Pippin the Hunchback (бард-рассказчик)", composer: "Kevin MacLeod", src: "audio/music/pippin-the-hunchback.mp3", duration: 193 },
   { id: "lute-suonatore", title: "Suonatore di Liuto (лютня)", composer: "Kevin MacLeod", src: "audio/music/suonatore-di-liuto.mp3", duration: 144.509 },
   { id: "lute-consort", title: "Village Consort (баллада)", composer: "Kevin MacLeod", src: "audio/music/village-consort.mp3", duration: 214.831 },
   { id: "lute-cuillin", title: "Skye Cuillin (кельтская флейта)", composer: "Kevin MacLeod", src: "audio/music/skye-cuillin.mp3", duration: 193.44 },
@@ -643,71 +805,105 @@ export const LOCATIONS = [
     id: "castle",
     title: "Замок и тронный зал",
     shortTitle: "Замок",
-    description: "Каменные своды крепости, очаг и тяжёлые дубовые двери.",
+    description: "Каменные своды крепости, тепло большого камина и покой зала.",
     artwork: "scenes/castle.jpg",
-    ambience: "audio/ambience/tavern.tense.normal.mp3",
-    ambienceTitle: "Тихий очаг, гулкий камень и редкий скрип дверей",
+    ambience: "audio/effects/fireplace.normal.ogg",
+    ambienceTitle: "Уютный большой камин и мягкое тепло очага",
     outdoor: false,
     natureNight: false,
     hasTense: false,
-    companionDsp: "hearth",
     icon: "castle"
   },
   {
     id: "ship",
     title: "Корабль в море",
     shortTitle: "Корабль",
-    description: "Океанский прибой, скрип деревянного корпуса и такелаж.",
+    description: "Парусник в открытом море, волны за бортом и скрип такелажа.",
     artwork: "scenes/ship.jpg",
-    ambience: "audio/effects/surf.normal.mp3",
-    ambienceTitle: "Волны за бортом и скрип дубовых балок",
+    ambience: "audio/ambience/sailboat.normal.mp3",
+    ambienceTitle: "Парусник на волнах, ветер в снастях и деревянный корпус",
     outdoor: true,
     natureNight: false,
     hasTense: false,
-    companionDsp: "creaks",
     icon: "ship"
   },
   {
     id: "winter",
     title: "Зимние горы",
     shortTitle: "Зима",
-    description: "Заснеженный перевал, ледяная позёмка и горный ветер.",
+    description: "Заснеженный перевал, ледяная позёмка и завывание горной вьюги.",
     artwork: "scenes/winter.jpg",
-    ambience: "audio/weather/wind.normal.mp3",
+    ambience: "audio/weather/blizzard.normal.mp3",
     ambienceTitle: "Холодное завывание ветра и морозная вьюга",
     outdoor: true,
     natureNight: false,
     hasTense: false,
-    companionDsp: "blizzard",
     icon: "mountain"
   },
   {
     id: "crypt",
     title: "Склеп и руины",
     shortTitle: "Склеп",
-    description: "Проклятые катакомбы, давящая тишина и шёпот древних стен.",
+    description: "Древние каменные своды, давящая глубина и тишина катакомб.",
     artwork: "scenes/crypt.jpg",
-    ambience: "audio/ambience/dungeon.normal.mp3",
-    ambienceTitle: "Каменная пустота, глубокий гул и редкие капли",
+    ambience: "audio/ambience/crypt-deep.normal.ogg",
+    ambienceTitle: "Глубокое мрачное эхо древних подземелий и склепов",
     outdoor: false,
     natureNight: false,
     hasTense: false,
-    companionDsp: "cryptDrone",
     icon: "crypt"
   },
   {
     id: "battlefield",
     title: "Поле боя и осада",
     shortTitle: "Поле боя",
-    description: "Дым пожарищ, далёкий лязг оружия и глухие удары осады.",
+    description: "Тлеющие костры и пожарища после битвы на закате.",
     artwork: "scenes/battlefield.jpg",
     ambience: "audio/effects/campfire.normal.mp3",
-    ambienceTitle: "Тлеющие костры, далёкий лязг и грохот осады",
+    ambienceTitle: "Тлеющий огонь пожарища (дополните воронами, ветром или грозой)",
     outdoor: true,
     natureNight: false,
     hasTense: false,
-    companionDsp: "battleAmbience",
     icon: "swords"
+  },
+  {
+    id: "desert",
+    title: "Пустыня и оазис",
+    shortTitle: "Пустыня",
+    description: "Сухой ветер в песчаных арках, караванные фонари и восточные мотивы.",
+    artwork: "scenes/desert.jpg",
+    ambience: "audio/ambience/desert-mesa.normal.ogg",
+    ambienceTitle: "Сухой ветер пустынного каньона и простор дюн",
+    outdoor: true,
+    natureNight: false,
+    hasTense: false,
+    icon: "desert"
+  },
+  {
+    id: "port",
+    title: "Пиратский порт",
+    shortTitle: "Порт",
+    description: "Волны гавани у деревянных причалов и покачивающиеся корабли.",
+    artwork: "scenes/port.jpg",
+    ambience: "audio/ambience/sailboat.normal.mp3",
+    ambienceTitle: "Волны гавани и деревянные суда у причала",
+    outdoor: true,
+    natureNight: false,
+    hasTense: false,
+    icon: "anchor"
+  },
+  {
+    id: "ballroom",
+    title: "Бал во дворце",
+    shortTitle: "Дворец",
+    description: "Светские разговоры под хрустальными люстрами и придворная музыка.",
+    artwork: "scenes/ballroom.jpg",
+    ambience: "audio/effects/voices.normal.mp3",
+    ambienceTitle: "Негромкий гул светского зала",
+    outdoor: false,
+    natureNight: false,
+    hasTense: false,
+    icon: "crown"
   }
 ];
 
@@ -716,188 +912,110 @@ export const WEATHER_LAYERS = [
     id: "rain",
     title: "Дождь",
     src: "audio/weather/rain.normal.mp3",
-    description: "Капли и всплески по лужам и деревянному настилу",
-    icon: "rain",
-    procedural: false
+    description: "Уличный дождь по лужам и деревянному настилу",
+    icon: "rain"
+  },
+  {
+    id: "rainWindow",
+    title: "Дождь за окном",
+    src: "audio/weather/rain-window.normal.mp3",
+    description: "Уютный дождь по стеклу и крыше помещения",
+    icon: "rain"
+  },
+  {
+    id: "rainTent",
+    title: "Дождь по палатке",
+    src: "audio/weather/rain-tent.normal.mp3",
+    description: "Стук капель по шатру на привале",
+    icon: "rain"
+  },
+  {
+    id: "rainLeaves",
+    title: "Дождь в лесу",
+    src: "audio/weather/rain-leaves.normal.mp3",
+    description: "Шум дождя по листве и кронам деревьев",
+    icon: "rain"
+  },
+  {
+    id: "heavyRain",
+    title: "Ливень",
+    src: "audio/weather/heavy-rain.normal.mp3",
+    description: "Сильный штормовой ливень стеной",
+    icon: "rain"
   },
   {
     id: "storm",
     title: "Гроза",
     src: "audio/weather/storm.normal.mp3",
     description: "Громкие удары и долгие раскаты грома без дождя",
-    icon: "storm",
-    procedural: false
+    icon: "storm"
   },
   {
     id: "wind",
     title: "Ветер",
     src: "audio/weather/wind.normal.mp3",
     description: "Сильное завывание ветра без посторонних звуков",
-    icon: "wind",
-    procedural: false
+    icon: "wind"
   },
   {
     id: "blizzard",
-    title: "Метель",
-    src: null,
-    description: "Морозная вьюга и ледяная позёмка (генератор Web Audio)",
-    icon: "snowflake",
-    procedural: true
+    title: "Вьюга",
+    src: "audio/weather/blizzard.normal.mp3",
+    description: "Завывающая зимняя метель и снежный ветер",
+    icon: "snowflake"
   }
 ];
 
+export const ENV_GROUPS = [
+  { id: "water", title: "Огонь и вода" },
+  { id: "places", title: "Дорога и места" },
+  { id: "nature", title: "Природа и животные" },
+  { id: "mystic", title: "Мистика и мрак" }
+];
+
 export const ENV_LAYERS = [
-  {
-    id: "campfire",
-    title: "Костёр",
-    src: "audio/effects/campfire.normal.mp3",
-    description: "Горение дров и треск углей",
-    icon: "flame",
-    procedural: false
-  },
-  {
-    id: "hearth",
-    title: "Камин",
-    src: null,
-    description: "Мягкое тепло очага и редкий треск поленьев (Web Audio)",
-    icon: "hearth",
-    procedural: true
-  },
-  {
-    id: "river",
-    title: "Река рядом",
-    src: "audio/effects/river.normal.mp3",
-    description: "Близкое непрерывное течение",
-    icon: "droplets",
-    procedural: false
-  },
-  {
-    id: "surf",
-    title: "Прибой",
-    src: "audio/effects/surf.normal.mp3",
-    description: "Морские волны на берегу",
-    icon: "waves",
-    procedural: false
-  },
-  {
-    id: "foliage",
-    title: "Шум листвы",
-    src: "audio/effects/foliage.normal.mp3",
-    description: "Шелест листьев и ветвей без птиц",
-    icon: "leaf",
-    procedural: false
-  },
-  {
-    id: "blacksmith",
-    title: "Кузница",
-    src: "audio/effects/blacksmith.normal.mp3",
-    description: "Молот и наковальня",
-    icon: "hammer",
-    procedural: false
-  },
-  {
-    id: "wagon",
-    title: "Скрип телеги",
-    src: "audio/effects/wagon.normal.mp3",
-    description: "Старая деревянная повозка и скрипящие оси",
-    icon: "caravan",
-    procedural: false
-  },
-  {
-    id: "hooves",
-    title: "Цокот копыт",
-    src: "audio/effects/hooves.normal.mp3",
-    description: "Лошадь шагает по каменной мостовой",
-    icon: "hooves",
-    procedural: false
-  },
-  {
-    id: "boots",
-    title: "Шаги сапог",
-    src: "audio/effects/boots.normal.mp3",
-    description: "Отчётливые шаги по камню",
-    icon: "footprints",
-    procedural: false
-  },
-  {
-    id: "voices",
-    title: "Голоса",
-    src: "audio/effects/voices.normal.mp3",
-    description: "Негромкий гомон людей в помещении",
-    icon: "voices",
-    procedural: false
-  },
-  {
-    id: "crickets",
-    title: "Сверчки",
-    src: "audio/effects/crickets.normal.mp3",
-    description: "Непрерывный стрекот сверчков",
-    icon: "crickets",
-    procedural: false
-  },
-  {
-    id: "birds",
-    title: "Птицы",
-    src: "audio/effects/birds.day.mp3",
-    description: "Дневные птицы днём и редкие ночные крики ночью",
-    icon: "birds",
-    procedural: false
-  },
-  {
-    id: "whispers",
-    title: "Шёпоты тьмы",
-    src: null,
-    description: "Тревожные потусторонние шёпоты для склепов и руин (Web Audio)",
-    icon: "ghost",
-    procedural: true
-  },
-  {
-    id: "cryptDrone",
-    title: "Гул склепа",
-    src: null,
-    description: "Глубокий давящий резонанс древних катакомб (Web Audio)",
-    icon: "skull",
-    procedural: true
-  },
-  {
-    id: "torch",
-    title: "Факел",
-    src: null,
-    description: "Близкое шипение и треск смоляного факела (Web Audio)",
-    icon: "torch",
-    procedural: true
-  },
-  {
-    id: "cauldron",
-    title: "Кипящий котёл",
-    src: null,
-    description: "Алхимическое варево и пузыри в котле (Web Audio)",
-    icon: "cauldron",
-    procedural: true
-  },
-  {
-    id: "creaks",
-    title: "Скрип дома",
-    src: null,
-    description: "Редкий скрип старых половиц и деревянных балок (Web Audio)",
-    icon: "creak",
-    procedural: true
-  },
-  {
-    id: "clockwork",
-    title: "Часы / механизм",
-    src: null,
-    description: "Мерное тиканье шестерён башни мага или ловушки (Web Audio)",
-    icon: "clock",
-    procedural: true
-  }
+  // Огонь и вода
+  { id: "campfire", group: "water", title: "Костёр", src: "audio/effects/campfire.normal.mp3", description: "Горение дров и треск углей", icon: "flame" },
+  { id: "fireplace", group: "water", title: "Камин", src: "audio/effects/fireplace.normal.ogg", description: "Уютный домашний камин в таверне или замке", icon: "hearth" },
+  { id: "river", group: "water", title: "Река рядом", src: "audio/effects/river.normal.mp3", description: "Близкое непрерывное течение", icon: "droplets" },
+  { id: "waterfall", group: "water", title: "Водопад", src: "audio/effects/waterfall.normal.mp3", description: "Мощный поток падающей воды", icon: "droplets" },
+  { id: "surf", group: "water", title: "Прибой", src: "audio/effects/surf.normal.mp3", description: "Морские волны на берегу", icon: "waves" },
+  { id: "underwater", group: "water", title: "Под водой", src: "audio/effects/underwater.normal.mp3", description: "Глубокое погружение и подводный мир", icon: "waves" },
+  // Дорога и места
+  { id: "library", group: "places", title: "Библиотека", src: "audio/effects/library.normal.mp3", description: "Тихий архив и шелест страниц книг", icon: "book" },
+  { id: "blacksmith", group: "places", title: "Кузница", src: "audio/effects/blacksmith.normal.mp3", description: "Молот и наковальня", icon: "hammer" },
+  { id: "cauldron", group: "places", title: "Кипящий котёл", src: "audio/effects/cauldron.normal.mp3", description: "Бурление и кипение воды в котле", icon: "cauldron" },
+  { id: "clock", group: "places", title: "Часы", src: "audio/effects/clock.normal.mp3", description: "Мерное тиканье механических часов", icon: "clock" },
+  { id: "voices", group: "places", title: "Голоса", src: "audio/effects/voices.normal.mp3", description: "Негромкий гомон людей в помещении", icon: "voices" },
+  { id: "boat", group: "places", title: "Вёсельная лодка", src: "audio/effects/boat.normal.mp3", description: "Плеск вёсел и движение лодки по воде", icon: "ship" },
+  { id: "wagon", group: "places", title: "Скрип телеги", src: "audio/effects/wagon.normal.mp3", description: "Старая деревянная повозка и скрипящие оси", icon: "caravan" },
+  { id: "hooves", group: "places", title: "Цокот копыт", src: "audio/effects/hooves.normal.mp3", description: "Лошадь шагает по каменной мостовой", icon: "hooves" },
+  { id: "gallop", group: "places", title: "Галоп", src: "audio/effects/gallop.normal.mp3", description: "Быстрый топот скачущих коней", icon: "hooves" },
+  { id: "boots", group: "places", title: "Шаги по камню", src: "audio/effects/boots.normal.mp3", description: "Отчётливые шаги сапог по камню", icon: "footprints" },
+  { id: "leafsteps", group: "places", title: "Шаги по листве", src: "audio/effects/leafsteps.normal.mp3", description: "Шорох шагов по лесной тропе", icon: "footprints" },
+  { id: "snowsteps", group: "places", title: "Шаги по снегу", src: "audio/effects/snowsteps.normal.mp3", description: "Хруст зимней тропы под ногами", icon: "footprints" },
+  // Природа и животные
+  { id: "foliage", group: "nature", title: "Шум листвы", src: "audio/effects/foliage.normal.mp3", description: "Шелест листьев и ветвей без птиц", icon: "leaf" },
+  { id: "birds", group: "nature", title: "Птицы", src: "audio/effects/birds.day.mp3", description: "Дневные птицы днём и редкие ночные крики ночью", icon: "birds" },
+  { id: "crickets", group: "nature", title: "Сверчки", src: "audio/effects/crickets.normal.mp3", description: "Непрерывный стрекот сверчков", icon: "crickets" },
+  { id: "frogs", group: "nature", title: "Лягушки", src: "audio/effects/frogs.normal.mp3", description: "Вечерние лягушки у болота или пруда", icon: "droplets" },
+  { id: "seagulls", group: "nature", title: "Чайки", src: "audio/effects/seagulls.normal.mp3", description: "Крики морских чаек над гаванью", icon: "birds" },
+  { id: "crows", group: "nature", title: "Вороны", src: "audio/effects/crows.normal.mp3", description: "Карканье ворон над полем боя или руинами", icon: "crow" },
+  { id: "owl", group: "nature", title: "Сова", src: "audio/effects/owl.normal.mp3", description: "Уханье ночной совы в темноте", icon: "birds" },
+  { id: "wolf", group: "nature", title: "Волки", src: "audio/effects/wolf.normal.mp3", description: "Далёкий волчий вой в ночном лесу", icon: "wolf" },
+  { id: "dogs", group: "nature", title: "Собаки вдали", src: "audio/effects/dogs.normal.mp3", description: "Отдалённый лай собак в деревне или у заставы", icon: "wolf" },
+  // Мистика и мрак
+  { id: "abyss", group: "mystic", title: "Глубины бездны", src: "audio/effects/abyss.normal.ogg", description: "Давящий подземный фон тёмных планов и руин", icon: "skull" },
+  { id: "ritual", group: "mystic", title: "Ритуал (чаша)", src: "audio/effects/ritual.normal.mp3", description: "Резонанс поющей чаши для алтаря и магии", icon: "sparkle" },
+  { id: "chimes", group: "mystic", title: "Колокольчики", src: "audio/effects/chimes.normal.mp3", description: "Перезвон ветряных колокольчиков у храма", icon: "bell" }
 ];
 
 export const MOODS = [
   { id: "calm", title: "Безмятежно", shortTitle: "Покой", description: "Мягкие струнные и тёплая мелодия." },
   { id: "mystery", title: "Таинственно", shortTitle: "Тайна", description: "Воздушная оркестровая неопределённость." },
   { id: "tense", title: "Тревожно", shortTitle: "Тревога", description: "Нарастающий пульс и тёмная драматичность." },
-  { id: "heroic", title: "Героически", shortTitle: "Подвиг", description: "Медь, струнные и широкий простор." }
+  { id: "heroic", title: "Героически", shortTitle: "Подвиг", description: "Медь, струнные и широкий простор." },
+  { id: "tragic", title: "Трагически", shortTitle: "Печаль", description: "Тихие минорные темы для утрат, руин и прощаний." }
 ];
 
 export const INTENSITIES = [
@@ -905,42 +1023,6 @@ export const INTENSITIES = [
   { level: 1, title: "Путь", detail: "Движение" },
   { level: 2, title: "Опасность", detail: "Нарастание" },
   { level: 3, title: "Бой", detail: "Боевая музыка" }
-];
-
-export const SFX_CATEGORIES = [
-  { id: "combat", title: "Бой" },
-  { id: "magic", title: "Магия" },
-  { id: "world", title: "Мир и ловушки" },
-  { id: "drama", title: "Акценты и твари" }
-];
-
-export const SFX_PADS = [
-  // Бой
-  { id: "sword", title: "Лязг мечей", category: "combat", hotkey: "1", icon: "swords", desc: "Удар клинка о клинок (вариативный)" },
-  { id: "arrow", title: "Свист стрелы", category: "combat", hotkey: "2", icon: "arrow", desc: "Тетива, полёт и попадание в цель" },
-  { id: "impact", title: "Тяжёлый удар", category: "combat", hotkey: "3", icon: "impact", desc: "Глухой критический удар или падение" },
-  { id: "horn", title: "Боевой рог", category: "combat", hotkey: "4", icon: "horn", desc: "Далёкий сигнал тревоги или атаки" },
-  // Магия
-  { id: "fireball", title: "Огненный шар", category: "magic", hotkey: "5", icon: "flame", desc: "Вспышка пламени и ударная волна" },
-  { id: "ice", title: "Ледяной треск", category: "magic", hotkey: "6", icon: "snowflake", desc: "Хруст мороза и осколки льда" },
-  { id: "darkWhisper", title: "Тёмная магия", category: "magic", hotkey: "7", icon: "ghost", desc: "Некромантия и шёпот из тени" },
-  { id: "heal", title: "Исцеление", category: "magic", hotkey: null, icon: "sparkle", desc: "Светлый гармонический перезвон" },
-  { id: "teleport", title: "Телепорт", category: "magic", hotkey: null, icon: "portal", desc: "Пространственный хлопок и вихрь" },
-  // Мир и ловушки
-  { id: "door", title: "Скрип двери", category: "world", hotkey: "8", icon: "door", desc: "Тяжёлая деревянная дверь на петлях" },
-  { id: "trap", title: "Щелчок ловушки", category: "world", hotkey: null, icon: "trap", desc: "Спусковой механизм и пружина" },
-  { id: "collapse", title: "Обвал камней", category: "world", hotkey: null, icon: "rocks", desc: "Грохот осыпающейся кладки" },
-  { id: "coins", title: "Звон монет", category: "world", hotkey: null, icon: "coins", desc: "Горсть золотых в кошеле" },
-  { id: "knock", title: "Стук в дверь", category: "world", hotkey: null, icon: "knock", desc: "Три глухих удара в дубовую дверь" },
-  { id: "twig", title: "Хруст ветки", category: "world", hotkey: null, icon: "twig", desc: "Резкий треск ветки под сапогом в темноте" },
-  { id: "glasses", title: "Звон бокалов", category: "world", hotkey: null, icon: "glasses", desc: "Тост в таверне или на пиру" },
-  // Акценты и существа
-  { id: "thunder", title: "Удар грома", category: "drama", hotkey: "9", icon: "storm", desc: "Внезапная молния и раскат" },
-  { id: "bell", title: "Колокол", category: "drama", hotkey: null, icon: "bell", desc: "Глубокий храмовый или набатный удар" },
-  { id: "roar", title: "Рык зверя", category: "drama", hotkey: null, icon: "skull", desc: "Низкий утробный рёв монстра" },
-  { id: "wolf", title: "Волчий вой", category: "drama", hotkey: null, icon: "wolf", desc: "Протяжный далёкий вой в ночном лесу" },
-  { id: "crow", title: "Крик ворона", category: "drama", hotkey: null, icon: "crow", desc: "Два хриплых карканья над руинами" },
-  { id: "hush", title: "Тишина в зале!", category: "drama", hotkey: null, icon: "mute", desc: "Резко приглушает всю сцену на 3.5 сек для важной фразы мастера" }
 ];
 
 export const DEFAULT_SCENE = {
@@ -992,8 +1074,8 @@ export const BUILTIN_PRESETS = [
     musicEnabled: true,
     bardEnabled: false,
     ambienceEnabled: true,
-    weather: ["rain"],
-    effects: ["hearth"],
+    weather: ["rainWindow"],
+    effects: ["campfire"],
     trackVolumes: {}
   },
   {
@@ -1044,24 +1126,41 @@ export const BUILTIN_PRESETS = [
     bardEnabled: false,
     ambienceEnabled: true,
     weather: [],
-    effects: ["cryptDrone"],
+    effects: [],
     trackVolumes: {}
   },
   {
-    id: "dungeon-combat",
-    name: "Бой в катакомбах",
+    id: "pirate-harbor",
+    name: "Пиратский порт",
     campaign: "Заготовки",
-    location: "dungeon",
-    mood: "tense",
-    intensity: 3,
-    timeOfDay: "night",
-    indoor: true,
+    location: "port",
+    mood: "calm",
+    intensity: 1,
+    timeOfDay: "day",
+    indoor: false,
     nightAuto: false,
     musicEnabled: true,
     bardEnabled: false,
     ambienceEnabled: true,
     weather: [],
-    effects: ["cryptDrone", "whispers"],
+    effects: ["seagulls", "voices"],
+    trackVolumes: {}
+  },
+  {
+    id: "winter-hunt",
+    name: "Зимний перевал",
+    campaign: "Заготовки",
+    location: "winter",
+    mood: "tense",
+    intensity: 1,
+    timeOfDay: "night",
+    indoor: false,
+    nightAuto: false,
+    musicEnabled: true,
+    bardEnabled: false,
+    ambienceEnabled: true,
+    weather: ["blizzard"],
+    effects: ["snowsteps", "wolf"],
     trackVolumes: {}
   },
   {
@@ -1089,7 +1188,6 @@ export const DEFAULT_VOLUMES = {
   ambience: 0.55,
   weather: 0.48,
   effects: 0.52,
-  sfx: 0.78,
   master: 0.82
 };
 
@@ -1119,8 +1217,8 @@ export function resolveAmbiencePath(basePath, id, scene) {
 
 export function getAtmosphereMultiplier(scene, kind, id) {
   if (kind !== "ambience" && kind !== "effect") return 1;
-  const moodScale = { calm: 1, mystery: 0.92, tense: 0.82, heroic: 0.96 }[scene.mood] ?? 1;
-  if (scene.timeOfDay === "day" || id === "crickets" || id === "birds" || id === "whispers" || id === "cryptDrone") {
+  const moodScale = { calm: 1, mystery: 0.92, tense: 0.82, heroic: 0.96, tragic: 0.88 }[scene.mood] ?? 1;
+  if (scene.timeOfDay === "day" || id === "crickets" || id === "birds" || id === "owl" || id === "wolf" || id === "frogs" || id === "abyss") {
     return moodScale;
   }
   return moodScale * (kind === "ambience" ? 0.62 : 0.84);

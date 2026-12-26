@@ -6,6 +6,7 @@ const root = process.cwd();
 const androidAssets = path.join(root, "android-app", "app", "src", "main", "assets");
 const mipmapDir = path.join(root, "android-app", "app", "src", "main", "res", "mipmap-xxhdpi");
 
+fs.rmSync(androidAssets, { recursive: true, force: true });
 fs.mkdirSync(androidAssets, { recursive: true });
 fs.mkdirSync(mipmapDir, { recursive: true });
 
