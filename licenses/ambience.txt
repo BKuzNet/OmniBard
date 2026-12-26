@@ -224,3 +224,22 @@ https://freesound.org/people/Oneirophile/sounds/185071/
 Изменения OmniBard: выбор фрагментов, фильтрация, изменение громкости,
 стереопанорамирование, зацикливание и смешивание с редкими записями лягушек и птиц.
 Указание авторства сохранено; лицензия не подразумевает поддержку OmniBard авторами.
+
+ДОПОЛНИТЕЛЬНЫЕ ПОЛЕВЫЕ ЗАПИСИ (ВЕРСИЯ 2.3)
+------------------------------------------
+Следующие 13 реальных полевых записей добавлены из открытого каталога Moodist
+(https://github.com/remvze/moodist, MIT License; сами аудиозаписи распространяются
+под CC0 1.0 Public Domain и Pixabay Content License):
+- Дождь за окном (rain-window.normal.mp3)
+- Вьюга / метель (blizzard.normal.mp3)
+- Парусный корабль в море (sailboat.normal.mp3)
+- Каменный зал / своды склепа (crypt-hall.normal.mp3)
+- Кипящий котёл (cauldron.normal.mp3)
+- Механические часы (clock.normal.mp3)
+- Чайки (seagulls.normal.mp3)
+- Вороны (crows.normal.mp3)
+- Волки (wolf.normal.mp3)
+- Сова (owl.normal.mp3)
+- Галоп коней (gallop.normal.mp3)
+- Шаги по снегу (snowsteps.normal.mp3)
+- Водопад (waterfall.normal.mp3)

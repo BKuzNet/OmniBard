@@ -17,8 +17,8 @@ export function loadAppState() {
     transition: 1.6,
     batterySaver: false,
     customMeta: {
-      music: [],   // [{ id, title, composer, duration }]
-      sfx: {}      // { [padId]: { name, custom: true, title?, category? } }
+      music: [], // [{ id, title, composer, duration }]
+      bard: []   // [{ id, title, composer, duration }]
     }
   };
   try {
@@ -47,7 +47,7 @@ export function loadAppState() {
       batterySaver: parsed.batterySaver === true,
       customMeta: {
         music: Array.isArray(parsed.customMeta?.music) ? parsed.customMeta.music : [],
-        sfx: parsed.customMeta?.sfx && typeof parsed.customMeta.sfx === "object" ? parsed.customMeta.sfx : {}
+        bard: Array.isArray(parsed.customMeta?.bard) ? parsed.customMeta.bard : []
       }
     };
   } catch {

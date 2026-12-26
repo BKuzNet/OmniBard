@@ -805,70 +805,65 @@ export const LOCATIONS = [
     id: "castle",
     title: "Замок и тронный зал",
     shortTitle: "Замок",
-    description: "Каменные своды крепости, очаг и тяжёлые дубовые двери.",
+    description: "Каменные своды крепости, тихий очаг и редкий скрип дубовых дверей.",
     artwork: "scenes/castle.jpg",
     ambience: "audio/ambience/tavern.tense.normal.mp3",
-    ambienceTitle: "Тихий очаг, гулкий камень и редкий скрип дверей",
+    ambienceTitle: "Тихий очаг, дерево и редкий скрип дверей без голосов",
     outdoor: false,
     natureNight: false,
     hasTense: false,
-    companionDsp: "hearth",
     icon: "castle"
   },
   {
     id: "ship",
     title: "Корабль в море",
     shortTitle: "Корабль",
-    description: "Океанский прибой, скрип деревянного корпуса и такелаж.",
+    description: "Парусник в открытом море, волны за бортом и скрип такелажа.",
     artwork: "scenes/ship.jpg",
-    ambience: "audio/effects/surf.normal.mp3",
-    ambienceTitle: "Волны за бортом и скрип дубовых балок",
+    ambience: "audio/ambience/sailboat.normal.mp3",
+    ambienceTitle: "Парусник на волнах, ветер в снастях и деревянный корпус",
     outdoor: true,
     natureNight: false,
     hasTense: false,
-    companionDsp: "creaks",
     icon: "ship"
   },
   {
     id: "winter",
     title: "Зимние горы",
     shortTitle: "Зима",
-    description: "Заснеженный перевал, ледяная позёмка и горный ветер.",
+    description: "Заснеженный перевал, ледяная позёмка и завывание горной вьюги.",
     artwork: "scenes/winter.jpg",
-    ambience: "audio/weather/wind.normal.mp3",
+    ambience: "audio/weather/blizzard.normal.mp3",
     ambienceTitle: "Холодное завывание ветра и морозная вьюга",
     outdoor: true,
     natureNight: false,
     hasTense: false,
-    companionDsp: "blizzard",
     icon: "mountain"
   },
   {
     id: "crypt",
     title: "Склеп и руины",
     shortTitle: "Склеп",
-    description: "Проклятые катакомбы, давящая тишина и шёпот древних стен.",
+    description: "Древние каменные своды, гулкая пустота и тишина катакомб.",
     artwork: "scenes/crypt.jpg",
-    ambience: "audio/ambience/dungeon.normal.mp3",
-    ambienceTitle: "Каменная пустота, глубокий гул и редкие капли",
+    ambience: "audio/ambience/crypt-hall.normal.mp3",
+    ambienceTitle: "Глубокое эхо каменного зала и древних сводов",
     outdoor: false,
     natureNight: false,
     hasTense: false,
-    companionDsp: "cryptDrone",
     icon: "crypt"
   },
   {
     id: "battlefield",
     title: "Поле боя и осада",
     shortTitle: "Поле боя",
-    description: "Дым пожарищ, далёкий лязг оружия и глухие удары осады.",
+    description: "Тлеющие костры и пожарища после битвы на закате.",
     artwork: "scenes/battlefield.jpg",
     ambience: "audio/effects/campfire.normal.mp3",
-    ambienceTitle: "Тлеющие костры, далёкий лязг и грохот осады",
+    ambienceTitle: "Тлеющий огонь пожарища (дополните воронами, ветром или грозой)",
     outdoor: true,
     natureNight: false,
     hasTense: false,
-    companionDsp: "battleAmbience",
     icon: "swords"
   },
   {
@@ -878,7 +873,7 @@ export const LOCATIONS = [
     description: "Сухой ветер в песчаных арках, караванные фонари и восточные мотивы.",
     artwork: "scenes/desert.jpg",
     ambience: "audio/weather/wind.normal.mp3",
-    ambienceTitle: "Сухой пустынный ветер и тишина дюн",
+    ambienceTitle: "Сухой пустынный ветер и простор дюн",
     outdoor: true,
     natureNight: false,
     hasTense: false,
@@ -888,24 +883,23 @@ export const LOCATIONS = [
     id: "port",
     title: "Пиратский порт",
     shortTitle: "Порт",
-    description: "Прибой у деревянных причалов, скрип канатов и шум гавани.",
+    description: "Волны гавани у деревянных причалов и покачивающиеся корабли.",
     artwork: "scenes/port.jpg",
-    ambience: "audio/effects/surf.normal.mp3",
-    ambienceTitle: "Волны гавани и скрип деревянных пристаней",
+    ambience: "audio/ambience/sailboat.normal.mp3",
+    ambienceTitle: "Волны гавани и деревянные суда у причала",
     outdoor: true,
     natureNight: false,
     hasTense: false,
-    companionDsp: "creaks",
     icon: "anchor"
   },
   {
     id: "ballroom",
     title: "Бал во дворце",
     shortTitle: "Дворец",
-    description: "Светские разговоры под хрустальными люстрами и торжественная музыка.",
+    description: "Светские разговоры под хрустальными люстрами и придворная музыка.",
     artwork: "scenes/ballroom.jpg",
     ambience: "audio/effects/voices.normal.mp3",
-    ambienceTitle: "Приглушённый гул светского зала и придворная музыка",
+    ambienceTitle: "Негромкий гул светского зала",
     outdoor: false,
     natureNight: false,
     hasTense: false,
@@ -918,33 +912,36 @@ export const WEATHER_LAYERS = [
     id: "rain",
     title: "Дождь",
     src: "audio/weather/rain.normal.mp3",
-    description: "Капли и всплески по лужам и деревянному настилу",
-    icon: "rain",
-    procedural: false
+    description: "Уличный дождь по лужам и деревянному настилу",
+    icon: "rain"
+  },
+  {
+    id: "rainWindow",
+    title: "Дождь за окном",
+    src: "audio/weather/rain-window.normal.mp3",
+    description: "Уютный дождь по стеклу и крыше помещения",
+    icon: "rain"
   },
   {
     id: "storm",
     title: "Гроза",
     src: "audio/weather/storm.normal.mp3",
     description: "Громкие удары и долгие раскаты грома без дождя",
-    icon: "storm",
-    procedural: false
+    icon: "storm"
   },
   {
     id: "wind",
     title: "Ветер",
     src: "audio/weather/wind.normal.mp3",
     description: "Сильное завывание ветра без посторонних звуков",
-    icon: "wind",
-    procedural: false
+    icon: "wind"
   },
   {
     id: "blizzard",
-    title: "Метель",
-    src: null,
-    description: "Морозная вьюга и ледяная позёмка (генератор Web Audio)",
-    icon: "snowflake",
-    procedural: true
+    title: "Вьюга",
+    src: "audio/weather/blizzard.normal.mp3",
+    description: "Завывающая зимняя метель и снежный ветер",
+    icon: "snowflake"
   }
 ];
 
@@ -954,144 +951,140 @@ export const ENV_LAYERS = [
     title: "Костёр",
     src: "audio/effects/campfire.normal.mp3",
     description: "Горение дров и треск углей",
-    icon: "flame",
-    procedural: false
-  },
-  {
-    id: "hearth",
-    title: "Камин",
-    src: null,
-    description: "Мягкое тепло очага и редкий треск поленьев (Web Audio)",
-    icon: "hearth",
-    procedural: true
+    icon: "flame"
   },
   {
     id: "river",
     title: "Река рядом",
     src: "audio/effects/river.normal.mp3",
     description: "Близкое непрерывное течение",
-    icon: "droplets",
-    procedural: false
+    icon: "droplets"
+  },
+  {
+    id: "waterfall",
+    title: "Водопад",
+    src: "audio/effects/waterfall.normal.mp3",
+    description: "Мощный поток падающей воды",
+    icon: "droplets"
   },
   {
     id: "surf",
     title: "Прибой",
     src: "audio/effects/surf.normal.mp3",
     description: "Морские волны на берегу",
-    icon: "waves",
-    procedural: false
+    icon: "waves"
   },
   {
     id: "foliage",
     title: "Шум листвы",
     src: "audio/effects/foliage.normal.mp3",
     description: "Шелест листьев и ветвей без птиц",
-    icon: "leaf",
-    procedural: false
+    icon: "leaf"
   },
   {
     id: "blacksmith",
     title: "Кузница",
     src: "audio/effects/blacksmith.normal.mp3",
     description: "Молот и наковальня",
-    icon: "hammer",
-    procedural: false
+    icon: "hammer"
+  },
+  {
+    id: "cauldron",
+    title: "Кипящий котёл",
+    src: "audio/effects/cauldron.normal.mp3",
+    description: "Бурление и кипение воды в котле",
+    icon: "cauldron"
+  },
+  {
+    id: "clock",
+    title: "Часы",
+    src: "audio/effects/clock.normal.mp3",
+    description: "Мерное тиканье механических часов",
+    icon: "clock"
   },
   {
     id: "wagon",
     title: "Скрип телеги",
     src: "audio/effects/wagon.normal.mp3",
     description: "Старая деревянная повозка и скрипящие оси",
-    icon: "caravan",
-    procedural: false
+    icon: "caravan"
   },
   {
     id: "hooves",
     title: "Цокот копыт",
     src: "audio/effects/hooves.normal.mp3",
     description: "Лошадь шагает по каменной мостовой",
-    icon: "hooves",
-    procedural: false
+    icon: "hooves"
+  },
+  {
+    id: "gallop",
+    title: "Галоп",
+    src: "audio/effects/gallop.normal.mp3",
+    description: "Быстрый топот скачущих коней",
+    icon: "hooves"
   },
   {
     id: "boots",
-    title: "Шаги сапог",
+    title: "Шаги по камню",
     src: "audio/effects/boots.normal.mp3",
-    description: "Отчётливые шаги по камню",
-    icon: "footprints",
-    procedural: false
+    description: "Отчётливые шаги сапог по камню",
+    icon: "footprints"
+  },
+  {
+    id: "snowsteps",
+    title: "Шаги по снегу",
+    src: "audio/effects/snowsteps.normal.mp3",
+    description: "Хруст зимней тропы под ногами",
+    icon: "footprints"
   },
   {
     id: "voices",
     title: "Голоса",
     src: "audio/effects/voices.normal.mp3",
     description: "Негромкий гомон людей в помещении",
-    icon: "voices",
-    procedural: false
+    icon: "voices"
   },
   {
     id: "crickets",
     title: "Сверчки",
     src: "audio/effects/crickets.normal.mp3",
     description: "Непрерывный стрекот сверчков",
-    icon: "crickets",
-    procedural: false
+    icon: "crickets"
   },
   {
     id: "birds",
     title: "Птицы",
     src: "audio/effects/birds.day.mp3",
     description: "Дневные птицы днём и редкие ночные крики ночью",
-    icon: "birds",
-    procedural: false
+    icon: "birds"
   },
   {
-    id: "whispers",
-    title: "Шёпоты тьмы",
-    src: null,
-    description: "Тревожные потусторонние шёпоты для склепов и руин (Web Audio)",
-    icon: "ghost",
-    procedural: true
+    id: "seagulls",
+    title: "Чайки",
+    src: "audio/effects/seagulls.normal.mp3",
+    description: "Крики морских чаек над гаванью",
+    icon: "birds"
   },
   {
-    id: "cryptDrone",
-    title: "Гул склепа",
-    src: null,
-    description: "Глубокий давящий резонанс древних катакомб (Web Audio)",
-    icon: "skull",
-    procedural: true
+    id: "crows",
+    title: "Вороны",
+    src: "audio/effects/crows.normal.mp3",
+    description: "Карканье ворон над полем боя или руинами",
+    icon: "crow"
   },
   {
-    id: "torch",
-    title: "Факел",
-    src: null,
-    description: "Близкое шипение и треск смоляного факела (Web Audio)",
-    icon: "torch",
-    procedural: true
+    id: "owl",
+    title: "Сова",
+    src: "audio/effects/owl.normal.mp3",
+    description: "Уханье ночной совы в темноте",
+    icon: "birds"
   },
   {
-    id: "cauldron",
-    title: "Кипящий котёл",
-    src: null,
-    description: "Алхимическое варево и пузыри в котле (Web Audio)",
-    icon: "cauldron",
-    procedural: true
-  },
-  {
-    id: "creaks",
-    title: "Скрип дома",
-    src: null,
-    description: "Редкий скрип старых половиц и деревянных балок (Web Audio)",
-    icon: "creak",
-    procedural: true
-  },
-  {
-    id: "clockwork",
-    title: "Часы / механизм",
-    src: null,
-    description: "Мерное тиканье шестерён башни мага или ловушки (Web Audio)",
-    icon: "clock",
-    procedural: true
+    id: "wolf",
+    title: "Волки",
+    src: "audio/effects/wolf.normal.mp3",
+    description: "Далёкий волчий вой в ночном лесу",
+    icon: "wolf"
   }
 ];
 
@@ -1108,43 +1101,6 @@ export const INTENSITIES = [
   { level: 1, title: "Путь", detail: "Движение" },
   { level: 2, title: "Опасность", detail: "Нарастание" },
   { level: 3, title: "Бой", detail: "Боевая музыка" }
-];
-
-export const SFX_CATEGORIES = [
-  { id: "combat", title: "Бой" },
-  { id: "magic", title: "Магия" },
-  { id: "world", title: "Мир и ловушки" },
-  { id: "drama", title: "Акценты и твари" }
-];
-
-export const SFX_PADS = [
-  // Бой
-  { id: "sword", title: "Лязг мечей", category: "combat", hotkey: "1", icon: "swords", desc: "Удар клинка о клинок (3 реальных сэмпла CC0)", samples: ["audio/sfx/sword-1.ogg", "audio/sfx/sword-2.ogg", "audio/sfx/sword-3.ogg"] },
-  { id: "arrow", title: "Свист стрелы", category: "combat", hotkey: "2", icon: "arrow", desc: "Тетива, полёт и попадание в цель" },
-  { id: "impact", title: "Тяжёлый удар", category: "combat", hotkey: "3", icon: "impact", desc: "Глухой критический удар (3 реальных сэмпла CC0)", samples: ["audio/sfx/impact-1.ogg", "audio/sfx/impact-2.ogg", "audio/sfx/impact-3.ogg"] },
-  { id: "horn", title: "Боевой рог", category: "combat", hotkey: "4", icon: "horn", desc: "Далёкий сигнал тревоги или атаки" },
-  // Магия
-  { id: "fireball", title: "Огненный шар", category: "magic", hotkey: "5", icon: "flame", desc: "Вспышка пламени и ударная волна" },
-  { id: "ice", title: "Ледяной треск", category: "magic", hotkey: "6", icon: "snowflake", desc: "Хруст и осколки льда (реальные сэмплы CC0)", samples: ["audio/sfx/ice-1.ogg", "audio/sfx/ice-2.ogg"] },
-  { id: "darkWhisper", title: "Тёмная магия", category: "magic", hotkey: "7", icon: "ghost", desc: "Некромантия и шёпот из тени" },
-  { id: "heal", title: "Исцеление", category: "magic", hotkey: null, icon: "sparkle", desc: "Светлый гармонический перезвон" },
-  { id: "teleport", title: "Телепорт", category: "magic", hotkey: null, icon: "portal", desc: "Пространственный хлопок и вихрь" },
-  { id: "book", title: "Книга / свиток", category: "magic", hotkey: null, icon: "book", desc: "Открытие гримуара и шелест страниц (CC0)", samples: ["audio/sfx/book-1.ogg", "audio/sfx/book-2.ogg"] },
-  // Мир и ловушки
-  { id: "door", title: "Скрип двери", category: "world", hotkey: "8", icon: "door", desc: "Тяжёлая деревянная дверь (3 реальных сэмпла CC0)", samples: ["audio/sfx/door-1.ogg", "audio/sfx/door-2.ogg", "audio/sfx/door-3.ogg"] },
-  { id: "trap", title: "Щелчок ловушки", category: "world", hotkey: null, icon: "trap", desc: "Спусковой механизм замка/ловушки (CC0)", samples: ["audio/sfx/trap-1.ogg", "audio/sfx/trap-2.ogg"] },
-  { id: "collapse", title: "Обвал камней", category: "world", hotkey: null, icon: "rocks", desc: "Удар породы и камней (CC0)", samples: ["audio/sfx/collapse-1.ogg", "audio/sfx/collapse-2.ogg"] },
-  { id: "coins", title: "Звон монет", category: "world", hotkey: null, icon: "coins", desc: "Горсть золотых в кошеле (CC0)", samples: ["audio/sfx/coins-1.ogg", "audio/sfx/coins-2.ogg"] },
-  { id: "knock", title: "Стук в дверь", category: "world", hotkey: null, icon: "knock", desc: "Глухой удар в дубовую дверь (CC0)", samples: ["audio/sfx/knock-1.ogg", "audio/sfx/knock-2.ogg"] },
-  { id: "twig", title: "Хруст ветки", category: "world", hotkey: null, icon: "twig", desc: "Резкий треск дерева в темноте (CC0)", samples: ["audio/sfx/twig-1.ogg", "audio/sfx/twig-2.ogg"] },
-  { id: "glasses", title: "Звон бокалов", category: "world", hotkey: null, icon: "glasses", desc: "Тост в таверне или на балу (CC0)", samples: ["audio/sfx/glasses-1.ogg", "audio/sfx/glasses-2.ogg"] },
-  // Акценты и существа
-  { id: "thunder", title: "Удар грома", category: "drama", hotkey: "9", icon: "storm", desc: "Внезапная молния и раскат" },
-  { id: "bell", title: "Колокол", category: "drama", hotkey: null, icon: "bell", desc: "Глубокий храмовый или набатный удар (CC0)", samples: ["audio/sfx/bell-1.ogg", "audio/sfx/bell-2.ogg"] },
-  { id: "roar", title: "Рык зверя", category: "drama", hotkey: null, icon: "skull", desc: "Низкий утробный рёв монстра" },
-  { id: "wolf", title: "Волчий вой", category: "drama", hotkey: null, icon: "wolf", desc: "Протяжный далёкий вой в ночном лесу" },
-  { id: "crow", title: "Крик ворона", category: "drama", hotkey: null, icon: "crow", desc: "Два хриплых карканья над руинами" },
-  { id: "hush", title: "Тишина в зале!", category: "drama", hotkey: null, icon: "mute", desc: "Резко приглушает всю сцену на 3.5 сек для важной фразы мастера" }
 ];
 
 export const DEFAULT_SCENE = {
@@ -1196,8 +1152,8 @@ export const BUILTIN_PRESETS = [
     musicEnabled: true,
     bardEnabled: false,
     ambienceEnabled: true,
-    weather: ["rain"],
-    effects: ["hearth"],
+    weather: ["rainWindow"],
+    effects: ["campfire"],
     trackVolumes: {}
   },
   {
@@ -1248,24 +1204,41 @@ export const BUILTIN_PRESETS = [
     bardEnabled: false,
     ambienceEnabled: true,
     weather: [],
-    effects: ["cryptDrone"],
+    effects: [],
     trackVolumes: {}
   },
   {
-    id: "dungeon-combat",
-    name: "Бой в катакомбах",
+    id: "pirate-harbor",
+    name: "Пиратский порт",
     campaign: "Заготовки",
-    location: "dungeon",
-    mood: "tense",
-    intensity: 3,
-    timeOfDay: "night",
-    indoor: true,
+    location: "port",
+    mood: "calm",
+    intensity: 1,
+    timeOfDay: "day",
+    indoor: false,
     nightAuto: false,
     musicEnabled: true,
     bardEnabled: false,
     ambienceEnabled: true,
     weather: [],
-    effects: ["cryptDrone", "whispers"],
+    effects: ["seagulls", "voices"],
+    trackVolumes: {}
+  },
+  {
+    id: "winter-hunt",
+    name: "Зимний перевал",
+    campaign: "Заготовки",
+    location: "winter",
+    mood: "tense",
+    intensity: 1,
+    timeOfDay: "night",
+    indoor: false,
+    nightAuto: false,
+    musicEnabled: true,
+    bardEnabled: false,
+    ambienceEnabled: true,
+    weather: ["blizzard"],
+    effects: ["snowsteps", "wolf"],
     trackVolumes: {}
   },
   {
@@ -1293,7 +1266,6 @@ export const DEFAULT_VOLUMES = {
   ambience: 0.55,
   weather: 0.48,
   effects: 0.52,
-  sfx: 0.78,
   master: 0.82
 };
 
@@ -1324,7 +1296,7 @@ export function resolveAmbiencePath(basePath, id, scene) {
 export function getAtmosphereMultiplier(scene, kind, id) {
   if (kind !== "ambience" && kind !== "effect") return 1;
   const moodScale = { calm: 1, mystery: 0.92, tense: 0.82, heroic: 0.96, tragic: 0.88 }[scene.mood] ?? 1;
-  if (scene.timeOfDay === "day" || id === "crickets" || id === "birds" || id === "whispers" || id === "cryptDrone") {
+  if (scene.timeOfDay === "day" || id === "crickets" || id === "birds" || id === "owl" || id === "wolf") {
     return moodScale;
   }
   return moodScale * (kind === "ambience" ? 0.62 : 0.84);

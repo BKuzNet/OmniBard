@@ -7,7 +7,6 @@ const order = [
   "src/catalog.js",
   "src/icons.js",
   "src/storage.js",
-  "src/sfx-synth.js",
   "src/audio-engine.js",
   "src/visualizer.js",
   "src/app.js"
@@ -40,7 +39,7 @@ const html = `<!DOCTYPE html>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#141a19">
-  <title>OmniBard 2.0 - пульт мастера НРИ</title>
+  <title>OmniBard - музыка для настольных историй</title>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/png" href="icons/icon-192.png">
   <link rel="stylesheet" href="assets/fonts.css">

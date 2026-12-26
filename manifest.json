@@ -1,7 +1,7 @@
 {
-  "name": "OmniBard 2.0 - пульт мастера НРИ",
+  "name": "OmniBard - музыка для настольных историй",
   "short_name": "OmniBard",
-  "description": "Автономный микшер музыки, атмосфер и саундборд для настольных ролевых игр",
+  "description": "Автономный микшер музыки, барда и атмосфер для настольных историй",
   "start_url": "./OmniBard.html",
   "display": "standalone",
   "orientation": "any",

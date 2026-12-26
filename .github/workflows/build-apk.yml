@@ -64,10 +64,10 @@ jobs:
             echo "prerelease=false" >> "$GITHUB_OUTPUT"
             echo "title=OmniBard 2.1 (Android APK)" >> "$GITHUB_OUTPUT"
           else
-            echo "tag=v2.2-beta" >> "$GITHUB_OUTPUT"
-            echo "apk=OmniBard-2.2-beta.apk" >> "$GITHUB_OUTPUT"
+            echo "tag=v2.3-beta" >> "$GITHUB_OUTPUT"
+            echo "apk=OmniBard-2.3-beta.apk" >> "$GITHUB_OUTPUT"
             echo "prerelease=true" >> "$GITHUB_OUTPUT"
-            echo "title=OmniBard 2.2 Beta (ветка feature/audio-pack-v2.2)" >> "$GITHUB_OUTPUT"
+            echo "title=OmniBard 2.3 Beta (только реальные записи, без SFX и синтеза)" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Prepare APK file

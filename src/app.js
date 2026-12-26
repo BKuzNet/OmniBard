@@ -1,4 +1,4 @@
-﻿// OmniBard 2.0 - Главный UI-контроллер пульта мастера НРИ
+﻿// OmniBard 2.3 - Чистый UI для Android и ПК (только реальные аудиозаписи, без SFX и синтеза)
 
 import { AudioEngine } from "./audio-engine.js";
 import {
@@ -8,8 +8,6 @@ import {
   INTENSITIES,
   LOCATIONS,
   MOODS,
-  SFX_CATEGORIES,
-  SFX_PADS,
   WEATHER_LAYERS,
   formatSceneSubtitle,
   getLocation,
@@ -51,8 +49,9 @@ export class OmniBardApp {
     this.preCombatScene = null;
     this.lastMaster = this.state.volumes.master || 0.82;
     this.activeCampaign = "Все";
-    this.mobileTab = "center"; // left | center | right
-    this.modal = null; // null | { type: "save" | "edit" | "tracks" | "hotkeys" | "sfxCustom", data? }
+    this.mobileTab = "scene"; // scene | presets | sound
+    this.modal = null; // null | { type: "save" | "edit" | "tracks" | "hotkeys", data? }
+    this.uploadTarget = "music"; // "music" | "bard"
     this.toastText = "";
     this.toastTimer = null;
     this.visualizer = null;
@@ -73,33 +72,13 @@ export class OmniBardApp {
   }
 
   async restoreCustomMedia() {
-    // Восстанавливаем загруженные пользовательские треки и SFX из IndexedDB
     for (const meta of this.state.customMeta.music || []) {
       const blob = await loadMediaBlob(`music:${meta.id}`);
-      if (blob) {
-        this.engine.registerCustomMusic(meta, URL.createObjectURL(blob));
-      }
+      if (blob) this.engine.registerCustomMusic(meta, URL.createObjectURL(blob));
     }
-    const sfxMeta = this.state.customMeta.sfx || {};
-    for (const padId of Object.keys(sfxMeta)) {
-      const blob = await loadMediaBlob(`sfx:${padId}`);
-      if (blob) {
-        this._pendingCustomSfx = this._pendingCustomSfx || {};
-        this._pendingCustomSfx[padId] = blob;
-      }
-    }
-  }
-
-  async hydratePendingSfx() {
-    if (!this._pendingCustomSfx) return;
-    const entries = Object.entries(this._pendingCustomSfx);
-    this._pendingCustomSfx = null;
-    for (const [padId, blob] of entries) {
-      try {
-        await this.engine.loadCustomSfxBlob(padId, blob);
-      } catch {
-        // ignore decode error
-      }
+    for (const meta of this.state.customMeta.bard || []) {
+      const blob = await loadMediaBlob(`bard:${meta.id}`);
+      if (blob) this.engine.registerCustomBard(meta, URL.createObjectURL(blob));
     }
   }
 
@@ -148,7 +127,6 @@ export class OmniBardApp {
     }
     try {
       await this.engine.start();
-      await this.hydratePendingSfx();
       this.playing = true;
       this.syncDynamicUI();
     } catch {
@@ -190,7 +168,7 @@ export class OmniBardApp {
         selectedTrackId: null
       });
       this.engine.setScene(this.state.scene);
-      this.showToast("Режим боя! Тревожная локация и боевая музыка");
+      this.showToast("Режим боя: тревожная локация и боевая музыка");
     } else {
       this.combatActive = false;
       if (this.preCombatScene) {
@@ -200,7 +178,7 @@ export class OmniBardApp {
         this.state.scene = normalizeScene({ ...this.state.scene, mood: "calm", intensity: 1 });
       }
       this.engine.setScene(this.state.scene);
-      this.showToast("Бой окончен - возврат к предыдущей сцене");
+      this.showToast("Бой окончен - возврат к прежней сцене");
     }
     this.persist();
     this.syncDynamicUI();
@@ -214,7 +192,6 @@ export class OmniBardApp {
       indoor: !loc.outdoor,
       selectedTrackId: null
     };
-    // Если ночь и переходим в закрытую локацию с включённым nightAuto - убираем уличных сверчков и сов
     if (this.state.scene.nightAuto && !loc.natureNight) {
       next.effects = this.state.scene.effects.filter((e) => e !== "crickets" && e !== "birds");
       next.nightAuto = false;
@@ -245,34 +222,9 @@ export class OmniBardApp {
   toggleIndoor() {
     const nextIndoor = !this.state.scene.indoor;
     this.updateScene({ indoor: nextIndoor });
-    if (this.engine.directMode && nextIndoor) {
-      this.showToast("В помещении: погода приглушена (для EQ-фильтра запустите .bat)");
-    } else {
-      this.showToast(nextIndoor ? "Акустика: в помещении (погода за стенами)" : "Акустика: на открытом воздухе");
-    }
+    this.showToast(nextIndoor ? "В помещении: уличная погода приглушена" : "На открытом воздухе");
   }
 
-  async fireSfx(padId, btnEl = null) {
-    try {
-      await this.hydratePendingSfx();
-      await this.engine.triggerSfx(padId);
-      const target = btnEl || this.root.querySelector(`[data-sfx="${padId}"]`);
-      if (target) {
-        target.classList.remove("is-fired");
-        void target.offsetWidth;
-        target.classList.add("is-fired");
-        setTimeout(() => target.classList.remove("is-fired"), 260);
-      }
-      if (padId === "hush") {
-        this.showToast(this.engine.hushActive ? "Тишина в зале! (повторный клик вернёт звук)" : "Звук сцены восстановлен");
-        this.renderSfxPanel();
-      }
-    } catch {
-      this.showToast("Не удалось воспроизвести эффект");
-    }
-  }
-
-  // Сохранение / обновление / загрузка сцен
   openSaveModal(existingScene = null) {
     this.modal = existingScene
       ? { type: "edit", data: existingScene }
@@ -320,6 +272,7 @@ export class OmniBardApp {
     this.combatActive = preset.intensity >= 3 && preset.mood === "tense";
     this.preCombatScene = null;
     this.updateScene(preset);
+    if (window.innerWidth <= 960) this.setMobileTab("scene");
     this.showToast(`Загружена сцена «${preset.name}»`);
   }
 
@@ -339,7 +292,7 @@ export class OmniBardApp {
     a.download = `omnibard-scenes-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
-    this.showToast("Сцены и настройки экспортированы в JSON");
+    this.showToast("Сцены сохранены в JSON");
   }
 
   async importPresetsFile(file) {
@@ -347,11 +300,10 @@ export class OmniBardApp {
       const text = await file.text();
       const parsed = parseImportedJson(text);
       const existingIds = new Set(this.state.saved.map((s) => s.id));
-      const merged = [
+      this.state.saved = [
         ...parsed.saved.filter((s) => !existingIds.has(s.id)),
         ...this.state.saved
       ];
-      this.state.saved = merged;
       if (parsed.volumes) this.updateVolumes(parsed.volumes);
       if (parsed.transition) {
         this.state.transition = parsed.transition;
@@ -366,70 +318,63 @@ export class OmniBardApp {
     }
   }
 
-  async handleCustomMusicUpload(files) {
+  async handleCustomAudioUpload(files, target = "music") {
     let added = 0;
     for (const file of files) {
       if (!file.type.startsWith("audio/") && !/\.(mp3|wav|ogg|m4a|flac)$/i.test(file.name)) continue;
-      const id = `custom-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
+      const id = `custom-${target}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
       const title = file.name.replace(/\.[^.]+$/, "");
-      const meta = { id, title, composer: "Свой трек", duration: 180 };
+      const meta = { id, title, composer: target === "bard" ? "Свой бард" : "Свой трек", duration: 180 };
       try {
-        await saveMediaBlob(`music:${id}`, file);
+        await saveMediaBlob(`${target}:${id}`, file);
       } catch {
-        // даже если IDB недоступен, трек отработает в текущей сессии
+        // session fallback
       }
-      this.engine.registerCustomMusic(meta, URL.createObjectURL(file));
-      this.state.customMeta.music = [...(this.state.customMeta.music || []), meta];
+      const url = URL.createObjectURL(file);
+      if (target === "bard") {
+        this.engine.registerCustomBard(meta, url);
+        this.state.customMeta.bard = [...(this.state.customMeta.bard || []), meta];
+      } else {
+        this.engine.registerCustomMusic(meta, url);
+        this.state.customMeta.music = [...(this.state.customMeta.music || []), meta];
+      }
       added++;
     }
     if (added > 0) {
       this.persist();
-      this.showToast(`Добавлено своих треков: ${added}`);
+      this.showToast(target === "bard" ? `Добавлено песен барда: ${added}` : `Добавлено треков в музыку: ${added}`);
       if (this.modal?.type === "tracks") this.renderModal();
+      this.renderMusicPanel();
     }
   }
 
-  async removeCustomMusicTrack(id) {
-    this.engine.removeCustomMusic(id);
-    this.state.customMeta.music = (this.state.customMeta.music || []).filter((m) => m.id !== id);
-    await deleteMediaBlob(`music:${id}`);
-    if (this.state.scene.selectedTrackId === id) {
-      this.updateScene({ selectedTrackId: null });
+  async removeCustomAudio(id, target = "music") {
+    if (target === "bard") {
+      this.engine.removeCustomBard(id);
+      this.state.customMeta.bard = (this.state.customMeta.bard || []).filter((m) => m.id !== id);
+      await deleteMediaBlob(`bard:${id}`);
+    } else {
+      this.engine.removeCustomMusic(id);
+      this.state.customMeta.music = (this.state.customMeta.music || []).filter((m) => m.id !== id);
+      await deleteMediaBlob(`music:${id}`);
+      if (this.state.scene.selectedTrackId === id) this.updateScene({ selectedTrackId: null });
     }
     this.persist();
     if (this.modal?.type === "tracks") this.renderModal();
+    this.renderMusicPanel();
     this.showToast("Пользовательский трек удалён");
   }
 
-  async handleCustomSfxUpload(padId, file) {
-    try {
-      await saveMediaBlob(`sfx:${padId}`, file);
-    } catch {
-      // session fallback
+  setMobileTab(tab) {
+    this.mobileTab = tab;
+    this.root.querySelectorAll("[data-mtab]").forEach((b) => {
+      b.classList.toggle("is-active", b.dataset.mtab === tab);
+    });
+    const shell = this.root.querySelector("#app-shell");
+    if (shell) {
+      shell.dataset.mobileTab = tab;
     }
-    try {
-      await this.engine.loadCustomSfxBlob(padId, file);
-      this.state.customMeta.sfx = {
-        ...(this.state.customMeta.sfx || {}),
-        [padId]: { name: file.name }
-      };
-      this.persist();
-      this.renderSfxPanel();
-      this.showToast(`Свой звук назначен на кнопку (${file.name})`);
-    } catch {
-      this.showToast("Не удалось декодировать аудиофайл SFX");
-    }
-  }
-
-  async resetCustomSfx(padId) {
-    this.engine.clearCustomSfx(padId);
-    const next = { ...(this.state.customMeta.sfx || {}) };
-    delete next[padId];
-    this.state.customMeta.sfx = next;
-    await deleteMediaBlob(`sfx:${padId}`);
-    this.persist();
-    this.renderSfxPanel();
-    this.showToast("Возвращён встроенный звук эффекта");
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   closeModal() {
@@ -438,54 +383,39 @@ export class OmniBardApp {
     if (host) host.innerHTML = "";
   }
 
-  // Первичный рендер каркаса
   renderShell() {
-    const isFull = this.engine.isWebAudioFullMode();
     this.root.innerHTML = `
-      <div class="app-shell" id="app-shell">
+      <div class="app-shell" id="app-shell" data-mobile-tab="scene">
         <header class="app-header">
           <div class="brand-block">
             <div class="brand-title-wrap">
-              <div class="brand-name"><span class="brand-dot"></span>OMNIBARD 2.0</div>
-              <span class="brand-sub">Пульт мастера НРИ · музыка, атмосферы и саундборд</span>
+              <div class="brand-name"><span class="brand-dot"></span>OMNIBARD</div>
+              <span class="brand-sub">Музыка и атмосферы для настольных историй</span>
             </div>
-            <span class="mode-pill ${isFull ? "is-full" : "is-direct"}" title="${isFull ? "Полноценный Web Audio API: EQ-фильтр помещения, анализатор, процедурные слои" : "Локальный режим file://. Для EQ-фильтра и анализатора запускайте через Запустить OmniBard.bat"}">
-              ${isFull ? "Web Audio Pro" : "Автономный file://"}
-            </span>
           </div>
 
           <div class="header-actions">
-            <button type="button" class="combat-btn" id="hdr-combat-btn" title="Переключить режим боя (горячая клавиша B)">
+            <button type="button" class="combat-btn" id="hdr-combat-btn" title="Переключить режим боя">
               ${iconSvg("swords", 16)}
               <span id="hdr-combat-label">В бой!</span>
-              <span class="kbd">B</span>
-            </button>
-            <button type="button" class="icon-btn" id="hdr-indoor-btn" title="Акустика помещения: приглушает дождь и ветер за стенами (I)">
-              ${iconSvg("house", 16)}
-              <span id="hdr-indoor-label">Снаружи</span>
+              <span class="kbd desktop-only">B</span>
             </button>
             <button type="button" class="icon-btn" id="hdr-save-btn" title="Сохранить текущую сцену">
               ${iconSvg("save", 16)}
-              <span>Сохранить</span>
+              <span class="hide-xs">Сохранить</span>
             </button>
-            <button type="button" class="icon-btn" id="hdr-mute-btn" title="Включить/выключить звук (M)">
+            <button type="button" class="icon-btn" id="hdr-mute-btn" title="Выключить или вернуть звук">
               ${iconSvg("volume", 17)}
             </button>
-            <button type="button" class="icon-btn" id="hdr-hotkeys-btn" title="Горячие клавиши (?)">
+            <button type="button" class="icon-btn desktop-only" id="hdr-hotkeys-btn" title="Горячие клавиши (?)">
               ${iconSvg("keyboard", 17)}
             </button>
           </div>
         </header>
 
-        <nav class="mobile-tabs" id="mobile-tabs">
-          <button type="button" class="mobile-tab" data-mtab="left">${iconSvg("bookmark", 15)} Сцены</button>
-          <button type="button" class="mobile-tab is-active" data-mtab="center">${iconSvg("sliders", 15)} Микшер</button>
-          <button type="button" class="mobile-tab" data-mtab="right">${iconSvg("swords", 15)} SFX и Звук</button>
-        </nav>
-
-        <div class="dm-grid">
-          <div class="dm-col dm-col-left" data-col="left">
-            <section class="scene-stage" id="scene-stage">
+        <div class="layout-grid">
+          <div class="col-left">
+            <section class="scene-stage view-scene" id="scene-stage">
               <div class="scene-artwork" id="scene-artwork">
                 ${LOCATIONS.map((l) => `<img data-art="${l.id}" src="${l.artwork}" alt="" draggable="false">`).join("")}
               </div>
@@ -516,13 +446,13 @@ export class OmniBardApp {
                   </div>
                   <div class="track-mini-actions">
                     <button type="button" class="mini-icon-btn" id="btn-prev-track" title="Предыдущий трек">${iconSvg("prev", 15)}</button>
-                    <button type="button" class="mini-icon-btn" id="btn-next-track" title="Следующий трек (N)">${iconSvg("next", 15)}</button>
-                    <button type="button" class="mini-icon-btn" id="btn-loop-track" title="Зациклить текущий трек">${iconSvg("repeat", 15)}</button>
-                    <button type="button" class="mini-icon-btn" id="btn-open-tracks" title="Выбрать композицию / загрузить свой MP3">${iconSvg("list", 15)}</button>
+                    <button type="button" class="mini-icon-btn" id="btn-next-track" title="Следующий трек">${iconSvg("next", 15)}</button>
+                    <button type="button" class="mini-icon-btn" id="btn-loop-track" title="Повторять один трек">${iconSvg("repeat", 15)}</button>
+                    <button type="button" class="mini-icon-btn" id="btn-open-tracks" title="Каталог музыки и свои файлы">${iconSvg("list", 15)}</button>
                   </div>
                 </div>
                 <div class="progress-row">
-                  <div class="track-progress" id="track-progress" title="Кликните для перемотки">
+                  <div class="track-progress" id="track-progress" title="Перемотка">
                     <div class="track-progress-fill" id="track-progress-fill" style="width: 0%"></div>
                   </div>
                   <time class="progress-time" id="track-time">0:00 / 0:00</time>
@@ -530,26 +460,22 @@ export class OmniBardApp {
               </div>
             </section>
 
-            <section class="panel" id="scenes-panel"></section>
+            <section class="panel view-presets" id="scenes-panel"></section>
+            <section class="panel view-sound" id="mixer-panel"></section>
           </div>
 
-          <div class="dm-col dm-col-center is-mobile-active" data-col="center">
-            <section class="panel" id="locations-panel"></section>
-            <section class="panel" id="music-panel"></section>
-            <section class="panel" id="weather-panel"></section>
-            <section class="panel" id="env-panel"></section>
-          </div>
-
-          <div class="dm-col dm-col-right" data-col="right">
-            <section class="panel" id="sfx-panel"></section>
-            <section class="panel" id="mixer-panel"></section>
+          <div class="col-right">
+            <section class="panel view-scene" id="locations-panel"></section>
+            <section class="panel view-scene" id="music-panel"></section>
+            <section class="panel view-scene" id="weather-panel"></section>
+            <section class="panel view-scene" id="env-panel"></section>
           </div>
         </div>
 
-        <footer class="transport-bar">
+        <div class="bottom-dock">
           <div class="transport-inner">
             <div class="transport-left">
-              <button type="button" class="play-btn" id="tr-play-btn" title="Играть / Пауза (Space)">
+              <button type="button" class="play-btn" id="tr-play-btn" title="Играть / Пауза">
                 ${iconSvg("play", 20, 2, "currentColor")}
               </button>
               <div class="transport-meta">
@@ -558,26 +484,41 @@ export class OmniBardApp {
               </div>
             </div>
             <div class="transport-controls">
-              <button type="button" class="icon-btn" id="tr-next-btn" title="Следующий трек (N)">
+              <button type="button" class="icon-btn" id="tr-next-btn" title="Следующий трек">
                 ${iconSvg("next", 16)}
               </button>
-              <button type="button" class="icon-btn" id="tr-fade-btn" title="Плавно остановить (F)">
+              <button type="button" class="icon-btn" id="tr-fade-btn" title="Плавно остановить">
                 ${iconSvg("stop", 15, 2, "currentColor")}
-                <span>Фейд-стоп</span>
+                <span class="hide-xs">Стоп</span>
               </button>
-              <div class="master-quick">
-                <button type="button" class="mini-icon-btn" id="tr-mute-btn" title="Выключить звук (M)">${iconSvg("volume", 16)}</button>
+              <div class="master-quick desktop-only">
+                <button type="button" class="mini-icon-btn" id="tr-mute-btn" title="Выключить звук">${iconSvg("volume", 16)}</button>
                 <input type="range" class="range" id="tr-master-slider" min="0" max="100" value="${Math.round(this.state.volumes.master * 100)}">
               </div>
             </div>
           </div>
-        </footer>
+
+          <nav class="mobile-bottom-nav" aria-label="Разделы приложения">
+            <button type="button" class="mnav-btn is-active" data-mtab="scene">
+              ${iconSvg("compass", 19)}
+              <span>Сцена</span>
+            </button>
+            <button type="button" class="mnav-btn" data-mtab="presets">
+              ${iconSvg("bookmark", 19)}
+              <span>Мои сцены</span>
+            </button>
+            <button type="button" class="mnav-btn" data-mtab="sound">
+              ${iconSvg("sliders", 19)}
+              <span>Звук</span>
+            </button>
+          </nav>
+        </div>
 
         <div id="modal-host"></div>
         <div class="toast" id="toast-el" role="status" aria-live="polite"></div>
         <input type="file" id="import-json-input" accept=".json,application/json" style="display:none">
-        <input type="file" id="custom-sfx-input" accept="audio/*" style="display:none">
-        <input type="file" id="custom-music-input" accept="audio/*" multiple style="display:none">
+        <input type="file" id="custom-audio-input" accept="audio/*" multiple style="display:none">
+        <input type="file" id="custom-folder-input" accept="audio/*" webkitdirectory directory multiple style="display:none">
       </div>
     `;
 
@@ -589,7 +530,6 @@ export class OmniBardApp {
     this.renderWeatherPanel();
     this.renderEnvPanel();
     this.renderScenesPanel();
-    this.renderSfxPanel();
     this.renderMixerPanel();
   }
 
@@ -616,19 +556,11 @@ export class OmniBardApp {
   }
 
   syncHeaderAndTransport() {
-    const sc = this.state.scene;
     const combatBtn = this.root.querySelector("#hdr-combat-btn");
     const combatLbl = this.root.querySelector("#hdr-combat-label");
     if (combatBtn && combatLbl) {
       combatBtn.classList.toggle("is-active", this.combatActive);
       combatLbl.textContent = this.combatActive ? "Выйти из боя" : "В бой!";
-    }
-
-    const indoorBtn = this.root.querySelector("#hdr-indoor-btn");
-    const indoorLbl = this.root.querySelector("#hdr-indoor-label");
-    if (indoorBtn && indoorLbl) {
-      indoorBtn.classList.toggle("is-active", sc.indoor);
-      indoorLbl.textContent = sc.indoor ? "В помещении" : "Снаружи";
     }
 
     const muted = this.state.volumes.master === 0;
@@ -722,15 +654,15 @@ export class OmniBardApp {
 
     if (eyebrow) {
       eyebrow.textContent = sc.bardEnabled
-        ? snap.bardBuffering ? "Загружаем песню..." : "Сейчас поёт бард"
+        ? snap.bardBuffering ? "Загружаем песню..." : "Сейчас играет бард"
         : sc.musicEnabled
-          ? snap.buffering ? "Загружаем запись..." : sc.selectedTrackId ? "Выбрано вручную" : "Автоплейлист сцены"
+          ? snap.buffering ? "Загружаем запись..." : sc.selectedTrackId ? "Выбрано вручную" : "Музыка сцены"
           : "Музыкальная дорожка";
     }
     if (title) title.textContent = sc.musicEnabled || sc.bardEnabled ? track.title : "Музыка выключена";
     if (sub) {
       sub.textContent = sc.bardEnabled
-        ? `${track.composer} · песня со словами`
+        ? `${track.composer} · ${sc.bardStyle === "lute" ? "лютня и баллады" : "песни таверны"}`
         : sc.musicEnabled
           ? `${track.composer} · ${INTENSITIES[sc.intensity].title}${sc.loopTrack ? " · повтор" : " · автосмена"}`
           : "Остальные слои работают отдельно";
@@ -744,7 +676,7 @@ export class OmniBardApp {
       trScene.textContent = this.combatActive
         ? `БОЙ · ${getLocation(sc.location).shortTitle}`
         : this.playing
-          ? `Живое звучание · ${formatSceneSubtitle(sc)}`
+          ? `Звучит · ${formatSceneSubtitle(sc)}`
           : formatSceneSubtitle(sc);
     }
     if (trTrack) {
@@ -767,14 +699,14 @@ export class OmniBardApp {
 
     el.innerHTML = `
       <div class="panel-head">
-        <h2>${iconSvg("compass", 16)} Локация и среда</h2>
-        <span class="sub">${LOCATIONS.length} сцен · тревожный вариант отмечен точкой</span>
+        <h2>${iconSvg("compass", 16)} Локация</h2>
+        <span class="sub">${LOCATIONS.length} сцен · точкой отмечен тревожный вариант</span>
       </div>
 
       <div class="location-grid">
         ${LOCATIONS.map((item) => `
           <button type="button" class="loc-btn ${sc.location === item.id ? "is-selected" : ""}" data-loc="${item.id}" title="${escapeHtml(item.description)}">
-            ${item.hasTense ? `<span class="loc-dot" title="Есть отдельный тревожный эмбиент без разговоров"></span>` : ""}
+            ${item.hasTense ? `<span class="loc-dot" title="Есть отдельный тревожный вариант без смеха и толпы"></span>` : ""}
             ${iconSvg(item.icon, 18)}
             <span>${escapeHtml(item.shortTitle)}</span>
           </button>
@@ -789,7 +721,7 @@ export class OmniBardApp {
             <small>${escapeHtml(loc.ambienceTitle)}</small>
           </div>
         </button>
-        <div class="inline-vol" title="Индивидуальная громкость локации">
+        <div class="inline-vol" title="Громкость фона локации">
           <input type="range" class="range mini" data-track-vol="location:${sc.location}" min="0" max="100" value="${locVol}">
           <span>${locVol}%</span>
         </div>
@@ -797,17 +729,17 @@ export class OmniBardApp {
 
       <div class="env-toggles-row">
         <div class="seg-group">
-          <span class="seg-label"><span>Время суток</span><span>${loc.natureNight ? "авто: сверчки/совы" : "закрытая сцена"}</span></span>
+          <span class="seg-label"><span>Время суток</span><span>${loc.natureNight ? "ночью: сверчки и птицы" : "закрытая сцена"}</span></span>
           <div class="seg-control">
             <button type="button" class="seg-btn ${sc.timeOfDay === "day" ? "is-selected" : ""}" data-tod="day">${iconSvg("sun", 15)} День</button>
             <button type="button" class="seg-btn ${sc.timeOfDay === "night" ? "is-selected" : ""}" data-tod="night">${iconSvg("moon", 15)} Ночь</button>
           </div>
         </div>
         <div class="seg-group">
-          <span class="seg-label"><span>Акустика погоды</span><span>${sc.indoor ? "EQ-фильтр 580 Гц" : "открыто"}</span></span>
+          <span class="seg-label"><span>Помещение</span><span>${sc.indoor ? "погода за стенами" : "открытый воздух"}</span></span>
           <div class="seg-control">
             <button type="button" class="seg-btn ${!sc.indoor ? "is-selected" : ""}" data-indoor="false">${iconSvg("trees", 15)} Снаружи</button>
-            <button type="button" class="seg-btn ${sc.indoor ? "is-selected" : ""}" data-indoor="true">${iconSvg("house", 15)} В помещении</button>
+            <button type="button" class="seg-btn ${sc.indoor ? "is-selected" : ""}" data-indoor="true">${iconSvg("house", 15)} Внутри</button>
           </div>
         </div>
       </div>
@@ -823,11 +755,14 @@ export class OmniBardApp {
     const bKey = `bard:${snap.bardTrack.id}`;
     const mVol = Math.round((sc.trackVolumes[mKey] ?? 1) * 100);
     const bVol = Math.round((sc.trackVolumes[bKey] ?? 1) * 100);
+    const customCount = (this.state.customMeta.music?.length || 0) + (this.state.customMeta.bard?.length || 0);
 
     el.innerHTML = `
       <div class="panel-head">
-        <h2>${iconSvg("music", 16)} Музыка, бард и накал</h2>
-        <button type="button" class="sfx-upload-btn" data-action="open-tracks">${iconSvg("list", 13)} Каталог / свой MP3</button>
+        <h2>${iconSvg("music", 16)} Музыка и бард</h2>
+        <button type="button" class="add-audio-btn" data-action="open-tracks">
+          ${iconSvg("upload", 13)} Свои треки / папка${customCount ? ` (${customCount})` : ""}
+        </button>
       </div>
 
       <div class="main-layer-row ${sc.musicEnabled ? "is-active" : ""}">
@@ -838,7 +773,7 @@ export class OmniBardApp {
             <small>${escapeHtml(snap.track.title)} · ${escapeHtml(snap.track.composer)}</small>
           </div>
         </button>
-        <div class="inline-vol" title="Громкость текущей композиции">
+        <div class="inline-vol" title="Громкость композиции">
           <input type="range" class="range mini" data-track-vol="${mKey}" min="0" max="100" value="${mVol}">
           <span>${mVol}%</span>
         </div>
@@ -848,15 +783,15 @@ export class OmniBardApp {
         <button type="button" class="main-layer-toggle" data-toggle="bard">
           ${iconSvg("guitar", 18)}
           <div class="main-layer-copy">
-            <strong>Бард · ${sc.bardEnabled ? "Поёт" : "Выкл."}</strong>
-            <small>${escapeHtml(snap.bardTrack.title)} · ${sc.bardStyle === "lute" ? "спокойная лютня и баллады" : "5 весёлых кабацких песен"}</small>
+            <strong>Бард · ${sc.bardEnabled ? "Играет" : "Выкл."}</strong>
+            <small>${escapeHtml(snap.bardTrack.title)} · ${sc.bardStyle === "lute" ? "лютня и баллады" : "весёлые песни со словами"}</small>
           </div>
         </button>
         <div class="bard-style-pills" title="Стиль барда">
           <button type="button" class="mini-pill ${sc.bardStyle !== "lute" ? "is-selected" : ""}" data-bard-style="tavern">Кабак</button>
           <button type="button" class="mini-pill ${sc.bardStyle === "lute" ? "is-selected" : ""}" data-bard-style="lute">Лютня</button>
         </div>
-        <div class="inline-vol" title="Громкость песни барда">
+        <div class="inline-vol" title="Громкость барда">
           <input type="range" class="range mini" data-track-vol="${bKey}" min="0" max="100" value="${bVol}">
           <span>${bVol}%</span>
         </div>
@@ -871,7 +806,7 @@ export class OmniBardApp {
         `).join("")}
       </div>
 
-      <div class="seg-label" style="margin: 10px 0 6px;"><span>Уровень напряжения</span><span>${escapeHtml(INTENSITIES[sc.intensity].detail)}</span></div>
+      <div class="seg-label" style="margin: 10px 0 6px;"><span>Напряжение</span><span>${escapeHtml(INTENSITIES[sc.intensity].detail)}</span></div>
       <div class="pill-grid-4">
         ${INTENSITIES.map((it) => `
           <button type="button" class="pill-btn ${it.level === 3 ? "is-combat-slot" : ""} ${sc.intensity === it.level ? "is-selected" : ""}" data-intensity="${it.level}">
@@ -893,7 +828,7 @@ export class OmniBardApp {
     el.innerHTML = `
       <div class="panel-head">
         <h2>${iconSvg("rain", 16)} Погода</h2>
-        <span class="sub">Сочетайте слои · ползунок прямо на активной плитке</span>
+        <span class="sub">Сочетайте слои · ползунок на активной плитке</span>
       </div>
       <div class="tiles-grid">
         <div class="sound-tile ${sc.weather.length === 0 ? "is-active" : ""}">
@@ -910,7 +845,6 @@ export class OmniBardApp {
               <button type="button" class="sound-tile-btn" data-weather="${w.id}">
                 ${iconSvg(w.icon, 16)}
                 <span class="title">${escapeHtml(w.title)}</span>
-                ${w.procedural ? `<span class="tile-badge-proc">DSP</span>` : ""}
               </button>
               ${active ? `
                 <div class="tile-slider-wrap">
@@ -933,7 +867,7 @@ export class OmniBardApp {
     el.innerHTML = `
       <div class="panel-head">
         <h2>${iconSvg("flame", 16)} Окружение</h2>
-        <span class="sub">${ENV_LAYERS.length} независимых слоёв</span>
+        <span class="sub">${ENV_LAYERS.length} живых записей в любых сочетаниях</span>
       </div>
       <div class="tiles-grid">
         <div class="sound-tile ${sc.effects.length === 0 ? "is-active" : ""}">
@@ -950,7 +884,6 @@ export class OmniBardApp {
               <button type="button" class="sound-tile-btn" data-env="${e.id}">
                 ${iconSvg(e.icon, 16)}
                 <span class="title">${escapeHtml(e.title)}</span>
-                ${e.procedural ? `<span class="tile-badge-proc">DSP</span>` : ""}
               </button>
               ${active ? `
                 <div class="tile-slider-wrap">
@@ -962,54 +895,6 @@ export class OmniBardApp {
           `;
         }).join("")}
       </div>
-    `;
-  }
-
-  renderSfxPanel() {
-    const el = this.root.querySelector("#sfx-panel");
-    if (!el) return;
-    const customSfx = this.state.customMeta.sfx || {};
-    const sfxVol = Math.round((this.state.volumes.sfx ?? 0.78) * 100);
-
-    el.innerHTML = `
-      <div class="panel-head">
-        <h2>${iconSvg("swords", 16)} Саундборд (One-Shot SFX)</h2>
-        <span class="sub">Клавиши 1-9 · ПКМ = свой MP3</span>
-      </div>
-
-      <div class="mixer-row" style="margin-bottom: 12px;">
-        <label for="sfx-bus-vol">${iconSvg("volume", 14)} Эффекты</label>
-        <input type="range" id="sfx-bus-vol" class="range" data-bus-vol="sfx" min="0" max="100" value="${sfxVol}">
-        <output data-bus-out="sfx">${sfxVol}</output>
-      </div>
-
-      ${SFX_CATEGORIES.map((cat) => {
-        const pads = SFX_PADS.filter((p) => p.category === cat.id);
-        return `
-          <div class="sfx-category">
-            <div class="sfx-cat-title">${escapeHtml(cat.title)}</div>
-            <div class="sfx-grid">
-              ${pads.map((p) => {
-                const isCustom = !!customSfx[p.id];
-                const isHushOn = p.id === "hush" && this.engine.hushActive;
-                return `
-                  <button
-                    type="button"
-                    class="sfx-pad ${p.id === "hush" ? "is-hush" : ""} ${isHushOn ? "is-active" : ""}"
-                    data-sfx="${p.id}"
-                    title="${escapeHtml(p.desc)}${isCustom ? ` (свой файл: ${customSfx[p.id].name})` : ""} - ПКМ: назначить свой файл"
-                  >
-                    <span class="sfx-icon">${iconSvg(p.icon, 16)}</span>
-                    <span class="sfx-name">${escapeHtml(p.title)}</span>
-                    ${isCustom ? `<span class="sfx-custom-dot" title="Назначен свой аудиофайл"></span>` : ""}
-                    ${p.hotkey ? `<span class="kbd">${p.hotkey}</span>` : ""}
-                  </button>
-                `;
-              }).join("")}
-            </div>
-          </div>
-        `;
-      }).join("")}
     `;
   }
 
@@ -1032,7 +917,7 @@ export class OmniBardApp {
 
     el.innerHTML = `
       <div class="panel-head">
-        <h2>${iconSvg("bookmark", 16)} Сцены и кампании</h2>
+        <h2>${iconSvg("bookmark", 16)} Мои сцены</h2>
         <div style="display:flex; gap:4px;">
           <button type="button" class="mini-icon-btn" data-action="save-scene" title="Сохранить текущую сцену">${iconSvg("plus", 15)}</button>
           <button type="button" class="mini-icon-btn" data-action="export-json" title="Экспорт сцен в JSON">${iconSvg("download", 15)}</button>
@@ -1060,7 +945,7 @@ export class OmniBardApp {
                   <strong>${escapeHtml(p.name)}</strong>
                   <small>${escapeHtml(p.campaign || "Общие")} · ${escapeHtml(loc.shortTitle)} · ${escapeHtml(getMood(p.mood).shortTitle)} · ${p.timeOfDay === "night" ? "Ночь" : "День"}</small>
                 </div>
-                ${shiftKey ? `<span class="kbd" title="Shift+${idx + 1}">${shiftKey}</span>` : ""}
+                ${shiftKey ? `<span class="kbd desktop-only" title="Shift+${idx + 1}">${shiftKey}</span>` : ""}
               </button>
               <div class="scene-card-actions">
                 <button type="button" class="mini-icon-btn" data-overwrite-saved="${escapeHtml(p.id)}" title="Перезаписать текущим миксом">${iconSvg("save", 14)}</button>
@@ -1079,7 +964,7 @@ export class OmniBardApp {
                 ${iconSvg(loc.icon, 17)}
                 <div class="scene-card-copy">
                   <strong>${escapeHtml(p.name)}</strong>
-                  <small>Заготовка · ${escapeHtml(loc.shortTitle)} · ${escapeHtml(getMood(p.mood).shortTitle)}${p.indoor ? " · В помещении" : ""}</small>
+                  <small>Заготовка · ${escapeHtml(loc.shortTitle)} · ${escapeHtml(getMood(p.mood).shortTitle)}${p.indoor ? " · Внутри" : ""}</small>
                 </div>
               </button>
             </div>
@@ -1104,8 +989,8 @@ export class OmniBardApp {
 
     el.innerHTML = `
       <div class="panel-head">
-        <h2>${iconSvg("sliders", 16)} Общий микшер</h2>
-        <button type="button" class="mini-icon-btn" data-action="reset-volumes" title="Сбросить громкости по умолчанию">${iconSvg("reset", 15)}</button>
+        <h2>${iconSvg("sliders", 16)} Звук и микшер</h2>
+        <button type="button" class="mini-icon-btn" data-action="reset-volumes" title="Сбросить громкости">${iconSvg("reset", 15)}</button>
       </div>
 
       ${buses.map((b) => {
@@ -1136,7 +1021,6 @@ export class OmniBardApp {
         <a href="licenses/music.txt" target="_blank" rel="noreferrer">Музыка (CC BY 4.0)</a>
         <a href="licenses/bard.txt" target="_blank" rel="noreferrer">Бард (CC BY-NC-SA 2.5)</a>
         <a href="licenses/ambience.txt" target="_blank" rel="noreferrer">Атмосферы (CC0 / CC BY)</a>
-        <a href="licenses/sfx.txt" target="_blank" rel="noreferrer">Саундборд (CC0)</a>
       </div>
     `;
   }
@@ -1162,7 +1046,11 @@ export class OmniBardApp {
     if (this.modal.type === "save" || this.modal.type === "edit") {
       const existing = this.modal.data;
       const defaultName = existing ? existing.name : formatSceneSubtitle(this.state.scene);
-      const defaultCamp = existing ? existing.campaign || "Общие сцены" : this.activeCampaign !== "Все" && this.activeCampaign !== "Заготовки" ? this.activeCampaign : "Моя кампания";
+      const defaultCamp = existing
+        ? existing.campaign || "Общие сцены"
+        : this.activeCampaign !== "Все" && this.activeCampaign !== "Заготовки"
+          ? this.activeCampaign
+          : "Моя кампания";
       host.innerHTML = `
         <div class="modal-backdrop">
           <div class="modal-card">
@@ -1183,30 +1071,56 @@ export class OmniBardApp {
           </div>
         </div>
       `;
-      const form = host.querySelector("#save-scene-form");
-      form.addEventListener("submit", (e) => {
+      host.querySelector("#save-scene-form").addEventListener("submit", (e) => {
         e.preventDefault();
-        const name = host.querySelector("#m-scene-name").value;
-        const camp = host.querySelector("#m-scene-camp").value;
-        this.saveSceneFromModal(name, camp, existing ? existing.id : null);
+        this.saveSceneFromModal(
+          host.querySelector("#m-scene-name").value,
+          host.querySelector("#m-scene-camp").value,
+          existing ? existing.id : null
+        );
       });
       return;
     }
 
     if (this.modal.type === "tracks") {
       const tracks = Object.values(this.engine.getAllMusicTracks());
+      const customBard = Object.values(this.engine.customBard);
       const current = this.engine.getSelectedMusicTrack();
       host.innerHTML = `
         <div class="modal-backdrop">
           <div class="modal-card">
             <div class="modal-head">
-              <h3>Выбор композиции и свои треки</h3>
+              <h3>Музыка и свои треки</h3>
               <button type="button" class="mini-icon-btn" data-close-modal="1">${iconSvg("x", 17)}</button>
             </div>
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-              <button type="button" class="btn-primary" data-action="upload-music">${iconSvg("upload", 15)} Загрузить свой MP3 / WAV</button>
-              <button type="button" class="btn-secondary" data-action="auto-track">Автоподбор локации</button>
+
+            <div class="seg-control" style="margin-bottom: 10px;">
+              <button type="button" class="seg-btn ${this.uploadTarget === "music" ? "is-selected" : ""}" data-upload-target="music">Добавить в Музыку</button>
+              <button type="button" class="seg-btn ${this.uploadTarget === "bard" ? "is-selected" : ""}" data-upload-target="bard">Добавить в Барда</button>
             </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom: 10px;">
+              <button type="button" class="btn-primary" data-action="upload-files">${iconSvg("upload", 15)} Выбрать файлы</button>
+              <button type="button" class="btn-secondary" data-action="upload-folder">${iconSvg("upload", 15)} Выбрать папку</button>
+              <button type="button" class="btn-secondary" data-action="auto-track">Автоподбор</button>
+            </div>
+
+            ${customBard.length ? `
+              <div class="field-label" style="margin-top:8px;">Свои песни барда (${customBard.length})</div>
+              <div class="track-picker-list" style="max-height: 120px; margin-bottom: 10px;">
+                ${customBard.map((t) => `
+                  <div class="track-picker-item">
+                    <div>
+                      <strong style="display:block; font-size:13px;">${escapeHtml(t.title)}</strong>
+                      <small style="color:var(--paper-500); font-size:11px;">Свой бард</small>
+                    </div>
+                    <button type="button" class="mini-icon-btn" data-del-custom-bard="${escapeHtml(t.id)}" title="Удалить">${iconSvg("trash", 14)}</button>
+                  </div>
+                `).join("")}
+              </div>
+            ` : ""}
+
+            <div class="field-label">Вся музыка (${tracks.length})</div>
             <div class="track-picker-list">
               ${tracks.map((t) => `
                 <div class="track-picker-item ${current.id === t.id ? "is-selected" : ""}">
@@ -1224,39 +1138,15 @@ export class OmniBardApp {
       return;
     }
 
-    if (this.modal.type === "sfxCustom") {
-      const pad = SFX_PADS.find((p) => p.id === this.modal.data);
-      const custom = (this.state.customMeta.sfx || {})[pad.id];
-      host.innerHTML = `
-        <div class="modal-backdrop">
-          <div class="modal-card">
-            <div class="modal-head">
-              <h3>Звук кнопки «${escapeHtml(pad.title)}»</h3>
-              <button type="button" class="mini-icon-btn" data-close-modal="1">${iconSvg("x", 17)}</button>
-            </div>
-            <p style="font-size:13px; color:var(--paper-300); margin-top:0;">
-              ${custom ? `Сейчас назначен пользовательский файл: <strong>${escapeHtml(custom.name)}</strong>` : "Сейчас используется встроенный процедурный звук Web Audio."}
-            </p>
-            <div class="modal-actions" style="justify-content:space-between;">
-              ${custom ? `<button type="button" class="btn-secondary" data-reset-sfx="${pad.id}">${iconSvg("reset", 14)} Вернуть встроенный</button>` : `<span></span>`}
-              <button type="button" class="btn-primary" data-pick-sfx-file="${pad.id}">${iconSvg("upload", 15)} Выбрать MP3 / WAV</button>
-            </div>
-          </div>
-        </div>
-      `;
-      return;
-    }
-
     if (this.modal.type === "hotkeys") {
       const keys = [
         ["Space", "Играть / Пауза"],
         ["B", "В бой! / Выйти из боя"],
         ["M", "Выключить / вернуть звук"],
-        ["F", "Плавный стоп (фейд-аут)"],
+        ["F", "Плавная остановка"],
         ["N", "Следующий трек"],
-        ["I", "В помещении / Снаружи"],
+        ["I", "Внутри / Снаружи"],
         ["D", "День / Ночь"],
-        ["1 - 9", "Разовые SFX-эффекты"],
         ["Shift + 1..9", "Сохранённые сцены"],
         ["?", "Эта справка"]
       ];
@@ -1264,7 +1154,7 @@ export class OmniBardApp {
         <div class="modal-backdrop">
           <div class="modal-card">
             <div class="modal-head">
-              <h3>Горячие клавиши пульта</h3>
+              <h3>Горячие клавиши на ПК</h3>
               <button type="button" class="mini-icon-btn" data-close-modal="1">${iconSvg("x", 17)}</button>
             </div>
             <div class="hotkey-list">
@@ -1285,7 +1175,6 @@ export class OmniBardApp {
   }
 
   bindGlobalEvents() {
-    // Клики (делегирование)
     this.root.addEventListener("click", (e) => {
       if (e.target.classList && e.target.classList.contains("modal-backdrop")) {
         this.closeModal();
@@ -1302,11 +1191,7 @@ export class OmniBardApp {
         return;
       }
 
-      if (target.dataset.closeModal) {
-        this.closeModal();
-        return;
-      }
-
+      if (target.dataset.closeModal) return this.closeModal();
       if (target.id === "tr-play-btn") return this.togglePlay();
       if (target.id === "tr-fade-btn") return this.fadeStop();
       if (target.id === "tr-next-btn" || target.id === "btn-next-track") {
@@ -1323,7 +1208,7 @@ export class OmniBardApp {
       }
       if (target.id === "btn-loop-track") {
         this.updateScene({ loopTrack: !this.state.scene.loopTrack });
-        this.showToast(this.state.scene.loopTrack ? "Повтор одного трека включён" : "Включена автосмена треков");
+        this.showToast(this.state.scene.loopTrack ? "Повтор одного трека включён" : "Автосмена треков включена");
         return;
       }
       if (target.id === "btn-open-tracks" || target.dataset.action === "open-tracks") {
@@ -1332,7 +1217,6 @@ export class OmniBardApp {
         return;
       }
       if (target.id === "hdr-combat-btn") return this.toggleCombat();
-      if (target.id === "hdr-indoor-btn") return this.toggleIndoor();
       if (target.id === "hdr-mute-btn" || target.id === "tr-mute-btn") return this.toggleMute();
       if (target.id === "hdr-save-btn" || target.dataset.action === "save-scene") return this.openSaveModal(null);
       if (target.id === "hdr-hotkeys-btn") {
@@ -1341,13 +1225,7 @@ export class OmniBardApp {
         return;
       }
 
-      if (target.dataset.mtab) {
-        this.mobileTab = target.dataset.mtab;
-        this.root.querySelectorAll(".mobile-tab").forEach((b) => b.classList.toggle("is-active", b.dataset.mtab === this.mobileTab));
-        this.root.querySelectorAll(".dm-col").forEach((c) => c.classList.toggle("is-mobile-active", c.dataset.col === this.mobileTab));
-        return;
-      }
-
+      if (target.dataset.mtab) return this.setMobileTab(target.dataset.mtab);
       if (target.dataset.loc) return this.setLocation(target.dataset.loc);
       if (target.dataset.tod) return this.setTimeOfDay(target.dataset.tod);
       if (target.dataset.indoor) {
@@ -1376,7 +1254,7 @@ export class OmniBardApp {
       }
       if (target.dataset.bardStyle) {
         this.updateScene({ bardStyle: target.dataset.bardStyle, bardEnabled: true, musicEnabled: false });
-        this.showToast(target.dataset.bardStyle === "lute" ? "Бард: спокойная лютня и флейта" : "Бард: весёлые песни таверны");
+        this.showToast(target.dataset.bardStyle === "lute" ? "Бард: лютня и баллады" : "Бард: песни таверны");
         return;
       }
       if (target.dataset.toggle === "ambience") {
@@ -1384,10 +1262,7 @@ export class OmniBardApp {
         return;
       }
 
-      if (target.dataset.weatherClear) {
-        this.updateScene({ weather: [] });
-        return;
-      }
+      if (target.dataset.weatherClear) return this.updateScene({ weather: [] });
       if (target.dataset.weather) {
         const id = target.dataset.weather;
         const has = this.state.scene.weather.includes(id);
@@ -1395,10 +1270,7 @@ export class OmniBardApp {
         return;
       }
 
-      if (target.dataset.envClear) {
-        this.updateScene({ effects: [], nightAuto: false });
-        return;
-      }
+      if (target.dataset.envClear) return this.updateScene({ effects: [], nightAuto: false });
       if (target.dataset.env) {
         const id = target.dataset.env;
         const has = this.state.scene.effects.includes(id);
@@ -1406,11 +1278,6 @@ export class OmniBardApp {
           nightAuto: id === "crickets" || id === "birds" ? false : this.state.scene.nightAuto,
           effects: has ? this.state.scene.effects.filter((x) => x !== id) : [...this.state.scene.effects, id]
         });
-        return;
-      }
-
-      if (target.dataset.sfx) {
-        this.fireSfx(target.dataset.sfx, target);
         return;
       }
 
@@ -1430,25 +1297,16 @@ export class OmniBardApp {
         if (found) this.loadPreset(found);
         return;
       }
-      if (target.dataset.overwriteSaved) {
-        this.overwriteSceneQuick(target.dataset.overwriteSaved);
-        return;
-      }
+      if (target.dataset.overwriteSaved) return this.overwriteSceneQuick(target.dataset.overwriteSaved);
       if (target.dataset.editSaved) {
         const found = this.state.saved.find((s) => s.id === target.dataset.editSaved);
         if (found) this.openSaveModal(found);
         return;
       }
-      if (target.dataset.deleteSaved) {
-        this.deleteSavedScene(target.dataset.deleteSaved);
-        return;
-      }
+      if (target.dataset.deleteSaved) return this.deleteSavedScene(target.dataset.deleteSaved);
 
       if (target.dataset.action === "export-json") return this.exportPresets();
-      if (target.dataset.action === "import-json") {
-        this.root.querySelector("#import-json-input").click();
-        return;
-      }
+      if (target.dataset.action === "import-json") return this.root.querySelector("#import-json-input").click();
       if (target.dataset.action === "reset-volumes") {
         this.updateVolumes({ ...DEFAULT_VOLUMES });
         this.state.transition = 1.6;
@@ -1465,10 +1323,14 @@ export class OmniBardApp {
         this.syncDynamicUI();
         return;
       }
-      if (target.dataset.action === "upload-music") {
-        this.root.querySelector("#custom-music-input").click();
+
+      if (target.dataset.uploadTarget) {
+        this.uploadTarget = target.dataset.uploadTarget;
+        this.renderModal();
         return;
       }
+      if (target.dataset.action === "upload-files") return this.root.querySelector("#custom-audio-input").click();
+      if (target.dataset.action === "upload-folder") return this.root.querySelector("#custom-folder-input").click();
       if (target.dataset.action === "auto-track") {
         this.updateScene({ selectedTrackId: null, musicEnabled: true, bardEnabled: false });
         this.closeModal();
@@ -1482,38 +1344,15 @@ export class OmniBardApp {
         this.showToast("Композиция выбрана");
         return;
       }
-      if (target.dataset.delCustomMusic) {
-        this.removeCustomMusicTrack(target.dataset.delCustomMusic);
-        return;
-      }
-      if (target.dataset.pickSfxFile) {
-        this._pendingSfxTargetPad = target.dataset.pickSfxFile;
-        this.root.querySelector("#custom-sfx-input").click();
-        return;
-      }
-      if (target.dataset.resetSfx) {
-        this.resetCustomSfx(target.dataset.resetSfx);
-        this.closeModal();
-        return;
-      }
+      if (target.dataset.delCustomMusic) return this.removeCustomAudio(target.dataset.delCustomMusic, "music");
+      if (target.dataset.delCustomBard) return this.removeCustomAudio(target.dataset.delCustomBard, "bard");
     });
 
-    // ПКМ по кнопке SFX открывает назначение своего MP3/WAV
-    this.root.addEventListener("contextmenu", (e) => {
-      const padBtn = e.target.closest("[data-sfx]");
-      if (!padBtn) return;
-      e.preventDefault();
-      this.modal = { type: "sfxCustom", data: padBtn.dataset.sfx };
-      this.renderModal();
-    });
-
-    // Ползунки громкости (live input)
     this.root.addEventListener("input", (e) => {
       const inp = e.target;
       if (inp.dataset.busVol) {
         const key = inp.dataset.busVol;
-        const val = Number(inp.value) / 100;
-        this.updateVolumes({ [key]: val });
+        this.updateVolumes({ [key]: Number(inp.value) / 100 });
         if (key === "master") this.syncHeaderAndTransport();
         return;
       }
@@ -1540,14 +1379,25 @@ export class OmniBardApp {
         this.engine.applyPairTrims();
         this.persist();
         const label = inp.nextElementSibling;
-        if (label) label.textContent = inp.classList.contains("mini") && label.textContent.endsWith("%") ? `${inp.value}%` : `${inp.value}`;
+        if (label) label.textContent = label.textContent.endsWith("%") ? `${inp.value}%` : `${inp.value}`;
       }
     });
 
-    // Файловые загрузчики + Drag-and-Drop аудиофайлов прямо в окно
     this.root.querySelector("#import-json-input").addEventListener("change", (e) => {
       const file = e.target.files?.[0];
       if (file) this.importPresetsFile(file);
+      e.target.value = "";
+    });
+
+    this.root.querySelector("#custom-audio-input").addEventListener("change", (e) => {
+      const files = Array.from(e.target.files || []);
+      if (files.length) this.handleCustomAudioUpload(files, this.uploadTarget);
+      e.target.value = "";
+    });
+
+    this.root.querySelector("#custom-folder-input").addEventListener("change", (e) => {
+      const files = Array.from(e.target.files || []);
+      if (files.length) this.handleCustomAudioUpload(files, this.uploadTarget);
       e.target.value = "";
     });
 
@@ -1563,46 +1413,20 @@ export class OmniBardApp {
       e.preventDefault();
       if (shell) shell.classList.remove("is-dragover");
       const files = Array.from(e.dataTransfer?.files || []);
-      if (!files.length) return;
-      const sfxPad = e.target.closest?.("[data-sfx]");
-      if (sfxPad && files[0]) {
-        this.handleCustomSfxUpload(sfxPad.dataset.sfx, files[0]);
-      } else {
-        this.handleCustomMusicUpload(files);
-      }
+      if (files.length) this.handleCustomAudioUpload(files, this.uploadTarget);
     });
 
-    this.root.querySelector("#custom-music-input").addEventListener("change", (e) => {
-      const files = Array.from(e.target.files || []);
-      if (files.length) this.handleCustomMusicUpload(files);
-      e.target.value = "";
-    });
-
-    this.root.querySelector("#custom-sfx-input").addEventListener("change", (e) => {
-      const file = e.target.files?.[0];
-      if (file && this._pendingSfxTargetPad) {
-        this.handleCustomSfxUpload(this._pendingSfxTargetPad, file);
-        this.closeModal();
-      }
-      e.target.value = "";
-    });
-
-    // Горячие клавиши мастера
+    // Горячие клавиши (только при работе с клавиатурой на ПК)
     window.addEventListener("keydown", (e) => {
       const tag = document.activeElement?.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
       if (e.ctrlKey || e.metaKey || e.altKey) return;
-
-      if (e.key === "Escape" && this.modal) {
-        this.closeModal();
-        return;
-      }
+      if (e.key === "Escape" && this.modal) return this.closeModal();
       if (this.modal) return;
 
       if (e.code === "Space") {
         e.preventDefault();
-        this.togglePlay();
-        return;
+        return this.togglePlay();
       }
       if (e.key === "?" || (e.shiftKey && e.key === "/")) {
         e.preventDefault();
@@ -1610,29 +1434,20 @@ export class OmniBardApp {
         this.renderModal();
         return;
       }
-      const code = e.code;
-      if (code === "KeyB") return this.toggleCombat();
-      if (code === "KeyM") return this.toggleMute();
-      if (code === "KeyF") return this.fadeStop();
-      if (code === "KeyN") {
+      if (e.code === "KeyB") return this.toggleCombat();
+      if (e.code === "KeyM") return this.toggleMute();
+      if (e.code === "KeyF") return this.fadeStop();
+      if (e.code === "KeyN") {
         this.engine.nextTrack();
         this.updatePlaybackTick();
         this.renderMusicPanel();
         return;
       }
-      if (code === "KeyI") return this.toggleIndoor();
-      if (code === "KeyD") return this.setTimeOfDay(this.state.scene.timeOfDay === "day" ? "night" : "day");
-
-      // Цифры 1..9 - SFX, Shift+1..9 - сохранённые сцены
-      if (/^Digit[1-9]$/.test(code)) {
-        const num = Number(code.slice(5));
-        if (e.shiftKey) {
-          const preset = this.state.saved[num - 1];
-          if (preset) this.loadPreset(preset);
-        } else {
-          const pad = SFX_PADS.find((p) => p.hotkey === String(num));
-          if (pad) this.fireSfx(pad.id);
-        }
+      if (e.code === "KeyI") return this.toggleIndoor();
+      if (e.code === "KeyD") return this.setTimeOfDay(this.state.scene.timeOfDay === "day" ? "night" : "day");
+      if (e.shiftKey && /^Digit[1-9]$/.test(e.code)) {
+        const preset = this.state.saved[Number(e.code.slice(5)) - 1];
+        if (preset) this.loadPreset(preset);
       }
     });
   }

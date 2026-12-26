@@ -1,4 +1,4 @@
-﻿// OmniBard 2.0 - Двухдековый аудиодвижок с плейлистами, фильтром «В помещении», режимом «В бой!» и SFX
+﻿// OmniBard 2.3 - Чистый двухдековый аудиодвижок (только реальные аудиозаписи, без синтезаторов)
 
 import {
   BARD_LUTE_TRACKS,
@@ -6,16 +6,13 @@ import {
   DEFAULT_SCENE,
   DEFAULT_VOLUMES,
   ENV_LAYERS,
-  LOCATIONS,
   MUSIC_TRACKS,
-  SFX_PADS,
   WEATHER_LAYERS,
   getAtmosphereMultiplier,
   getLocation,
   getMusicQueueIds,
   resolveAmbiencePath
 } from "./catalog.js";
-import { ProceduralLayer, SfxSynth } from "./sfx-synth.js";
 
 const clamp01 = (v) => Math.max(0, Math.min(1, v));
 
@@ -40,13 +37,10 @@ export class AudioEngine {
     this.masterFadeFrame = null;
     this.operation = 0;
     this.pauseTimer = null;
-    this.hushTimer = null;
-    this.hushActive = false;
     this.errorListener = null;
 
     // Web Audio nodes
     this.context = null;
-    this.sfxContext = null; // Отдельный AudioContext для процедурных SFX в file:// directMode
     this.master = null;
     this.musicBus = null;
     this.bardBus = null;
@@ -54,18 +48,16 @@ export class AudioEngine {
     this.weatherBus = null;
     this.weatherIndoorFilter = null;
     this.effectsBus = null;
-    this.sfxBus = null;
     this.analyser = null;
 
-    // Decks
+    // A/B Deck pairs (100% реальные аудиозаписи)
     this.music = null;
     this.bard = null;
     this.ambience = null;
     this.weather = {};
     this.effects = {};
-    this.proceduralLayers = {};
 
-    // Music & Bard queues
+    // Music & Bard playlists
     this.musicQueue = [];
     this.musicQueueKey = "";
     this.musicIndex = 0;
@@ -73,12 +65,9 @@ export class AudioEngine {
     this.bardOrder = shuffleArray(BARD_TRACKS);
     this.bardIndex = 0;
 
-    // Custom user-uploaded music tracks: { id, title, composer, src (blob url), duration, custom: true }
+    // Пользовательские треки (загруженные файлы/папки)
     this.customMusic = {};
     this.customBard = {};
-
-    // SFX Synthesizer
-    this.sfxSynth = new SfxSynth();
   }
 
   setErrorListener(fn) {
@@ -106,10 +95,27 @@ export class AudioEngine {
 
   removeCustomMusic(id) {
     const item = this.customMusic[id];
-    if (item && item.src && item.src.startsWith("blob:")) {
-      URL.revokeObjectURL(item.src);
-    }
+    if (item && item.src && item.src.startsWith("blob:")) URL.revokeObjectURL(item.src);
     delete this.customMusic[id];
+  }
+
+  registerCustomBard(meta, blobUrl) {
+    this.customBard[meta.id] = {
+      id: meta.id,
+      title: meta.title,
+      composer: meta.composer || "Свой бард",
+      src: blobUrl,
+      duration: meta.duration || 180,
+      custom: true
+    };
+  }
+
+  removeCustomBard(id) {
+    const item = this.customBard[id];
+    if (item && item.src && item.src.startsWith("blob:")) URL.revokeObjectURL(item.src);
+    delete this.customBard[id];
+    this.bardOrder = shuffleArray(this.getBardPool());
+    this.bardIndex = 0;
   }
 
   getAllMusicTracks() {
@@ -120,13 +126,16 @@ export class AudioEngine {
     return this.customMusic[id] || MUSIC_TRACKS[id] || null;
   }
 
+  getBardPool() {
+    const base = this.scene.bardStyle === "lute" ? BARD_LUTE_TRACKS : BARD_TRACKS;
+    return [...base, ...Object.values(this.customBard)];
+  }
+
   ensureMusicQueue(forceRebuild = false) {
     const slot = this.scene.intensity >= 3 ? "combat" : this.scene.mood;
     const key = `${this.scene.location}:${slot}`;
     if (forceRebuild || this.musicQueueKey !== key || this.musicQueue.length === 0) {
       const ids = getMusicQueueIds(this.scene, Object.keys(this.customMusic));
-      // Первые 2-3 локационных трека перемешиваем мягко, чтобы не всегда начинать с одного и того же,
-      // но всегда остаёмся строго в рамках выбранного настроения/боя!
       const head = shuffleArray(ids.slice(0, Math.min(3, ids.length)));
       const tail = shuffleArray(ids.slice(Math.min(3, ids.length)));
       this.musicQueue = [...head, ...tail];
@@ -145,22 +154,6 @@ export class AudioEngine {
     return this.getTrackById(id) || MUSIC_TRACKS.wilds;
   }
 
-  getBardPool() {
-    const base = this.scene.bardStyle === "lute" ? BARD_LUTE_TRACKS : BARD_TRACKS;
-    return [...base, ...Object.values(this.customBard)];
-  }
-
-  registerCustomBard(meta, blobUrl) {
-    this.customBard[meta.id] = {
-      id: meta.id,
-      title: meta.title,
-      composer: meta.composer || "Свой бард",
-      src: blobUrl,
-      duration: meta.duration || 180,
-      custom: true
-    };
-  }
-
   getSelectedBardTrack() {
     const style = this.scene.bardStyle || "tavern";
     if (!this.bardOrder || this.bardOrder.length === 0 || this.bardStyleLoaded !== style) {
@@ -176,9 +169,7 @@ export class AudioEngine {
       this.advanceBardTrack();
       return;
     }
-    if (this.scene.selectedTrackId) {
-      this.scene.selectedTrackId = null;
-    }
+    if (this.scene.selectedTrackId) this.scene.selectedTrackId = null;
     this.ensureMusicQueue();
     this.musicIndex = (this.musicIndex + 1) % Math.max(1, this.musicQueue.length);
     if (this.initialized && this.scene.musicEnabled) {
@@ -198,9 +189,7 @@ export class AudioEngine {
       }
       return;
     }
-    if (this.scene.selectedTrackId) {
-      this.scene.selectedTrackId = null;
-    }
+    if (this.scene.selectedTrackId) this.scene.selectedTrackId = null;
     this.ensureMusicQueue();
     this.musicIndex = (this.musicIndex - 1 + this.musicQueue.length) % Math.max(1, this.musicQueue.length);
     if (this.initialized && this.scene.musicEnabled) {
@@ -235,9 +224,7 @@ export class AudioEngine {
       }
       return;
     }
-    if (this.scene.selectedTrackId) {
-      this.scene.selectedTrackId = null;
-    }
+    if (this.scene.selectedTrackId) this.scene.selectedTrackId = null;
     this.ensureMusicQueue();
     this.musicIndex++;
     if (this.musicIndex >= this.musicQueue.length) {
@@ -267,8 +254,8 @@ export class AudioEngine {
       this.music,
       this.bard,
       this.ambience,
-      ...WEATHER_LAYERS.filter((w) => !w.procedural).map((w) => this.weather[w.id]),
-      ...ENV_LAYERS.filter((e) => !e.procedural).map((e) => this.effects[e.id])
+      ...WEATHER_LAYERS.map((w) => this.weather[w.id]),
+      ...ENV_LAYERS.map((e) => this.effects[e.id])
     ].filter(Boolean);
   }
 
@@ -302,8 +289,9 @@ export class AudioEngine {
       pair.kind === "ambience" || pair.kind === "effect"
         ? getAtmosphereMultiplier(this.scene, pair.kind, pair.kind === "effect" ? pair.id : undefined)
         : 1;
-    // В directMode эмулируем "В помещении" лёгким приглушением погоды
-    const indoorFallback = this.directMode && this.scene.indoor && pair.kind === "weather" ? 0.42 : 1;
+    // Дождь за окном уже записан из помещения, его не нужно душить фильтром
+    const indoorFallback =
+      this.directMode && this.scene.indoor && pair.kind === "weather" && pair.id !== "rainWindow" ? 0.45 : 1;
     return clamp01(userTrim * mult * indoorFallback);
   }
 
@@ -313,19 +301,19 @@ export class AudioEngine {
         this.ramp(p.output.gain, this.getPairTrim(p), 0.08);
       }
     }
-    this.syncProceduralLayers();
     this.applyDirectVolumes();
   }
 
   applyIndoorFilter() {
     if (!this.weatherIndoorFilter || !this.context) return;
-    const targetFreq = this.scene.indoor ? 580 : 20000;
+    const onlyWindowRain = this.scene.weather.length === 1 && this.scene.weather[0] === "rainWindow";
+    const targetFreq = this.scene.indoor && !onlyWindowRain ? 640 : 20000;
     const now = this.context.currentTime;
     this.weatherIndoorFilter.frequency.cancelScheduledValues(now);
     this.weatherIndoorFilter.frequency.setValueAtTime(this.weatherIndoorFilter.frequency.value, now);
     this.weatherIndoorFilter.frequency.exponentialRampToValueAtTime(targetFreq, now + 0.55);
 
-    const busTarget = this.volumes.weather * (this.scene.indoor ? 0.72 : 1.0);
+    const busTarget = this.volumes.weather * (this.scene.indoor && !onlyWindowRain ? 0.78 : 1.0);
     if (this.weatherBus) {
       this.ramp(this.weatherBus.gain, busTarget, 0.35);
     }
@@ -333,7 +321,6 @@ export class AudioEngine {
 
   applyDirectVolumes() {
     if (!this.directMode) return;
-    const hushScale = this.hushActive ? 0.08 : 1;
     for (const p of this.getPairs()) {
       const busVol =
         p.kind === "music" ? this.volumes.music :
@@ -343,7 +330,7 @@ export class AudioEngine {
         this.volumes.effects;
       const trim = this.getPairTrim(p);
       p.decks.forEach((d) => {
-        d.element.volume = clamp01(d.level * busVol * trim * this.directMaster * hushScale);
+        d.element.volume = clamp01(d.level * busVol * trim * this.directMaster);
       });
     }
   }
@@ -351,7 +338,6 @@ export class AudioEngine {
   createDeck(kind, outputNode) {
     const el = new Audio();
     el.preload = "auto";
-    // Музыка и бард не зацикливаются жёстко - автосмена через ended!
     el.loop = kind !== "bard" && kind !== "music";
     if (kind === "bard") {
       el.addEventListener("ended", () => {
@@ -409,88 +395,6 @@ export class AudioEngine {
     };
   }
 
-  ensureSfxContext() {
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if (!AudioCtx) return null;
-    if (!this.directMode && this.context) {
-      this.sfxSynth.attach(this.context, this.sfxBus);
-      return this.context;
-    }
-    if (!this.sfxContext) {
-      this.sfxContext = new AudioCtx();
-      this.sfxBus = this.sfxContext.createGain();
-      this.sfxBus.gain.value = clamp01(this.volumes.sfx * this.volumes.master);
-      this.sfxBus.connect(this.sfxContext.destination);
-      this.sfxSynth.attach(this.sfxContext, this.sfxBus);
-      // Инициализируем процедурные слои в отдельном AudioContext даже для file://!
-      this.initProceduralLayers(this.sfxContext, this.sfxContext.destination);
-    }
-    return this.sfxContext;
-  }
-
-  initProceduralLayers(ctx, fallbackDest) {
-    const weatherDest = this.weatherIndoorFilter || fallbackDest;
-    const effectsDest = this.effectsBus || fallbackDest;
-    for (const w of WEATHER_LAYERS.filter((x) => x.procedural)) {
-      if (!this.proceduralLayers[w.id]) {
-        this.proceduralLayers[w.id] = new ProceduralLayer(ctx, w.id, weatherDest);
-      }
-    }
-    for (const e of ENV_LAYERS.filter((x) => x.procedural)) {
-      if (!this.proceduralLayers[e.id]) {
-        this.proceduralLayers[e.id] = new ProceduralLayer(ctx, e.id, effectsDest);
-      }
-    }
-    if (!this.proceduralLayers.battleAmbience) {
-      this.proceduralLayers.battleAmbience = new ProceduralLayer(ctx, "battleAmbience", this.ambienceBus || fallbackDest);
-    }
-  }
-
-  syncProceduralLayers() {
-    const loc = getLocation(this.scene.location);
-    const companion = this.scene.ambienceEnabled ? loc.companionDsp : null;
-
-    for (const w of WEATHER_LAYERS.filter((x) => x.procedural)) {
-      const layer = this.proceduralLayers[w.id];
-      if (!layer) continue;
-      const isDirect = this.scene.weather.includes(w.id);
-      const isCompanion = companion === w.id;
-      const active = this.playing && (isDirect || isCompanion);
-      if (active) {
-        const trim = isDirect ? this.getTrackVolume(`weather:${w.id}`) : 0.42 * this.getTrackVolume(`location:${loc.id}`);
-        const busScale = this.directMode ? this.volumes.weather * this.volumes.master * (this.scene.indoor ? 0.42 : 1) : 1;
-        layer.setLevel(clamp01(trim * busScale), this.transitionSeconds);
-      } else {
-        layer.stop(this.transitionSeconds);
-      }
-    }
-    for (const e of ENV_LAYERS.filter((x) => x.procedural)) {
-      const layer = this.proceduralLayers[e.id];
-      if (!layer) continue;
-      const isDirect = this.scene.effects.includes(e.id);
-      const isCompanion = companion === e.id;
-      const active = this.playing && (isDirect || isCompanion);
-      if (active) {
-        const trim = isDirect ? this.getTrackVolume(`effect:${e.id}`) : 0.45 * this.getTrackVolume(`location:${loc.id}`);
-        const mult = getAtmosphereMultiplier(this.scene, "effect", e.id);
-        const busScale = this.directMode ? this.volumes.effects * this.volumes.master : 1;
-        layer.setLevel(clamp01(trim * mult * busScale), this.transitionSeconds);
-      } else {
-        layer.stop(this.transitionSeconds);
-      }
-    }
-    const battleLayer = this.proceduralLayers.battleAmbience;
-    if (battleLayer) {
-      if (this.playing && companion === "battleAmbience") {
-        const trim = 0.65 * this.getTrackVolume(`location:${loc.id}`);
-        const busScale = this.directMode ? this.volumes.ambience * this.volumes.master : 1;
-        battleLayer.setLevel(clamp01(trim * busScale), this.transitionSeconds);
-      } else {
-        battleLayer.stop(this.transitionSeconds);
-      }
-    }
-  }
-
   ensureGraph() {
     if (this.initialized) return;
     this.directMode = !this.isWebAudioFullMode();
@@ -499,13 +403,8 @@ export class AudioEngine {
       this.music = this.createPair("music", "music");
       this.bard = this.createPair("bard", "bard");
       this.ambience = this.createPair("ambience", "ambience");
-      for (const w of WEATHER_LAYERS.filter((x) => !x.procedural)) {
-        this.weather[w.id] = this.createPair("weather", w.id);
-      }
-      for (const e of ENV_LAYERS.filter((x) => !x.procedural)) {
-        this.effects[e.id] = this.createPair("effect", e.id);
-      }
-      this.ensureSfxContext();
+      for (const w of WEATHER_LAYERS) this.weather[w.id] = this.createPair("weather", w.id);
+      for (const e of ENV_LAYERS) this.effects[e.id] = this.createPair("effect", e.id);
       this.initialized = true;
       this.applyDirectVolumes();
       return;
@@ -522,7 +421,6 @@ export class AudioEngine {
     const weatherBus = ctx.createGain();
     const weatherIndoorFilter = ctx.createBiquadFilter();
     const effectsBus = ctx.createGain();
-    const sfxBus = ctx.createGain();
     const analyser = ctx.createAnalyser();
 
     analyser.fftSize = 512;
@@ -532,12 +430,11 @@ export class AudioEngine {
     musicBus.gain.value = this.volumes.music;
     bardBus.gain.value = this.volumes.bard;
     ambienceBus.gain.value = this.volumes.ambience;
-    weatherBus.gain.value = this.volumes.weather * (this.scene.indoor ? 0.72 : 1);
+    weatherBus.gain.value = this.volumes.weather;
     effectsBus.gain.value = this.volumes.effects;
-    sfxBus.gain.value = this.volumes.sfx;
 
     weatherIndoorFilter.type = "lowpass";
-    weatherIndoorFilter.frequency.value = this.scene.indoor ? 580 : 20000;
+    weatherIndoorFilter.frequency.value = this.scene.indoor ? 640 : 20000;
     weatherIndoorFilter.Q.value = 0.7;
 
     musicBus.connect(master);
@@ -546,7 +443,6 @@ export class AudioEngine {
     weatherIndoorFilter.connect(weatherBus);
     weatherBus.connect(master);
     effectsBus.connect(master);
-    sfxBus.connect(analyser); // SFX не заглушается при Hush-эффекте и не зависит от паузы сцены!
 
     master.connect(analyser);
     analyser.connect(ctx.destination);
@@ -559,24 +455,17 @@ export class AudioEngine {
     this.weatherBus = weatherBus;
     this.weatherIndoorFilter = weatherIndoorFilter;
     this.effectsBus = effectsBus;
-    this.sfxBus = sfxBus;
     this.analyser = analyser;
 
     this.music = this.createPair("music", "music", musicBus);
     this.bard = this.createPair("bard", "bard", bardBus);
     this.ambience = this.createPair("ambience", "ambience", ambienceBus);
-    for (const w of WEATHER_LAYERS.filter((x) => !x.procedural)) {
-      this.weather[w.id] = this.createPair("weather", w.id, weatherIndoorFilter);
-    }
-    for (const e of ENV_LAYERS.filter((x) => !x.procedural)) {
-      this.effects[e.id] = this.createPair("effect", e.id, effectsBus);
-    }
-
-    this.sfxSynth.attach(ctx, sfxBus);
-    this.initProceduralLayers(ctx, effectsBus);
+    for (const w of WEATHER_LAYERS) this.weather[w.id] = this.createPair("weather", w.id, weatherIndoorFilter);
+    for (const e of ENV_LAYERS) this.effects[e.id] = this.createPair("effect", e.id, effectsBus);
 
     this.initialized = true;
     this.applyPairTrims();
+    this.applyIndoorFilter();
   }
 
   ramp(param, target, seconds) {
@@ -614,11 +503,8 @@ export class AudioEngine {
       const p = Math.min(1, (now - startT) / dur);
       deck.level = startVal + (target - startVal) * p;
       this.applyDirectVolumes();
-      if (p < 1) {
-        deck.fadeFrame = requestAnimationFrame(step);
-      } else {
-        deck.fadeFrame = null;
-      }
+      if (p < 1) deck.fadeFrame = requestAnimationFrame(step);
+      else deck.fadeFrame = null;
     };
     deck.fadeFrame = requestAnimationFrame(step);
   }
@@ -636,11 +522,8 @@ export class AudioEngine {
       const p = Math.min(1, (now - startT) / dur);
       this.directMaster = startVal + (target - startVal) * p;
       this.applyDirectVolumes();
-      if (p < 1) {
-        this.masterFadeFrame = requestAnimationFrame(step);
-      } else {
-        this.masterFadeFrame = null;
-      }
+      if (p < 1) this.masterFadeFrame = requestAnimationFrame(step);
+      else this.masterFadeFrame = null;
     };
     this.masterFadeFrame = requestAnimationFrame(step);
   }
@@ -779,7 +662,7 @@ export class AudioEngine {
         : this.stopDeck(this.ambience)
     ];
 
-    for (const w of WEATHER_LAYERS.filter((x) => !x.procedural)) {
+    for (const w of WEATHER_LAYERS) {
       const pair = this.weather[w.id];
       const src = resolveAmbiencePath(w.src, w.id, this.scene);
       ops.push(
@@ -789,7 +672,7 @@ export class AudioEngine {
       );
     }
 
-    for (const e of ENV_LAYERS.filter((x) => !x.procedural)) {
+    for (const e of ENV_LAYERS) {
       const pair = this.effects[e.id];
       const src = resolveAmbiencePath(e.src, e.id, this.scene);
       ops.push(
@@ -799,7 +682,6 @@ export class AudioEngine {
       );
     }
 
-    this.syncProceduralLayers();
     await Promise.all(ops);
   }
 
@@ -812,9 +694,6 @@ export class AudioEngine {
       if (this.context && this.context.state === "suspended") {
         await this.context.resume();
       }
-      if (this.sfxContext && this.sfxContext.state === "suspended") {
-        await this.sfxContext.resume();
-      }
       if (op !== this.operation) return;
       await this.syncScene();
       if (op !== this.operation || !this.playing) return;
@@ -826,7 +705,6 @@ export class AudioEngine {
       if (op !== this.operation) return;
       this.playing = false;
       this.getPairs().forEach((p) => p.decks.forEach((d) => d.element.pause()));
-      this.syncProceduralLayers();
       this.fadeMaster(0, 0.1);
       const msg =
         err instanceof DOMException && err.name === "NotAllowedError"
@@ -844,7 +722,6 @@ export class AudioEngine {
     const op = ++this.operation;
     if (!this.initialized) return;
     this.fadeMaster(0, fadeSec);
-    this.syncProceduralLayers();
     if (this.pauseTimer) clearTimeout(this.pauseTimer);
     this.pauseTimer = setTimeout(() => {
       if (op !== this.operation || this.playing) return;
@@ -860,7 +737,11 @@ export class AudioEngine {
 
     if ((nextScene.bardEnabled && !this.scene.bardEnabled) || nextScene.bardStyle !== this.scene.bardStyle) {
       this.bardStyleLoaded = nextScene.bardStyle || "tavern";
-      this.bardOrder = shuffleArray(nextScene.bardStyle === "lute" ? [...BARD_LUTE_TRACKS, ...Object.values(this.customBard)] : [...BARD_TRACKS, ...Object.values(this.customBard)]);
+      this.bardOrder = shuffleArray(
+        nextScene.bardStyle === "lute"
+          ? [...BARD_LUTE_TRACKS, ...Object.values(this.customBard)]
+          : [...BARD_TRACKS, ...Object.values(this.customBard)]
+      );
       this.bardIndex = 0;
     }
 
@@ -891,90 +772,26 @@ export class AudioEngine {
       ambience: clamp01(vols.ambience),
       weather: clamp01(vols.weather),
       effects: clamp01(vols.effects),
-      sfx: clamp01(vols.sfx ?? this.volumes.sfx),
       master: clamp01(vols.master)
     };
     if (!this.initialized) return;
     if (this.directMode) {
       if (this.playing) this.directMaster = this.volumes.master;
-      if (this.sfxBus && this.sfxContext) {
-        this.sfxBus.gain.value = clamp01(this.volumes.sfx * this.volumes.master);
-      }
       this.applyDirectVolumes();
-      this.syncProceduralLayers();
       return;
     }
     this.ramp(this.musicBus.gain, this.volumes.music, 0.06);
     this.ramp(this.bardBus.gain, this.volumes.bard, 0.06);
     this.ramp(this.ambienceBus.gain, this.volumes.ambience, 0.06);
-    this.ramp(this.weatherBus.gain, this.volumes.weather * (this.scene.indoor ? 0.72 : 1), 0.06);
+    this.applyIndoorFilter();
     this.ramp(this.effectsBus.gain, this.volumes.effects, 0.06);
-    this.ramp(this.sfxBus.gain, clamp01(this.volumes.sfx * this.volumes.master), 0.06);
-    if (this.playing && !this.hushActive) {
+    if (this.playing) {
       this.ramp(this.master.gain, this.volumes.master, 0.06);
     }
   }
 
   setTransition(sec) {
     this.transitionSeconds = Math.max(0.4, Math.min(4, sec));
-  }
-
-  async triggerSfx(padId) {
-    this.ensureGraph();
-    const ctx = this.directMode ? this.ensureSfxContext() : this.context;
-    if (!ctx) return;
-    if (ctx.state === "suspended") {
-      await ctx.resume();
-    }
-    if (this.sfxBus) {
-      this.sfxBus.gain.value = clamp01(this.volumes.sfx * Math.max(0.2, this.volumes.master));
-    }
-
-    if (padId === "hush") {
-      this.triggerHush();
-    }
-    const pad = SFX_PADS.find((p) => p.id === padId);
-    await this.sfxSynth.trigger(padId, pad?.samples || null);
-  }
-
-  triggerHush() {
-    if (this.hushTimer) {
-      clearTimeout(this.hushTimer);
-      this.hushTimer = null;
-    }
-    if (this.hushActive) {
-      // Повторное нажатие сразу возвращает громкость
-      this.hushActive = false;
-      if (this.playing) {
-        this.fadeMaster(this.volumes.master, 0.7);
-      }
-      this.applyDirectVolumes();
-      return;
-    }
-    this.hushActive = true;
-    if (this.playing) {
-      this.fadeMaster(this.volumes.master * 0.08, 0.14);
-    }
-    this.applyDirectVolumes();
-    this.hushTimer = setTimeout(() => {
-      this.hushActive = false;
-      this.hushTimer = null;
-      if (this.playing) {
-        this.fadeMaster(this.volumes.master, 1.4);
-      }
-      this.applyDirectVolumes();
-    }, 3500);
-  }
-
-  async loadCustomSfxBlob(padId, blob) {
-    this.ensureGraph();
-    const ctx = this.directMode ? this.ensureSfxContext() : this.context;
-    if (!ctx) return;
-    await this.sfxSynth.setCustomAudio(padId, blob);
-  }
-
-  clearCustomSfx(padId) {
-    this.sfxSynth.clearCustomAudio(padId);
   }
 
   getSnapshot() {
@@ -995,7 +812,6 @@ export class AudioEngine {
       currentTime: mCur,
       duration: mDur,
       playing: this.playing,
-      hushActive: this.hushActive,
       directMode: this.directMode,
       buffering: this.playing && this.scene.musicEnabled && !!mEl && mEl.readyState < 3,
       bardTrack,
@@ -1018,7 +834,6 @@ export class AudioEngine {
     this.playing = false;
     ++this.operation;
     if (this.pauseTimer) clearTimeout(this.pauseTimer);
-    if (this.hushTimer) clearTimeout(this.hushTimer);
     if (this.masterFadeFrame) cancelAnimationFrame(this.masterFadeFrame);
     for (const p of this.getPairs()) {
       ++p.sequence;
@@ -1031,11 +846,7 @@ export class AudioEngine {
       });
       p.output?.disconnect();
     }
-    for (const layer of Object.values(this.proceduralLayers)) {
-      layer.stop(0.05);
-    }
     if (this.context) this.context.close();
-    if (this.sfxContext) this.sfxContext.close();
     this.initialized = false;
   }
 }
